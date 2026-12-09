@@ -1,0 +1,4186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬 첫걸음</title>
+<meta name="description" content="코딩을 처음 배우는 사람을 위한 한국어 파이썬 입문 강좌. 20개 장을 순서대로 읽으며 브라우저에서 바로 예제를 실행하고, 연습 문제와 퀴즈로 확인하고, 보안 입문까지 이어집니다.">
+<meta name="theme-color" content="#306998">
+<meta property="og:type" content="website">
+<meta property="og:title" content="파이썬 첫걸음">
+<meta property="og:description" content="브라우저에서 바로 실행하며 배우는 한국어 파이썬 입문 강좌">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/py/runner.py" as="fetch" crossorigin>
+</head>
+<body>
+<div class="top">
+  <button class="menu-b" id="menuBtn" aria-controls="nav" aria-expanded="false">목차</button>
+  <a class="brand" href="#home">파이썬 첫걸음</a>
+  <span class="mprog" id="mprog">0 / 20장</span>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="app">
+<nav class="nav" id="nav" aria-label="목차">
+  <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="15" height="15" rx="5" fill="#fff"/><rect x="13" y="13" width="15" height="15" rx="5" fill="#ffd43b"/><circle cx="7.5" cy="7" r="1.8" fill="#306998"/><circle cx="22.5" cy="23" r="1.8" fill="#306998"/></svg>파이썬 첫걸음</a>
+  <div class="prog"><span id="progTxt">0 / 20장 완료</span><div class="track"><div class="fill" id="progFill"></div></div></div>
+  <div id="toc"></div>
+</nav>
+<main id="main">
+<section class="view" id="home" data-home>
+  <div class="home-top">
+    <h1>파이썬 첫걸음</h1>
+    <p class="lead">코딩을 한 번도 안 해 본 사람이 처음부터 차근차근 파이썬을 익히는 20개 장의 강좌입니다. 모든 예제는 이 페이지에서 바로 실행하고 고쳐 볼 수 있어요.</p>
+    <div class="home-row"><a class="btn pri" id="contBtn" href="#ch-0">처음부터 시작하기</a><span id="homeStat" style="color:var(--muted);font-size:15px"></span></div>
+  </div>
+  <div class="mapbox">
+    <div class="map" id="map" role="img" aria-label="20개 장의 학습 노선도"></div>
+    <div class="legend"><span><i class="d"></i>끝낸 장</span><span><i class="c"></i>지금 공부할 장</span><span><i></i>앞으로 공부할 장</span></div>
+  </div>
+  <h2 style="font-size:24px;margin:34px 0 4px">이렇게 공부하세요</h2>
+  <div class="how">
+    <div><b>1. 읽기</b><p>설명을 처음부터 끝까지 천천히 읽어요. 모르는 말은 그 장 안에서 다 풀어 드려요.</p></div>
+    <div><b>2. 실행하기</b><p>예제마다 노란 <b style="display:inline;font-size:inherit">실행</b> 버튼을 눌러 결과를 직접 확인해요.</p></div>
+    <div><b>3. 고쳐 보기</b><p>숫자나 글자를 바꿔서 다시 실행해 보세요. 망가져도 되돌리기 버튼이 있어요.</p></div>
+    <div><b>4. 문제 풀기</b><p>연습 문제를 스스로 풀고, 막히면 힌트, 그다음에 정답을 봐요.</p></div>
+    <div><b>5. 퀴즈와 완료</b><p>퀴즈로 확인한 뒤 맨 아래 완료 버튼을 누르면 노선도에 표시돼요.</p></div>
+  </div>
+  <h2 style="font-size:24px;margin:34px 0 10px">전체 구성</h2>
+  <div class="parts" id="parts"></div>
+  <p style="font-size:14px;color:var(--muted)">진도와 고쳐 쓴 코드는 지금 쓰는 브라우저에만 저장돼요. 다른 기기에서 열면 처음 상태로 보여요.</p>
+</section>
+
+<!-- ===================== 0장 ===================== -->
+<section class="view ch" id="ch-0" data-short="시작하기" data-title="파이썬과 첫 만남" hidden>
+<p class="part">1부 · 기초 다지기</p>
+<h1>0장. 파이썬과 첫 만남</h1>
+<p class="meta">예상 시간 25분 · 준비물 없음</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li>프로그래밍과 파이썬이 무엇인지 내 말로 설명할 수 있어요.</li><li>이 사이트에서 코드를 실행하고, 고치고, 되돌릴 수 있어요.</li><li>내 컴퓨터에 파이썬을 설치하는 방법을 알아요.</li><li>오류 메시지를 겁내지 않고 읽는 법을 알아요.</li></ul></div>
+
+<h2>프로그래밍이란 뭘까요?</h2>
+<p>프로그래밍은 <strong>컴퓨터에게 할 일을 순서대로 정확하게 적어 주는 일</strong>이에요. 이렇게 적은 글을 <strong>코드</strong>라고 하고, 코드 묶음을 <strong>프로그램</strong>이라고 불러요.</p>
+<p>요리 레시피를 떠올려 보세요. "물 500ml를 끓인다 → 면을 넣는다 → 4분 기다린다"처럼 순서가 정해져 있죠. 코드도 똑같이 위에서부터 한 줄씩 차례대로 실행돼요.</p>
+<p>다른 점이 하나 있어요. 사람은 "적당히 끓여"라는 말도 알아듣지만, 컴퓨터는 <strong>아주 성실하지만 눈치가 전혀 없는 조수</strong>예요. 쓴 그대로만 하고, 철자 하나만 틀려도 "무슨 말인지 모르겠어요"라고 멈춰 버려요. 그래서 프로그래밍을 배운다는 건 컴퓨터가 알아듣는 정확한 말투를 익히는 일이기도 해요.</p>
+
+<h2>왜 하필 파이썬일까요?</h2>
+<p>파이썬(Python)은 1991년 귀도 반 로섬이 만든 프로그래밍 언어예요. 처음 배우는 사람에게 특히 좋은 이유가 있어요.</p>
+<ul>
+<li><strong>읽기 쉬워요.</strong> 영어 문장에 가까워서 코드만 봐도 무슨 일을 하는지 짐작하기 쉬워요.</li>
+<li><strong>짧게 쓸 수 있어요.</strong> 다른 언어로 열 줄 걸릴 일을 두세 줄로 끝내는 경우가 많아요.</li>
+<li><strong>쓰이는 곳이 넓어요.</strong> 보안 도구, 자동화, 데이터 분석, 인공지능, 웹 서버까지 두루 쓰여요.</li>
+</ul>
+<div class="note sec"><b>보안에서는</b><p>보안 분야에서 파이썬은 사실상 기본 언어예요. 취약점을 확인하는 스크립트, 네트워크 패킷 분석, 수많은 로그에서 공격 흔적 찾기처럼 반복되는 일을 파이썬으로 자동화해요. 이 강좌의 각 장 끝에도 이렇게 "보안에서는 이 개념을 어디에 쓰는지"를 짧게 붙여 둘게요.</p></div>
+
+<h2>첫 코드 실행해 보기</h2>
+<p>아래 검은 칸이 <strong>코드 칸</strong>이에요. 오른쪽 위 노란색 <strong>실행</strong> 버튼을 눌러 보세요. 처음 한 번은 파이썬을 불러오느라 몇 초 걸릴 수 있어요.</p>
+<script type="text/x-python">
+print("안녕하세요, 파이썬!")
+</script>
+<p>아래에 <code>안녕하세요, 파이썬!</code>이 나왔다면 성공이에요. <code>print</code>는 "괄호 안의 내용을 화면에 보여 줘"라는 뜻의 명령이에요. 다음 장에서 자세히 배워요.</p>
+<p>이제 따옴표 안의 글자를 마음대로 바꾸고 다시 실행해 보세요. 코드 칸은 그냥 글을 쓰듯 고칠 수 있어요.</p>
+<div class="note tip"><b>코드 칸 사용법</b><ul>
+<li><strong>실행</strong>: 코드를 실행해요. 키보드로는 <code>Ctrl + Enter</code> (맥은 <code>⌘ + Enter</code>).</li>
+<li><strong>되돌리기</strong>: 내가 고친 코드를 처음 상태로 돌려요. 마음껏 망가뜨려도 괜찮아요.</li>
+<li><strong>복사</strong>: 코드를 복사해서 내 컴퓨터의 편집기에 붙여 넣을 수 있어요.</li>
+<li>고친 코드는 이 브라우저에 자동 저장돼서, 다음에 와도 그대로 남아 있어요.</li>
+<li>코드 칸 안에서 <code>Tab</code> 키는 공백 4칸을 넣어요. 칸 밖으로 나가려면 마우스로 다른 곳을 누르세요.</li>
+</ul></div>
+<p>코드는 위에서 아래로 한 줄씩 실행된다고 했죠? 여러 줄도 실행해 볼게요.</p>
+<script type="text/x-python">
+print("1. 물을 끓인다")
+print("2. 면과 스프를 넣는다")
+print("3. 4분 기다린다")
+print("완성!")
+</script>
+
+<h2>오류는 친구예요</h2>
+<p>코딩을 하다 보면 오류를 정말 자주 만나요. 프로 개발자도 하루에 수십 번씩 봐요. 오류 메시지는 혼내는 게 아니라 <strong>"여기가 이상해요"라고 알려 주는 안내문</strong>이에요. 일부러 오류를 내 볼게요. 닫는 괄호 <code>)</code>를 빼먹은 코드예요.</p>
+<script type="text/x-python" data-err>
+print("괄호를 안 닫았어요"
+</script>
+<p>실행하면 빨간 글씨로 <code>SyntaxError</code>가 나와요. 오류 메시지는 이렇게 읽어요.</p>
+<ol>
+<li><strong>맨 아래 줄부터 봐요.</strong> 콜론 <code>:</code> 앞이 오류의 종류, 뒤가 설명이에요.</li>
+<li><strong>줄 번호(line)를 확인해요.</strong> 문제가 난 위치예요. 가끔은 그 바로 윗줄이 진짜 원인이에요.</li>
+<li>이 사이트는 오류 아래에 <strong>한국어 설명</strong>을 붙여 줘요. 그래도 모르겠으면 오류 문장을 그대로 검색해 보세요.</li>
+</ol>
+<p>위 코드 끝에 <code>)</code>를 붙여서 고친 다음 다시 실행해 보세요.</p>
+
+<h2>내 컴퓨터에 파이썬 설치하기</h2>
+<p>이 강좌는 브라우저만으로 끝까지 공부할 수 있어요. 그래도 나중에 진짜 프로그램을 만들려면 내 컴퓨터에도 파이썬이 있어야 해요. 지금 해도 되고, 5장쯤 공부한 뒤에 해도 괜찮아요.</p>
+<h3>윈도우</h3>
+<ol>
+<li><a href="https://www.python.org/downloads/">python.org/downloads</a>에 들어가 노란 Download Python 버튼을 눌러요.</li>
+<li>설치 첫 화면 아래쪽의 <strong>Add python.exe to PATH</strong>에 꼭 체크한 뒤 Install Now를 눌러요. 이걸 빼먹으면 명령 창에서 파이썬을 못 찾아요.</li>
+<li>시작 메뉴에서 "명령 프롬프트"를 열고 <code>python --version</code>을 입력해 버전 번호가 나오면 끝이에요.</li>
+</ol>
+<h3>맥</h3>
+<ol>
+<li>같은 사이트에서 macOS용 설치 파일을 받아 설치해요.</li>
+<li>"터미널" 앱을 열고 <code>python3 --version</code>을 입력해 확인해요. 맥에서는 <code>python</code> 대신 <code>python3</code>라고 써요.</li>
+</ol>
+<h3>코드 편집기: VS Code</h3>
+<p>코드는 메모장으로도 쓸 수 있지만, 전용 편집기를 쓰면 색깔 강조와 오류 표시가 돼서 훨씬 편해요. 가장 많이 쓰는 무료 편집기는 <a href="https://code.visualstudio.com/">Visual Studio Code</a>예요. 설치한 뒤 왼쪽 확장(Extensions) 메뉴에서 <strong>Python</strong> 확장을 설치하세요.</p>
+<h3>파일로 저장해서 실행하기</h3>
+<ol>
+<li>VS Code에서 새 파일을 만들고 <code>print("안녕하세요")</code>를 적어요.</li>
+<li><code>hello.py</code>라는 이름으로 저장해요. 파이썬 파일은 이름 끝이 <code>.py</code>예요.</li>
+<li>오른쪽 위 실행 버튼(▷)을 누르거나, 터미널에서 <code>python hello.py</code>(맥은 <code>python3 hello.py</code>)를 입력해요.</li>
+</ol>
+<div class="note tip"><b>대화형 모드도 있어요</b><p>명령 창에 <code>python</code>만 입력하면 <code>&gt;&gt;&gt;</code> 표시가 나와요. 여기에 코드를 한 줄씩 넣으면 바로바로 결과를 보여 줘요. 계산기처럼 잠깐 확인할 때 좋아요. 빠져나올 때는 <code>exit()</code>를 입력해요.</p></div>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="0-1">
+<div class="exh"><b>연습 0-1 · 두 줄 출력하기</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>아래와 똑같이 두 줄을 출력하는 코드를 써 보세요. 띄어쓰기와 느낌표까지 똑같아야 정답으로 인정돼요.</p>
+<script type="text/plain" class="expect">
+파이썬 공부 1일차
+오늘도 한 줄씩!
+</script>
+<script type="text/x-python">
+# 여기에 코드를 써 보세요
+
+</script>
+<details><summary>힌트</summary><div><p><code>print("...")</code>를 두 번 쓰면 두 줄이 나와요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+print("파이썬 공부 1일차")
+print("오늘도 한 줄씩!")
+</script></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"코드는 기본적으로 어떤 순서로 실행될까요?","o":["아래에서 위로","위에서 아래로 한 줄씩","짧은 줄부터","무작위로"],"a":1,"e":"파이썬은 맨 윗줄부터 한 줄씩 차례대로 실행해요."},
+{"q":"오류 메시지를 볼 때 가장 먼저 확인할 곳은?","o":["맨 윗줄","맨 아랫줄의 오류 종류와 설명, 그리고 줄 번호","오류가 나면 코드를 전부 지운다","색깔"],"a":1,"e":"맨 아래 줄에 오류 종류와 설명이 있고, line 숫자가 문제 위치예요."},
+{"q":"윈도우에서 파이썬을 설치할 때 꼭 체크해야 하는 것은?","o":["Add python.exe to PATH","Install for all users 해제","Launch IDLE","아무것도 없다"],"a":0,"e":"PATH에 추가해야 명령 창에서 python 명령을 찾을 수 있어요."}]
+</script>
+<div class="sum"><b>0장 정리</b><ul><li>프로그래밍은 컴퓨터에게 정확한 순서로 할 일을 적어 주는 것이에요.</li><li>코드는 위에서 아래로 한 줄씩 실행돼요.</li><li>오류 메시지는 맨 아래 줄과 줄 번호부터 읽어요.</li><li>파이썬 파일은 <code>.py</code>로 저장하고 <code>python 파일이름.py</code>로 실행해요.</li></ul></div>
+</section>
+
+<!-- ===================== 1장 ===================== -->
+<section class="view ch" id="ch-1" data-short="출력과 주석" data-title="print와 주석" hidden>
+<p class="part">1부 · 기초 다지기</p>
+<h1>1장. 화면에 출력하기: print와 주석</h1>
+<p class="meta">예상 시간 35분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li><code>print()</code>로 글자와 숫자를 원하는 모양으로 출력할 수 있어요.</li><li>문자열과 숫자의 차이를 알아요.</li><li><code>sep</code>와 <code>end</code>로 출력 모양을 바꿀 수 있어요.</li><li>주석을 달고, 초보자가 자주 내는 오류를 피할 수 있어요.</li></ul></div>
+
+<h2>print의 기본</h2>
+<p><code>print()</code>는 괄호 안에 넣은 값을 화면에 보여 주는 <strong>함수</strong>예요. 함수는 "이름 뒤에 괄호를 붙여서 부르는 명령"이라고 지금은 생각하면 돼요.</p>
+<script type="text/x-python">
+print("Hello, World!")
+print('작은따옴표도 돼요')
+print(2026)
+</script>
+<p>글자는 반드시 <strong>따옴표</strong>로 감싸야 해요. 따옴표로 감싼 글자를 <strong>문자열(string)</strong>이라고 불러요. 큰따옴표 <code>"</code>와 작은따옴표 <code>'</code> 둘 다 되지만, 여는 쪽과 닫는 쪽이 같아야 해요. 숫자는 따옴표 없이 그냥 써요.</p>
+
+<h3>따옴표 안에 따옴표를 넣고 싶을 때</h3>
+<p>바깥과 다른 종류의 따옴표를 쓰면 돼요.</p>
+<script type="text/x-python">
+print("그가 말했다. '파이썬 재밌다!'")
+print('He said "Hello"')
+</script>
+
+<h2>숫자와 문자열은 달라요</h2>
+<p>아래 두 줄의 차이를 예상해 보고 실행해 보세요.</p>
+<script type="text/x-python">
+print(3 + 4)
+print("3 + 4")
+</script>
+<p>첫 줄은 숫자 계산이라 <code>7</code>이 나오고, 둘째 줄은 따옴표 안의 글자를 그대로 보여 줘서 <code>3 + 4</code>가 나와요. 따옴표가 있으면 컴퓨터는 그 안을 <strong>계산하지 않고 글자 그대로</strong> 다뤄요. 이 차이는 앞으로 계속 나오니 꼭 기억하세요.</p>
+
+<h2>여러 값을 한 번에 출력하기</h2>
+<p>쉼표 <code>,</code>로 구분하면 여러 값을 한 줄에 출력해요. 값 사이에는 자동으로 공백 한 칸이 들어가요.</p>
+<script type="text/x-python">
+print("내 나이는", 20, "살입니다")
+print(1, 2, 3, 4, 5)
+</script>
+
+<h3>sep: 값 사이에 넣을 글자 바꾸기</h3>
+<p><code>sep</code>는 separator(구분자)의 줄임말이에요. 기본값은 공백 한 칸인데, 원하는 글자로 바꿀 수 있어요.</p>
+<script type="text/x-python">
+print(2026, 12, 9, sep="-")
+print("a", "b", "c", sep="")
+print("사과", "배", "포도", sep=" / ")
+</script>
+
+<h3>end: 출력 끝에 붙일 글자 바꾸기</h3>
+<p><code>print()</code>는 출력이 끝나면 자동으로 줄을 바꿔요. 줄을 바꾸지 않고 이어서 쓰고 싶으면 <code>end</code>를 바꿔요.</p>
+<script type="text/x-python">
+print("로딩 중", end="")
+print("...", end="")
+print("완료!")
+print("다음 줄")
+</script>
+
+<h3>빈 줄과 줄바꿈 문자</h3>
+<p>괄호 안을 비운 <code>print()</code>는 빈 줄 하나를 출력해요. 문자열 안에 <code>\n</code>을 쓰면 그 자리에서 줄이 바뀌어요. (<code>\</code>는 키보드의 원화 기호 <code>₩</code> 키로 입력돼요. 한글 글꼴에서는 ₩로 보이기도 해요.)</p>
+<script type="text/x-python">
+print("첫째 줄")
+print()
+print("셋째 줄\n넷째 줄")
+</script>
+
+<h3>여러 줄 문자열</h3>
+<p>따옴표 세 개 <code>"""</code>로 감싸면 여러 줄을 쓴 그대로 출력할 수 있어요.</p>
+<script type="text/x-python">
+print("""=== 메뉴 ===
+1. 시작
+2. 종료""")
+</script>
+
+<h2>주석: 사람을 위한 메모</h2>
+<p><code>#</code> 뒤에 쓴 내용은 <strong>주석</strong>이라고 해서, 파이썬이 무시하고 실행하지 않아요. 코드를 설명하거나, 잠깐 어떤 줄을 실행하지 않게 막아 둘 때 써요.</p>
+<script type="text/x-python">
+# 이 줄은 실행되지 않아요
+print("이 줄은 실행돼요")  # 코드 뒤에도 주석을 달 수 있어요
+# print("이 줄은 막혀 있어요")
+</script>
+<div class="note tip"><b>좋은 주석 습관</b><p>코드만 봐도 알 수 있는 내용(“1을 더한다”)보다 <strong>왜</strong> 그렇게 했는지를 적는 게 좋아요. 한 달 뒤의 나는 오늘의 나를 기억하지 못해요.</p></div>
+
+<h2>자주 하는 실수</h2>
+<div class="note warn"><b>초보자 오류 TOP 5</b><ul>
+<li><strong>따옴표 짝이 안 맞음</strong>: <code>print("안녕')</code> → SyntaxError</li>
+<li><strong>괄호를 안 닫음</strong>: <code>print("안녕"</code> → SyntaxError</li>
+<li><strong>대문자로 씀</strong>: <code>Print("안녕")</code> → NameError. 파이썬은 대소문자를 구분해요.</li>
+<li><strong>한글 입력 상태의 기호</strong>: <code>“ ”</code>(둥근 따옴표)나 <code>（）</code>(전각 괄호)는 파이썬이 못 알아봐요. 기호는 꼭 영문 입력 상태에서 쳐요. 워드나 카톡에서 복사한 코드에서 특히 자주 생겨요.</li>
+<li><strong>줄 맨 앞에 쓸데없는 공백</strong>: 파이썬은 줄 앞의 공백(들여쓰기)에 의미가 있어서, 아무 이유 없이 띄우면 IndentationError가 나요.</li>
+</ul></div>
+<p>아래 코드는 일부러 대문자로 써서 오류가 나요. 실행해서 오류를 확인한 뒤 고쳐 보세요.</p>
+<script type="text/x-python" data-err>
+Print("대문자 P는 안 돼요")
+</script>
+
+<div class="note sec"><b>보안에서는</b><p>보안 도구들도 결국 결과를 화면에 출력해서 사람에게 보여 줘요. 예를 들어 포트 스캐너는 <code>print("[+] 22번 포트 열림")</code>처럼 상태를 알리죠. <code>[+]</code>는 성공, <code>[-]</code>는 실패, <code>[*]</code>는 진행 중을 뜻하는 관례가 널리 쓰여요. 직접 도구를 만들 때도 이렇게 알아보기 좋게 출력하는 습관이 중요해요.</p></div>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="1-1">
+<div class="exh"><b>연습 1-1 · 전화번호 출력</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p><code>"010"</code>, <code>"1234"</code>, <code>"5678"</code> 세 값을 <code>print</code> 한 번으로 출력하되, 사이에 하이픈이 들어가게 하세요. <code>sep</code>를 써야 해요.</p>
+<script type="text/plain" class="expect">
+010-1234-5678
+</script>
+<script type="text/x-python">
+print("010", "1234", "5678")
+</script>
+<details><summary>힌트</summary><div><p>괄호 안 맨 끝에 <code>sep="-"</code>를 추가해 보세요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+print("010", "1234", "5678", sep="-")
+</script></div></details>
+</div>
+
+<div class="ex" data-id="1-2">
+<div class="exh"><b>연습 1-2 · 화살표로 잇기</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p><code>print</code>를 세 번 써서 아래처럼 한 줄로 출력하세요. <code>end</code>를 써야 해요.</p>
+<script type="text/plain" class="expect">
+정찰 -> 침투 -> 보고
+</script>
+<script type="text/x-python">
+print("정찰")
+print("침투")
+print("보고")
+</script>
+<details><summary>힌트</summary><div><p>앞의 두 <code>print</code>에 <code>end=" -> "</code>를 붙이면 줄이 바뀌는 대신 화살표가 붙어요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+print("정찰", end=" -> ")
+print("침투", end=" -> ")
+print("보고")
+</script></div></details>
+</div>
+
+<div class="ex" data-id="1-3">
+<div class="exh"><b>연습 1-3 · 글자로 상자 그리기</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>아래 모양을 그대로 출력하세요. 방법은 자유예요. <code>print</code> 세 번, 또는 따옴표 세 개를 써도 돼요.</p>
+<script type="text/plain" class="expect">
++--------+
+| python |
++--------+
+</script>
+<script type="text/x-python">
+
+</script>
+<details><summary>힌트</summary><div><p>위아래 줄은 <code>+</code>, 하이픈 8개, <code>+</code>예요. 가운데 줄은 <code>|</code>, 공백, python, 공백, <code>|</code>예요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+print("+--------+")
+print("| python |")
+print("+--------+")
+</script></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"다음 코드의 출력은?","code":"print('5' + '5')","o":["10","55","'5' + '5'","오류"],"a":1,"e":"따옴표 안은 글자예요. 글자끼리 +를 하면 이어 붙여서 55가 돼요. 다음 장들에서 자세히 배워요."},
+{"q":"다음 코드의 출력은?","code":"print('A', 'B', 'C', sep='')","o":["A B C","ABC","A,B,C","A\\nB\\nC"],"a":1,"e":"sep을 빈 문자열로 바꾸면 값 사이에 아무것도 넣지 않아요."},
+{"q":"# 뒤에 쓴 글은 어떻게 될까요?","o":["화면에 출력된다","파이썬이 무시한다","오류가 난다","대문자로 바뀐다"],"a":1,"e":"# 뒤는 주석이라 실행되지 않아요."},
+{"q":"다음 중 오류가 나는 코드는?","o":["print(\"hi\")","print('hi')","Print(\"hi\")","print(\"\"\"hi\"\"\")"],"a":2,"e":"파이썬은 대소문자를 구분해요. Print라는 이름은 없어요."}]
+</script>
+<div class="sum"><b>1장 정리</b><ul><li><code>print(값)</code>은 값을 화면에 출력해요. 글자는 따옴표로 감싸요.</li><li>쉼표로 여러 값을 출력하고, <code>sep</code>로 사이 글자, <code>end</code>로 끝 글자를 바꿔요.</li><li><code>\n</code>은 줄바꿈, <code>"""</code>는 여러 줄 문자열이에요.</li><li><code>#</code> 뒤는 주석이에요. 기호는 반드시 영문 입력으로 써요.</li></ul></div>
+</section>
+
+<!-- ===================== 2장 ===================== -->
+<section class="view ch" id="ch-2" data-short="변수와 자료형" data-title="변수와 자료형" hidden>
+<p class="part">1부 · 기초 다지기</p>
+<h1>2장. 변수와 자료형</h1>
+<p class="meta">예상 시간 40분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li>변수를 만들고, 값을 바꾸고, 꺼내 쓸 수 있어요.</li><li>변수 이름을 규칙에 맞게 지을 수 있어요.</li><li>정수, 실수, 문자열, 불리언 네 가지 자료형을 구분할 수 있어요.</li><li><code>type()</code>으로 값의 종류를 확인할 수 있어요.</li></ul></div>
+
+<h2>변수는 이름표예요</h2>
+<p>프로그램은 값을 기억해 두었다가 나중에 다시 써야 할 때가 많아요. 이때 값에 <strong>이름을 붙여 두는 것</strong>이 변수예요. 값이 든 상자에 이름표를 붙인다고 생각하면 쉬워요.</p>
+<div class="diag"><div class="boxes">
+<div class="box"><div class="lab">name</div><div class="val">"민지"</div><span class="tag">문자열 str</span></div>
+<div class="box"><div class="lab">age</div><div class="val">20</div><span class="tag">정수 int</span></div>
+<div class="box"><div class="lab">height</div><div class="val">163.5</div><span class="tag">실수 float</span></div>
+<div class="box"><div class="lab">is_student</div><div class="val">True</div><span class="tag">불리언 bool</span></div>
+</div></div>
+<script type="text/x-python">
+name = "민지"
+age = 20
+height = 163.5
+is_student = True
+
+print(name)
+print(age)
+print(name, "님은", age, "살")
+</script>
+<p>여기서 <code>=</code>는 수학의 "같다"가 아니에요. <strong>"오른쪽 값을 왼쪽 이름에 넣어라"</strong>라는 뜻의 <strong>대입</strong>이에요. 그래서 항상 오른쪽을 먼저 계산하고, 그 결과를 왼쪽 이름에 붙여요.</p>
+<div class="note warn"><b>변수 이름에는 따옴표를 붙이지 않아요</b><p><code>print(name)</code>은 변수 name에 든 값 "민지"를 출력하지만, <code>print("name")</code>은 글자 name을 그대로 출력해요.</p></div>
+
+<h2>값 바꾸기</h2>
+<p>변수에 새 값을 대입하면 이전 값은 사라지고 새 값으로 바뀌어요.</p>
+<script type="text/x-python">
+score = 50
+print("처음 점수:", score)
+
+score = 80
+print("바뀐 점수:", score)
+
+score = score + 10   # 오른쪽 먼저: 80 + 10 = 90, 그걸 score에 다시 넣어요
+print("보너스 후:", score)
+</script>
+<p><code>score = score + 10</code>은 수학으로 보면 말이 안 되지만, 대입으로 읽으면 자연스러워요. "지금 score 값에 10을 더해서, 그걸 다시 score에 넣어라"라는 뜻이에요. 프로그래밍에서 정말 자주 쓰는 모양이에요.</p>
+
+<h2>변수 이름 짓는 규칙</h2>
+<div class="scroll"><table class="t">
+<thead><tr><th>규칙</th><th>되는 예</th><th>안 되는 예</th></tr></thead>
+<tbody>
+<tr><td>영문자, 숫자, 밑줄 <code>_</code>만 써요</td><td><code>user_name</code></td><td><code>user-name</code>, <code>user name</code></td></tr>
+<tr><td>숫자로 시작할 수 없어요</td><td><code>player1</code></td><td><code>1player</code></td></tr>
+<tr><td>대소문자를 구분해요</td><td><code>age</code>와 <code>Age</code>는 서로 다른 변수</td><td></td></tr>
+<tr><td>파이썬 예약어는 못 써요</td><td><code>class_name</code></td><td><code>class</code>, <code>if</code>, <code>for</code></td></tr>
+</tbody></table></div>
+<p>한글 변수 이름도 문법상 되지만, 실무에서는 영어를 써요. 여러 단어는 <code>login_count</code>처럼 <strong>소문자와 밑줄</strong>로 잇는 게 파이썬의 관례(snake_case)예요. 그리고 <code>a</code>, <code>x</code>보다 <code>price</code>, <code>user_id</code>처럼 <strong>의미가 드러나는 이름</strong>이 좋아요.</p>
+
+<h2>자료형: 값의 종류</h2>
+<p>모든 값에는 종류가 있어요. 이걸 <strong>자료형(type)</strong>이라고 해요. 처음에 꼭 알아야 할 네 가지예요.</p>
+<div class="scroll"><table class="t">
+<thead><tr><th>자료형</th><th>뜻</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><code>int</code></td><td>정수. 소수점이 없는 수</td><td><code>0</code>, <code>42</code>, <code>-7</code></td></tr>
+<tr><td><code>float</code></td><td>실수. 소수점이 있는 수</td><td><code>3.14</code>, <code>-0.5</code>, <code>2.0</code></td></tr>
+<tr><td><code>str</code></td><td>문자열. 따옴표로 감싼 글자</td><td><code>"hello"</code>, <code>"42"</code>, <code>""</code></td></tr>
+<tr><td><code>bool</code></td><td>불리언. 참 또는 거짓</td><td><code>True</code>, <code>False</code></td></tr>
+</tbody></table></div>
+<p><code>type()</code>에 값을 넣으면 자료형을 알려 줘요.</p>
+<script type="text/x-python">
+print(type(42))
+print(type(3.14))
+print(type("42"))
+print(type(True))
+</script>
+<p>세 번째 줄을 보세요. <code>"42"</code>는 숫자처럼 보여도 따옴표가 있어서 <strong>문자열</strong>이에요. 계산에 쓰려면 숫자로 바꿔야 해요. 이건 5장에서 배워요. <code>True</code>와 <code>False</code>는 첫 글자가 대문자여야 해요.</p>
+<div class="note tip"><b>값이 없음을 뜻하는 None</b><p>"아직 값이 없다"를 표현할 때는 <code>None</code>을 써요. 0이나 빈 문자열과는 다른, "없음" 그 자체예요. 나중에 함수를 배울 때 다시 만나요.</p></div>
+
+<h2>여러 변수를 한 번에</h2>
+<p>쉼표로 여러 변수에 한꺼번에 대입할 수 있어요. 두 변수의 값을 맞바꾸는 것도 한 줄이면 돼요.</p>
+<script type="text/x-python">
+x, y = 10, 20
+print(x, y)
+
+x, y = y, x      # 맞바꾸기
+print(x, y)
+</script>
+
+<h2>자주 하는 실수</h2>
+<p>만들지 않은 변수를 쓰거나, 이름을 잘못 쓰면 <code>NameError</code>가 나요. 아래 코드는 변수 이름에 오타가 있어요. 실행해서 오류를 보고 고쳐 보세요.</p>
+<script type="text/x-python" data-err>
+message = "반가워요"
+print(mesage)
+</script>
+<p>순서도 중요해요. 코드는 위에서 아래로 실행되니까, 변수는 <strong>쓰기 전에</strong> 먼저 만들어야 해요.</p>
+
+<div class="note sec"><b>보안에서는</b><p>코드 안에 비밀번호나 API 키를 <code>password = "qwer1234"</code>처럼 직접 적는 것을 <strong>하드코딩</strong>이라고 해요. 코드가 깃허브 같은 곳에 올라가면 누구나 볼 수 있어서, 실제로 이런 실수로 계정과 서버가 털리는 사고가 많아요. 비밀 값은 코드 밖(환경 변수나 별도 설정 파일)에 두는 습관을 지금부터 들이세요.</p></div>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="2-1">
+<div class="exh"><b>연습 2-1 · 자기소개 카드</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>변수 <code>name</code>에 <code>"파이썬"</code>, <code>age</code>에 <code>35</code>를 넣고, 두 변수를 사용해서 아래처럼 출력하세요. 출력에 이름과 나이를 직접 쓰지 말고 변수를 쓰세요.</p>
+<script type="text/plain" class="expect">
+이름: 파이썬
+나이: 35
+</script>
+<script type="text/x-python">
+name =
+age =
+
+</script>
+<details><summary>힌트</summary><div><p><code>print("이름:", name)</code>처럼 쉼표로 이어 쓰면 사이에 공백이 하나 들어가요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+name = "파이썬"
+age = 35
+print("이름:", name)
+print("나이:", age)
+</script></div></details>
+</div>
+
+<div class="ex" data-id="2-2">
+<div class="exh"><b>연습 2-2 · 값 맞바꾸기</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p><code>a = 3</code>, <code>b = 7</code>일 때, 두 변수의 값을 맞바꾼 뒤 <code>print(a, b)</code>로 출력하세요. 숫자 3과 7을 다시 직접 쓰면 안 돼요.</p>
+<script type="text/plain" class="expect">
+7 3
+</script>
+<script type="text/x-python">
+a = 3
+b = 7
+# 여기서 맞바꾸기
+
+print(a, b)
+</script>
+<details><summary>힌트</summary><div><p>이 장의 "여러 변수를 한 번에" 부분을 다시 보세요. 다른 방법으로는 임시 변수 <code>temp</code>에 하나를 잠깐 맡겨 두는 방법도 있어요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+a = 3
+b = 7
+a, b = b, a
+print(a, b)
+</script>
+<p>임시 변수를 쓰면 <code>temp = a</code>, <code>a = b</code>, <code>b = temp</code> 세 줄이 돼요. 다른 언어에서는 이 방법을 써요.</p></div></details>
+</div>
+
+<div class="ex" data-id="2-3">
+<div class="exh"><b>연습 2-3 · 자료형 맞히기</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>아래 네 변수의 자료형을 <code>type()</code>으로 하나씩 출력하세요. 실행하기 전에 무엇이 나올지 먼저 맞혀 보세요.</p>
+<script type="text/plain" class="expect">
+<class 'int'>
+<class 'float'>
+<class 'str'>
+<class 'bool'>
+</script>
+<script type="text/x-python">
+port = 443
+ratio = 0.75
+ip = "192.168.0.1"
+is_open = False
+
+</script>
+<details><summary>힌트</summary><div><p><code>print(type(port))</code>처럼 네 번 쓰면 돼요. <code>"192.168.0.1"</code>은 숫자처럼 보여도 따옴표가 있죠.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+port = 443
+ratio = 0.75
+ip = "192.168.0.1"
+is_open = False
+print(type(port))
+print(type(ratio))
+print(type(ip))
+print(type(is_open))
+</script></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"다음 코드를 실행하면 마지막에 출력되는 값은?","code":"n = 5\nn = n * 2\nn = n + 1\nprint(n)","o":["5","10","11","12"],"a":2,"e":"5 → 5*2=10 → 10+1=11 순서로 바뀌어요."},
+{"q":"변수 이름으로 쓸 수 없는 것은?","o":["user_id","_count","2nd_place","maxValue"],"a":2,"e":"변수 이름은 숫자로 시작할 수 없어요."},
+{"q":"type(\"3.14\")의 결과는?","o":["<class 'float'>","<class 'str'>","<class 'int'>","오류"],"a":1,"e":"따옴표로 감쌌으니 숫자처럼 보여도 문자열이에요."},
+{"q":"참을 뜻하는 불리언 값의 올바른 표기는?","o":["true","TRUE","True","\"True\""],"a":2,"e":"파이썬에서는 첫 글자만 대문자인 True, False예요. 따옴표를 붙이면 문자열이 돼요."}]
+</script>
+<div class="sum"><b>2장 정리</b><ul><li><code>이름 = 값</code>은 오른쪽 값을 왼쪽 이름에 넣는 대입이에요.</li><li>변수 이름은 영문자·숫자·밑줄, 숫자로 시작 금지, 대소문자 구분이에요.</li><li>기본 자료형: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>. <code>type()</code>으로 확인해요.</li><li><code>a, b = b, a</code>로 값을 맞바꿀 수 있어요.</li></ul></div>
+</section>
+
+<!-- ===================== 3장 ===================== -->
+<section class="view ch" id="ch-3" data-short="연산자" data-title="연산자" hidden>
+<p class="part">1부 · 기초 다지기</p>
+<h1>3장. 계산하고 비교하기: 연산자</h1>
+<p class="meta">예상 시간 40분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li>사칙연산과 몫, 나머지, 거듭제곱을 계산할 수 있어요.</li><li><code>+=</code> 같은 줄임 대입을 쓸 수 있어요.</li><li>비교 연산자와 <code>and</code>, <code>or</code>, <code>not</code>으로 참과 거짓을 따질 수 있어요.</li><li>문자열에 <code>+</code>와 <code>*</code>를 쓸 수 있어요.</li></ul></div>
+
+<h2>산술 연산자</h2>
+<div class="scroll"><table class="t">
+<thead><tr><th>연산자</th><th>뜻</th><th>예</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td><code>+</code></td><td>더하기</td><td><code>7 + 2</code></td><td><code>9</code></td></tr>
+<tr><td><code>-</code></td><td>빼기</td><td><code>7 - 2</code></td><td><code>5</code></td></tr>
+<tr><td><code>*</code></td><td>곱하기</td><td><code>7 * 2</code></td><td><code>14</code></td></tr>
+<tr><td><code>/</code></td><td>나누기 (결과는 항상 실수)</td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr>
+<tr><td><code>//</code></td><td>몫 (소수점 아래 버림)</td><td><code>7 // 2</code></td><td><code>3</code></td></tr>
+<tr><td><code>%</code></td><td>나머지</td><td><code>7 % 2</code></td><td><code>1</code></td></tr>
+<tr><td><code>**</code></td><td>거듭제곱</td><td><code>7 ** 2</code></td><td><code>49</code></td></tr>
+</tbody></table></div>
+<script type="text/x-python">
+print(7 + 2, 7 - 2, 7 * 2)
+print(7 / 2)
+print(7 // 2)
+print(7 % 2)
+print(2 ** 10)
+print(10 / 2)    # 나누어떨어져도 결과는 실수 5.0
+</script>
+<p><code>/</code>는 나누어떨어져도 결과가 <code>5.0</code>처럼 실수로 나와요. 정수 결과가 필요하면 <code>//</code>를 써요.</p>
+
+<h3>몫과 나머지는 생각보다 자주 써요</h3>
+<p>125분이 몇 시간 몇 분인지 구해 볼게요. 60으로 나눈 <strong>몫</strong>이 시간, <strong>나머지</strong>가 분이에요.</p>
+<script type="text/x-python">
+minutes = 125
+hours = minutes // 60
+rest = minutes % 60
+print(hours, "시간", rest, "분")
+</script>
+<p>나머지는 <strong>짝수와 홀수를 가를 때</strong>도 써요. 2로 나눈 나머지가 0이면 짝수, 1이면 홀수예요.</p>
+<script type="text/x-python">
+print(10 % 2)   # 0 → 짝수
+print(7 % 2)    # 1 → 홀수
+print(17 % 5)   # 17 = 5*3 + 2
+</script>
+
+<h3>계산 순서</h3>
+<p>수학과 같아요. 거듭제곱 → 곱하기·나누기 → 더하기·빼기 순서이고, 헷갈리면 괄호를 쓰면 돼요. 괄호는 읽는 사람에게도 친절해요.</p>
+<script type="text/x-python">
+print(2 + 3 * 4)
+print((2 + 3) * 4)
+</script>
+
+<h2>줄임 대입 연산자</h2>
+<p><code>count = count + 1</code>을 줄여서 <code>count += 1</code>로 쓸 수 있어요. 다른 연산자도 모두 돼요.</p>
+<script type="text/x-python">
+count = 10
+count += 5    # count = count + 5
+print(count)
+count -= 3    # count = count - 3
+print(count)
+count *= 2    # count = count * 2
+print(count)
+</script>
+
+<h2>비교 연산자: 결과는 True 아니면 False</h2>
+<div class="scroll"><table class="t">
+<thead><tr><th>연산자</th><th>뜻</th><th>예</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td><code>==</code></td><td>같다</td><td><code>3 == 3</code></td><td><code>True</code></td></tr>
+<tr><td><code>!=</code></td><td>다르다</td><td><code>3 != 3</code></td><td><code>False</code></td></tr>
+<tr><td><code>&gt;</code>, <code>&lt;</code></td><td>크다, 작다</td><td><code>5 &gt; 3</code></td><td><code>True</code></td></tr>
+<tr><td><code>&gt;=</code>, <code>&lt;=</code></td><td>크거나 같다, 작거나 같다</td><td><code>3 &lt;= 3</code></td><td><code>True</code></td></tr>
+</tbody></table></div>
+<script type="text/x-python">
+age = 19
+print(age >= 20)
+print(age == 19)
+print("abc" == "abc")
+print("abc" == "ABC")
+</script>
+<div class="note warn"><b>= 와 == 는 완전히 달라요</b><p><code>=</code>는 값을 넣는 대입, <code>==</code>는 같은지 묻는 비교예요. 조건을 쓸 때 <code>=</code> 하나만 쓰는 실수를 정말 많이 해요.</p></div>
+<p>파이썬에서는 <code>0 &lt;= x &lt; 10</code>처럼 비교를 이어 쓸 수도 있어요. "x가 0 이상 10 미만"이라는 뜻이에요.</p>
+
+<h2>논리 연산자: and, or, not</h2>
+<p>여러 조건을 묶을 때 써요.</p>
+<div class="scroll"><table class="t">
+<thead><tr><th>연산자</th><th>뜻</th><th>True가 되는 경우</th></tr></thead>
+<tbody>
+<tr><td><code>A and B</code></td><td>그리고</td><td>A와 B가 <strong>둘 다</strong> True일 때만</td></tr>
+<tr><td><code>A or B</code></td><td>또는</td><td>A와 B 중 <strong>하나라도</strong> True이면</td></tr>
+<tr><td><code>not A</code></td><td>반대</td><td>A가 False일 때</td></tr>
+</tbody></table></div>
+<script type="text/x-python">
+has_id = True
+has_password = False
+
+print(has_id and has_password)   # 둘 다 있어야 로그인
+print(has_id or has_password)    # 하나만 있어도 됨
+print(not has_password)
+
+age = 25
+print(age >= 20 and age < 30)    # 20대인가?
+</script>
+
+<h2>문자열 연산</h2>
+<p>문자열에 <code>+</code>를 쓰면 이어 붙이고, <code>*</code>를 쓰면 반복해요.</p>
+<script type="text/x-python">
+first = "파이"
+last = "썬"
+print(first + last)
+print("=" * 20)
+print("하" * 3)
+</script>
+<p>하지만 <strong>문자열과 숫자는 바로 더할 수 없어요</strong>. 실행해서 어떤 오류가 나는지 보세요.</p>
+<script type="text/x-python" data-err>
+age = 20
+print("나이: " + age)
+</script>
+<p>해결 방법은 숫자를 문자열로 바꾸는 <code>str(age)</code>를 쓰거나, 쉼표로 출력하거나, 다음 장에서 배울 f-string을 쓰는 거예요. <code>print("나이: " + str(age))</code>로 고쳐 보세요.</p>
+
+<h2>실수 계산의 함정</h2>
+<script type="text/x-python">
+print(0.1 + 0.2)
+print(round(0.1 + 0.2, 2))
+</script>
+<p><code>0.30000000000000004</code>가 나와요. 버그가 아니라, 컴퓨터가 소수를 2진수로 저장할 때 생기는 아주 작은 오차예요. 대부분의 언어에서 똑같아요. 보기 좋게 하려면 <code>round(값, 자릿수)</code>로 반올림해요. 그래서 돈처럼 정확해야 하는 계산에는 실수 대신 정수(원 단위)를 쓰는 경우가 많아요.</p>
+
+<div class="note sec"><b>보안에서는</b><p>나머지 연산 <code>%</code>는 암호학의 핵심 도구예요. 알파벳을 몇 칸씩 미는 카이사르 암호는 <code>(위치 + 3) % 26</code>으로 z 다음을 다시 a로 돌려요. RSA 같은 현대 암호도 "아주 큰 수의 나머지 연산" 위에 서 있어요. 17장에서 직접 카이사르 암호를 만들어 볼 거예요.</p></div>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="3-1">
+<div class="exh"><b>연습 3-1 · 초를 시, 분, 초로</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p><code>sec = 3725</code>를 시간, 분, 초로 바꿔 출력하세요. 출력 모양은 아래와 같아야 해요.</p>
+<script type="text/plain" class="expect">
+1 시간 2 분 5 초
+</script>
+<script type="text/x-python">
+sec = 3725
+
+</script>
+<details><summary>힌트</summary><div><p>1시간은 3600초예요. 시간은 <code>sec // 3600</code>, 남은 초는 <code>sec % 3600</code>이에요. 남은 초를 다시 60으로 나누면 분과 초가 나와요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+sec = 3725
+h = sec // 3600
+m = (sec % 3600) // 60
+s = sec % 60
+print(h, "시간", m, "분", s, "초")
+</script></div></details>
+</div>
+
+<div class="ex" data-id="3-2">
+<div class="exh"><b>연습 3-2 · 직사각형 넓이와 둘레</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>가로 <code>w = 7</code>, 세로 <code>h = 4</code>인 직사각형의 넓이와 둘레를 출력하세요.</p>
+<script type="text/plain" class="expect">
+넓이: 28
+둘레: 22
+</script>
+<script type="text/x-python">
+w = 7
+h = 4
+
+</script>
+<details><summary>힌트</summary><div><p>넓이는 가로 × 세로, 둘레는 (가로 + 세로) × 2예요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+w = 7
+h = 4
+print("넓이:", w * h)
+print("둘레:", (w + h) * 2)
+</script></div></details>
+</div>
+
+<div class="ex" data-id="3-3">
+<div class="exh"><b>연습 3-3 · 비밀번호 길이 검사</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>비밀번호 길이가 8 이상 <strong>그리고</strong> 64 이하이면 True를 출력하세요. <code>length = 12</code>로 확인한 다음, 다른 값으로도 바꿔 보세요.</p>
+<script type="text/plain" class="expect">
+True
+</script>
+<script type="text/x-python">
+length = 12
+
+</script>
+<details><summary>힌트</summary><div><p><code>length &gt;= 8 and length &lt;= 64</code>, 또는 이어 쓴 비교 <code>8 &lt;= length &lt;= 64</code>를 출력해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+length = 12
+print(8 <= length <= 64)
+</script></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"17 // 5 와 17 % 5 의 결과를 차례로 쓰면?","o":["3.4, 2","3, 2","3, 3","2, 3"],"a":1,"e":"17 = 5 × 3 + 2. 몫은 3, 나머지는 2예요."},
+{"q":"다음 코드의 출력은?","code":"x = 4\nx += 3\nx *= 2\nprint(x)","o":["11","14","10","7"],"a":1,"e":"4+3=7, 7*2=14예요."},
+{"q":"True and False or True 의 결과는?","o":["True","False","오류","None"],"a":0,"e":"and가 먼저 계산돼서 False, 그다음 False or True = True예요."},
+{"q":"print(10 / 5)의 출력은?","o":["2","2.0","'2'","5"],"a":1,"e":"/ 나눗셈의 결과는 항상 실수예요."}]
+</script>
+<div class="sum"><b>3장 정리</b><ul><li><code>/</code>는 실수 나눗셈, <code>//</code>는 몫, <code>%</code>는 나머지, <code>**</code>는 거듭제곱이에요.</li><li><code>x += 1</code>은 <code>x = x + 1</code>의 줄임이에요.</li><li>비교 결과는 <code>True</code>/<code>False</code>. 같은지 볼 때는 <code>==</code>예요.</li><li><code>and</code>는 둘 다, <code>or</code>는 하나라도, <code>not</code>은 반대예요.</li><li>문자열 + 숫자는 오류. <code>str()</code>로 바꿔서 붙여요.</li></ul></div>
+</section>
+
+<!-- ===================== 4장 ===================== -->
+<section class="view ch" id="ch-4" data-short="문자열" data-title="문자열 다루기" hidden>
+<p class="part">1부 · 기초 다지기</p>
+<h1>4장. 문자열 자유자재로 다루기</h1>
+<p class="meta">예상 시간 50분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li>인덱스로 글자 하나를, 슬라이싱으로 일부분을 꺼낼 수 있어요.</li><li>자주 쓰는 문자열 메서드를 쓸 수 있어요.</li><li>f-string으로 변수를 넣은 문장을 깔끔하게 만들 수 있어요.</li><li>이스케이프 문자를 알아요.</li></ul></div>
+
+<h2>인덱스: 글자마다 번호가 있어요</h2>
+<p>문자열의 글자에는 순서대로 번호가 붙어 있어요. 이 번호를 <strong>인덱스</strong>라고 해요. 중요한 점은 <strong>0부터 센다</strong>는 거예요. 뒤에서부터 셀 때는 -1부터 시작해요.</p>
+<div class="diag"><div class="cells">
+<div><span>0</span><span class="c">P</span><span>-6</span></div>
+<div><span>1</span><span class="c">Y</span><span>-5</span></div>
+<div><span>2</span><span class="c">T</span><span>-4</span></div>
+<div><span>3</span><span class="c">H</span><span>-3</span></div>
+<div><span>4</span><span class="c">O</span><span>-2</span></div>
+<div><span>5</span><span class="c">N</span><span>-1</span></div>
+</div></div>
+<script type="text/x-python">
+word = "PYTHON"
+print(word[0])    # 첫 글자
+print(word[3])
+print(word[-1])   # 마지막 글자
+print(len(word))  # 글자 수
+</script>
+<p><code>len()</code>은 길이(글자 수)를 알려 줘요. 길이가 6이면 인덱스는 0부터 5까지예요. 그래서 <code>word[6]</code>은 범위를 벗어나 <code>IndexError</code>가 나요.</p>
+
+<h2>슬라이싱: 일부분 잘라 내기</h2>
+<p><code>문자열[시작:끝]</code>은 시작 인덱스부터 끝 인덱스 <strong>바로 앞까지</strong> 잘라요. 끝 번호는 포함되지 않는다는 게 핵심이에요.</p>
+<script type="text/x-python">
+word = "PYTHON"
+print(word[0:2])   # 0, 1번 → PY
+print(word[2:5])   # 2, 3, 4번 → THO
+print(word[:3])    # 처음부터 2번까지
+print(word[3:])    # 3번부터 끝까지
+print(word[-2:])   # 뒤에서 두 글자
+print(word[::2])   # 두 칸씩 건너뛰며
+print(word[::-1])  # 거꾸로 뒤집기
+</script>
+<p>시작을 비우면 "처음부터", 끝을 비우면 "끝까지"예요. 세 번째 값은 몇 칸씩 건너뛸지(step)이고, -1이면 거꾸로 가요. <code>[::-1]</code>은 문자열 뒤집기의 단골 표현이에요.</p>
+<div class="note tip"><b>끝을 포함하지 않는 이유</b><p><code>s[:3]</code>과 <code>s[3:]</code>을 합치면 빈틈없이 원래 문자열이 돼요. 그리고 <code>s[2:5]</code>의 길이는 5-2=3으로 바로 계산돼요. 처음엔 헷갈리지만 쓰다 보면 편해요.</p></div>
+
+<h2>문자열은 바꿀 수 없어요</h2>
+<p>문자열의 글자 하나를 직접 바꿀 수는 없어요. 이런 성질을 <strong>불변(immutable)</strong>이라고 해요.</p>
+<script type="text/x-python" data-err>
+word = "python"
+word[0] = "P"
+</script>
+<p>대신 새 문자열을 만들어서 다시 대입하면 돼요. <code>word = "P" + word[1:]</code>처럼요.</p>
+
+<h2>문자열 메서드</h2>
+<p>문자열 뒤에 점을 찍고 쓰는 기능을 <strong>메서드</strong>라고 해요. 원래 문자열은 그대로 두고 <strong>새 결과를 돌려줘요</strong>.</p>
+<div class="scroll"><table class="t">
+<thead><tr><th>메서드</th><th>하는 일</th></tr></thead>
+<tbody>
+<tr><td><code>upper()</code> / <code>lower()</code></td><td>모두 대문자 / 소문자로</td></tr>
+<tr><td><code>strip()</code></td><td>양쪽 끝 공백과 줄바꿈 제거</td></tr>
+<tr><td><code>replace(a, b)</code></td><td>a를 모두 b로 바꾸기</td></tr>
+<tr><td><code>split(구분자)</code></td><td>구분자로 쪼개서 리스트로 (9장에서 자세히)</td></tr>
+<tr><td><code>구분자.join(리스트)</code></td><td>리스트를 구분자로 이어 붙이기</td></tr>
+<tr><td><code>find(a)</code></td><td>a가 처음 나오는 인덱스. 없으면 -1</td></tr>
+<tr><td><code>count(a)</code></td><td>a가 몇 번 나오는지</td></tr>
+<tr><td><code>startswith(a)</code> / <code>endswith(a)</code></td><td>a로 시작하는지 / 끝나는지</td></tr>
+<tr><td><code>isdigit()</code></td><td>모두 숫자로만 되어 있는지</td></tr>
+</tbody></table></div>
+<script type="text/x-python">
+s = "  Hello Python  "
+print("[" + s.strip() + "]")
+print(s.upper())
+print(s.lower())
+print(s.replace("Python", "World"))
+
+url = "https://example.com/login"
+print(url.startswith("https"))
+print(url.find("/login"))
+print(url.count("/"))
+
+print("12345".isdigit(), "12a45".isdigit())
+print("a,b,c".split(","))
+print("-".join(["2026", "12", "09"]))
+</script>
+<p>메서드는 원본을 바꾸지 않는다는 점을 꼭 기억하세요. <code>s.upper()</code>만 쓰면 s는 그대로예요. 바뀐 값을 쓰려면 <code>s = s.upper()</code>처럼 다시 대입해요.</p>
+
+<h3>in: 포함되어 있나요?</h3>
+<script type="text/x-python">
+log = "Failed password for root from 10.0.0.5"
+print("Failed" in log)
+print("admin" in log)
+print("admin" not in log)
+</script>
+
+<h2>f-string: 변수를 넣은 문장 만들기</h2>
+<p>따옴표 앞에 <code>f</code>를 붙이면, 문자열 안에서 <code>{}</code> 안에 변수나 계산식을 바로 넣을 수 있어요. 요즘 파이썬에서 가장 많이 쓰는 방법이에요.</p>
+<script type="text/x-python">
+name = "민지"
+age = 20
+print(f"{name}님은 {age}살입니다.")
+print(f"내년에는 {age + 1}살이 돼요.")
+</script>
+<h3>숫자 모양 맞추기</h3>
+<p><code>{}</code> 안에서 콜론 <code>:</code> 뒤에 형식을 쓰면 숫자를 원하는 모양으로 바꿀 수 있어요.</p>
+<script type="text/x-python">
+pi = 3.14159265
+price = 1234567
+print(f"{pi:.2f}")       # 소수점 둘째 자리까지
+print(f"{price:,}원")    # 천 단위 쉼표
+print(f"[{7:>5}]")       # 5칸 오른쪽 정렬
+print(f"[{7:<5}]")       # 5칸 왼쪽 정렬
+print(f"[{7:05}]")       # 5칸, 빈 곳은 0으로
+print(f"{0.875:.1%}")    # 퍼센트
+</script>
+
+<h2>이스케이프 문자</h2>
+<p>역슬래시 <code>\</code> 뒤의 글자는 특별한 뜻이 돼요.</p>
+<div class="scroll"><table class="t">
+<thead><tr><th>표기</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><code>\n</code></td><td>줄바꿈</td></tr>
+<tr><td><code>\t</code></td><td>탭 (넓은 띄어쓰기)</td></tr>
+<tr><td><code>\\</code></td><td>역슬래시 문자 자체</td></tr>
+<tr><td><code>\'</code>, <code>\"</code></td><td>따옴표 문자 자체</td></tr>
+</tbody></table></div>
+<script type="text/x-python">
+print("이름\t나이\n민지\t20")
+print("경로: C:\\Users\\minji")
+print('It\'s OK')
+print(r"C:\new\test")    # r을 붙이면 \를 글자 그대로
+</script>
+<p>따옴표 앞에 <code>r</code>을 붙인 <strong>raw 문자열</strong>은 역슬래시를 특별하게 해석하지 않아요. 윈도우 경로나, 17장의 정규 표현식에서 자주 써요.</p>
+
+<div class="note sec"><b>보안에서는: 단순 치환 필터의 함정</b><p>웹 해킹을 막겠다고 입력에서 <code>&lt;script&gt;</code>라는 글자를 <code>replace</code>로 지우는 필터를 만들었다고 해 볼게요. 공격자가 아래처럼 입력하면 어떻게 될까요? 실행해 보세요.</p></div>
+<script type="text/x-python">
+user_input = "<scr<script>ipt>alert(1)</scr<script>ipt>"
+filtered = user_input.replace("<script>", "")
+print(filtered)
+</script>
+<p>가운데 <code>&lt;script&gt;</code>가 지워지면서 앞뒤 조각이 합쳐져 오히려 진짜 <code>&lt;script&gt;</code>가 만들어져요. 이렇게 <strong>나쁜 것을 지우는 방식(블랙리스트)</strong>은 쉽게 우회돼요. 그래서 보안에서는 허용할 것만 정해 두는 방식(화이트리스트)이나, 특수 문자를 안전한 표기로 바꾸는 방식(이스케이프)을 써요. 문자열 다루기를 잘 알아야 이런 허점이 보여요.</p>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="4-1">
+<div class="exh"><b>연습 4-1 · 이메일 쪼개기</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p><code>email = "hacker@dreamhack.io"</code>에서 <code>@</code> 앞의 아이디와 뒤의 도메인을 따로 출력하세요. <code>find()</code>와 슬라이싱을 쓰세요.</p>
+<script type="text/plain" class="expect">
+아이디: hacker
+도메인: dreamhack.io
+</script>
+<script type="text/x-python">
+email = "hacker@dreamhack.io"
+
+</script>
+<details><summary>힌트</summary><div><p><code>at = email.find("@")</code>로 @의 위치를 구해요. 아이디는 <code>email[:at]</code>, 도메인은 @ 바로 다음부터니까 <code>email[at + 1:]</code>이에요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+email = "hacker@dreamhack.io"
+at = email.find("@")
+print("아이디:", email[:at])
+print("도메인:", email[at + 1:])
+</script>
+<p><code>email.split("@")</code>을 쓰는 방법도 있어요. 9장에서 리스트를 배우면 해 보세요.</p></div></details>
+</div>
+
+<div class="ex" data-id="4-2">
+<div class="exh"><b>연습 4-2 · 거꾸로 읽어도 같은 말</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>앞에서 읽든 뒤에서 읽든 같은 단어를 회문이라고 해요. <code>word</code>가 회문이면 True를 출력하세요.</p>
+<script type="text/plain" class="expect">
+True
+</script>
+<script type="text/x-python">
+word = "level"
+
+</script>
+<details><summary>힌트</summary><div><p>뒤집은 문자열은 <code>word[::-1]</code>이에요. 원래 문자열과 <code>==</code>로 비교해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+word = "level"
+print(word == word[::-1])
+</script></div></details>
+</div>
+
+<div class="ex" data-id="4-3">
+<div class="exh"><b>연습 4-3 · 영수증 한 줄</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>f-string을 써서 아래처럼 출력하세요. 가격에는 천 단위 쉼표가 있어야 해요.</p>
+<script type="text/plain" class="expect">
+키보드 2개 = 90,000원
+</script>
+<script type="text/x-python">
+item = "키보드"
+price = 45000
+qty = 2
+
+</script>
+<details><summary>힌트</summary><div><p>합계는 <code>price * qty</code>예요. f-string 안에서 <code>{price * qty:,}</code>처럼 계산과 형식을 함께 쓸 수 있어요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+item = "키보드"
+price = 45000
+qty = 2
+print(f"{item} {qty}개 = {price * qty:,}원")
+</script></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"s = 'security' 일 때 s[2:5]는?","o":["cur","ecu","curi","ecur"],"a":0,"e":"인덱스 2, 3, 4의 글자 c, u, r이에요. 5번은 포함되지 않아요."},
+{"q":"s = 'hello' 일 때 s[-1]은?","o":["h","o","오류","l"],"a":1,"e":"-1은 마지막 글자예요."},
+{"q":"다음 코드의 출력은?","code":"s = 'abc'\ns.upper()\nprint(s)","o":["ABC","abc","Abc","오류"],"a":1,"e":"메서드는 원본을 바꾸지 않아요. s = s.upper()로 다시 대입해야 바뀌어요."},
+{"q":"f'{3.14159:.1f}'의 결과는?","o":["3.14159","3.1","3","3.14"],"a":1,"e":".1f는 소수점 첫째 자리까지 반올림해서 보여 줘요."}]
+</script>
+<div class="sum"><b>4장 정리</b><ul><li>인덱스는 0부터, 뒤에서는 -1부터. <code>len()</code>은 길이예요.</li><li><code>s[시작:끝:간격]</code>에서 끝은 포함되지 않아요. <code>s[::-1]</code>은 뒤집기.</li><li>문자열은 불변이에요. 메서드는 새 값을 돌려줘요.</li><li><code>f"{변수}"</code>, <code>{x:.2f}</code>, <code>{n:,}</code>로 깔끔하게 출력해요.</li><li>단순히 나쁜 글자를 지우는 필터는 우회될 수 있어요.</li></ul></div>
+</section>
+
+<!-- ===================== 5장 ===================== -->
+<section class="view ch" id="ch-5" data-short="입력과 형변환" data-title="입력과 형변환" hidden>
+<p class="part">1부 · 기초 다지기</p>
+<h1>5장. 입력받기와 형변환</h1>
+<p class="meta">예상 시간 35분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li><code>input()</code>으로 사용자에게 값을 받을 수 있어요.</li><li><code>input()</code>이 항상 문자열을 돌려준다는 걸 알아요.</li><li><code>int()</code>, <code>float()</code>, <code>str()</code>로 자료형을 바꿀 수 있어요.</li><li>잘못된 입력이 왜 위험한지 알아요.</li></ul></div>
+
+<h2>input(): 사용자에게 물어보기</h2>
+<p>지금까지는 값을 코드에 직접 적었어요. <code>input()</code>을 쓰면 프로그램이 실행되는 도중에 사용자에게 값을 입력받을 수 있어요. 괄호 안의 글자는 질문(프롬프트)으로 화면에 보여요.</p>
+<div class="note tip"><b>이 사이트에서 입력하는 방법</b><p>진짜 파이썬은 실행 중에 멈춰서 키보드 입력을 기다려요. 이 사이트에서는 코드 칸 아래 <strong>입력값</strong> 칸에 미리 적어 두면, <code>input()</code>이 나올 때마다 <strong>한 줄씩 차례로</strong> 가져가요. 입력값을 바꿔 가며 여러 번 실행해 보세요.</p></div>
+<script type="text/plain" class="stdin">
+민지
+</script>
+<script type="text/x-python">
+name = input("이름이 뭐예요? ")
+print("반가워요,", name)
+</script>
+<p>실행 결과에는 질문과 입력한 값이 같이 보여요. 진짜 터미널에서 실행했을 때와 같은 모양이에요.</p>
+
+<h2>input()은 항상 문자열을 줘요</h2>
+<p>이게 이 장에서 가장 중요한 내용이에요. 숫자를 입력해도 <code>input()</code>이 돌려주는 값은 <strong>문자열</strong>이에요. 그래서 바로 계산하면 이상한 결과가 나와요.</p>
+<script type="text/plain" class="stdin">
+10
+20
+</script>
+<script type="text/x-python">
+a = input("첫 번째 수: ")
+b = input("두 번째 수: ")
+print(type(a))
+print(a + b)    # 30이 아니라 1020!
+</script>
+<p><code>"10" + "20"</code>은 문자열 이어 붙이기라서 <code>1020</code>이 돼요. 숫자로 계산하려면 먼저 숫자로 바꿔야 해요.</p>
+
+<h2>형변환: 자료형 바꾸기</h2>
+<div class="scroll"><table class="t">
+<thead><tr><th>함수</th><th>하는 일</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><code>int(x)</code></td><td>정수로</td><td><code>int("42")</code> → <code>42</code>, <code>int(3.9)</code> → <code>3</code> (버림)</td></tr>
+<tr><td><code>float(x)</code></td><td>실수로</td><td><code>float("3.5")</code> → <code>3.5</code></td></tr>
+<tr><td><code>str(x)</code></td><td>문자열로</td><td><code>str(42)</code> → <code>"42"</code></td></tr>
+<tr><td><code>bool(x)</code></td><td>참/거짓으로</td><td><code>bool(0)</code> → <code>False</code>, <code>bool("hi")</code> → <code>True</code></td></tr>
+</tbody></table></div>
+<script type="text/plain" class="stdin">
+10
+20
+</script>
+<script type="text/x-python">
+a = int(input("첫 번째 수: "))
+b = int(input("두 번째 수: "))
+print("합:", a + b)
+print("평균:", (a + b) / 2)
+</script>
+<p><code>int(input(...))</code>는 안쪽부터 읽어요. ① <code>input</code>이 문자열을 받고 ② <code>int</code>가 그걸 정수로 바꿔요. 숫자를 입력받을 때 거의 항상 쓰는 모양이에요.</p>
+
+<h3>바꿀 수 없는 값을 바꾸려 하면</h3>
+<p>글자를 정수로 바꾸려 하면 <code>ValueError</code>가 나요. 소수점이 있는 문자열도 <code>int()</code>로는 바로 못 바꿔요.</p>
+<script type="text/x-python" data-err>
+print(int("3.5"))
+</script>
+<p><code>int(float("3.5"))</code>처럼 실수로 먼저 바꾼 뒤 정수로 바꾸면 돼요. 사용자가 엉뚱한 값을 넣어 프로그램이 멈추는 문제는 12장 예외 처리에서 제대로 해결해요.</p>
+
+<h2>한 줄에 여러 값 입력받기</h2>
+<p>사용자가 <code>3 7</code>처럼 공백으로 구분해 입력하면, <code>split()</code>으로 쪼갤 수 있어요. 쪼갠 값도 문자열이니 숫자로 바꿔야 해요.</p>
+<script type="text/plain" class="stdin">
+3 7
+</script>
+<script type="text/x-python">
+a, b = input("두 수를 공백으로 구분해 입력: ").split()
+a = int(a)
+b = int(b)
+print(a, "x", b, "=", a * b)
+</script>
+
+<div class="note sec"><b>보안에서는: 사용자 입력은 절대 믿지 마세요</b><p>보안의 가장 기본 원칙이 "사용자 입력을 믿지 말라"예요. 나이를 물었는데 <code>-5</code>, <code>99999999</code>, <code>abc</code>, 혹은 아주 긴 글자를 넣을 수도 있어요. SQL 인젝션, XSS 같은 유명한 공격도 대부분 "입력을 검사 없이 그대로 썼다"는 데서 시작해요. 입력을 받으면 <strong>형식이 맞는지, 범위가 맞는지</strong> 먼저 확인하는 습관을 들이세요. 다음 장의 조건문으로 그 검사를 할 수 있어요.</p></div>
+<script type="text/plain" class="stdin">
+12a
+</script>
+<script type="text/x-python">
+raw = input("나이: ")
+print("숫자로만 되어 있나요?", raw.isdigit())
+</script>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="5-1">
+<div class="exh"><b>연습 5-1 · 인사하기</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>이름을 입력받아 아래처럼 인사하세요. 입력값 칸에는 <code>민지</code>가 들어 있어요.</p>
+<script type="text/plain" class="expect">
+안녕하세요, 민지님!
+</script>
+<script type="text/plain" class="stdin">
+민지
+</script>
+<script type="text/x-python">
+name = input("이름: ")
+
+</script>
+<details><summary>힌트</summary><div><p>f-string으로 <code>f"안녕하세요, {name}님!"</code>을 출력해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+name = input("이름: ")
+print(f"안녕하세요, {name}님!")
+</script></div></details>
+</div>
+
+<div class="ex" data-id="5-2">
+<div class="exh"><b>연습 5-2 · 두 수의 합</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>정수 두 개를 한 줄에 하나씩 입력받아 합을 출력하세요.</p>
+<script type="text/plain" class="expect">
+합계: 42
+</script>
+<script type="text/plain" class="stdin">
+12
+30
+</script>
+<script type="text/x-python">
+a = input("첫 번째: ")
+b = input("두 번째: ")
+print("합계:", a + b)
+</script>
+<details><summary>힌트</summary><div><p>지금 코드는 1230이 나와요. 각각 <code>int()</code>로 감싸 주세요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+a = int(input("첫 번째: "))
+b = int(input("두 번째: "))
+print("합계:", a + b)
+</script></div></details>
+</div>
+
+<div class="ex" data-id="5-3">
+<div class="exh"><b>연습 5-3 · 섭씨를 화씨로</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>섭씨 온도(소수일 수 있음)를 입력받아 화씨로 바꿔 소수점 첫째 자리까지 출력하세요. 공식은 <code>화씨 = 섭씨 × 9 / 5 + 32</code>예요.</p>
+<script type="text/plain" class="expect">
+화씨 97.7도
+</script>
+<script type="text/plain" class="stdin">
+36.5
+</script>
+<script type="text/x-python">
+
+</script>
+<details><summary>힌트</summary><div><p>소수를 받으니 <code>float(input(...))</code>을 써요. 출력은 <code>f"화씨 {f:.1f}도"</code>예요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+c = float(input("섭씨: "))
+f = c * 9 / 5 + 32
+print(f"화씨 {f:.1f}도")
+</script></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"사용자가 5를 입력했을 때 x의 자료형은?","code":"x = input()","o":["int","str","float","bool"],"a":1,"e":"input()은 무엇을 입력하든 항상 문자열을 돌려줘요."},
+{"q":"int(7.9)의 결과는?","o":["8","7","7.9","오류"],"a":1,"e":"int()는 소수점 아래를 반올림하지 않고 버려요."},
+{"q":"int('abc')를 실행하면?","o":["0","'abc'","ValueError","None"],"a":2,"e":"정수로 바꿀 수 없는 문자열이라 ValueError가 나요."}]
+</script>
+<div class="sum"><b>5장 정리</b><ul><li><code>input("질문")</code>은 입력을 받아 <strong>문자열</strong>로 돌려줘요.</li><li>숫자로 쓰려면 <code>int(input())</code>, <code>float(input())</code>.</li><li>바꿀 수 없는 값은 <code>ValueError</code>가 나요.</li><li>사용자 입력은 항상 검사한 뒤에 써요.</li></ul></div>
+</section>
+
+<!-- ===================== 6장 ===================== -->
+<section class="view ch" id="ch-6" data-short="조건문" data-title="조건문 if" hidden>
+<p class="part">2부 · 흐름 제어</p>
+<h1>6장. 상황에 따라 다르게: 조건문</h1>
+<p class="meta">예상 시간 50분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li><code>if</code>, <code>elif</code>, <code>else</code>로 조건에 따라 다른 코드를 실행할 수 있어요.</li><li>들여쓰기가 왜 중요한지 알아요.</li><li>조건을 어떤 순서로 써야 하는지 판단할 수 있어요.</li><li>조건문에서 생기는 보안 버그를 하나 알아요.</li></ul></div>
+
+<h2>if: 조건이 참일 때만</h2>
+<p>"비가 오면 우산을 챙긴다"처럼, 조건에 따라 할 일이 달라질 때 <code>if</code>를 써요.</p>
+<div class="diag"><div class="flow">
+<div class="st q">조건이 참인가?</div>
+<div class="two"><div><span class="ar">↓ True</span><div class="st">들여쓴 코드 실행</div></div><div><span class="ar">↓ False</span><div class="st">건너뜀</div></div></div>
+<div class="ar">↓</div>
+<div class="st">다음 코드로</div>
+</div></div>
+<script type="text/x-python">
+temperature = 31
+
+if temperature >= 30:
+    print("폭염 주의!")
+    print("물을 자주 마시세요.")
+
+print("오늘의 날씨 안내 끝")
+</script>
+<p>모양을 잘 보세요. 세 가지가 꼭 필요해요.</p>
+<ol>
+<li><code>if</code> 뒤에 조건을 쓰고</li>
+<li>줄 끝에 <strong>콜론 <code>:</code></strong>을 붙이고</li>
+<li>조건이 참일 때 실행할 코드는 <strong>공백 4칸 들여쓰기</strong>를 해요.</li>
+</ol>
+<p>들여쓴 줄들을 <strong>블록</strong>이라고 해요. 파이썬은 들여쓰기로 "여기서부터 여기까지가 if에 속한 코드"를 구분해요. 마지막 줄은 들여쓰지 않았으니 조건과 상관없이 항상 실행돼요. <code>temperature</code>를 25로 바꿔서 다시 실행해 보세요.</p>
+
+<h2>else: 아니면</h2>
+<script type="text/plain" class="stdin">
+17
+</script>
+<script type="text/x-python">
+age = int(input("나이: "))
+
+if age >= 19:
+    print("성인입니다.")
+else:
+    print("미성년자입니다.")
+</script>
+<p><code>else</code>는 조건이 거짓일 때 실행돼요. 둘 중 하나는 반드시 실행되고, 둘 다 실행되는 일은 없어요.</p>
+
+<h2>elif: 여러 갈래로 나누기</h2>
+<p>갈래가 셋 이상이면 <code>elif</code>(else if의 줄임)를 써요. 위에서부터 차례로 검사하다가 <strong>처음으로 참인 곳 하나만</strong> 실행하고 나머지는 건너뛰어요.</p>
+<script type="text/plain" class="stdin">
+85
+</script>
+<script type="text/x-python">
+score = int(input("점수: "))
+
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+elif score >= 70:
+    grade = "C"
+else:
+    grade = "F"
+
+print("학점:", grade)
+</script>
+<div class="note warn"><b>조건의 순서가 중요해요</b><p>85점은 <code>score &gt;= 70</code>도 참이에요. 그런데도 B가 나오는 건, 위에서부터 검사해서 <code>score &gt;= 80</code>에서 먼저 걸렸기 때문이에요. 만약 <code>score &gt;= 70</code>을 맨 위에 쓰면 85점도 C가 돼요. 범위를 나눌 때는 <strong>좁은 조건, 큰 값부터</strong> 써요.</p></div>
+
+<h2>조건 안에 조건 (중첩)</h2>
+<script type="text/plain" class="stdin">
+admin
+1234
+</script>
+<script type="text/x-python">
+user = input("아이디: ")
+pw = input("비밀번호: ")
+
+if user == "admin":
+    if pw == "1234":
+        print("관리자 로그인 성공")
+    else:
+        print("비밀번호가 틀렸습니다")
+else:
+    print("없는 아이디입니다")
+</script>
+<p>들여쓰기가 두 단계(8칸)가 되면서 안쪽 if가 바깥 if에 속하게 돼요. 너무 깊어지면 읽기 어려우니, <code>and</code>로 합칠 수 있으면 합쳐요.</p>
+
+<h2>참과 거짓으로 취급되는 값</h2>
+<p>조건 자리에는 <code>True</code>/<code>False</code>가 아닌 값도 올 수 있어요. 이때 다음 값들은 <strong>거짓</strong>으로 취급하고, 나머지는 모두 참이에요.</p>
+<ul><li><code>0</code>, <code>0.0</code></li><li>빈 문자열 <code>""</code></li><li>빈 리스트 <code>[]</code> 등 비어 있는 것들</li><li><code>None</code></li></ul>
+<script type="text/x-python">
+name = ""
+if name:
+    print("이름:", name)
+else:
+    print("이름이 비어 있어요")
+</script>
+
+<h2>한 줄로 쓰는 조건 표현식</h2>
+<p>간단한 경우에는 <code>값1 if 조건 else 값2</code>로 한 줄에 쓸 수 있어요.</p>
+<script type="text/x-python">
+n = 7
+kind = "짝수" if n % 2 == 0 else "홀수"
+print(n, "은(는)", kind)
+</script>
+
+<h2>자주 하는 실수</h2>
+<div class="note warn"><b>조건문 오류 체크리스트</b><ul>
+<li>콜론 <code>:</code>을 빠뜨림 → SyntaxError</li>
+<li>들여쓰기를 안 함, 또는 칸 수가 섞임(3칸, 4칸) → IndentationError</li>
+<li>비교에 <code>=</code> 하나를 씀 → SyntaxError</li>
+<li><code>else</code> 뒤에 조건을 씀 (<code>else x &gt; 3:</code>) → 조건은 <code>elif</code>에만</li>
+</ul></div>
+<script type="text/x-python" data-err>
+x = 5
+if x > 3:
+print("3보다 커요")
+</script>
+
+<div class="note sec"><b>보안에서는: 항상 참이 되는 조건</b><p>아래 코드는 관리자만 들어가게 하려는 의도였어요. 그런데 role이 <code>"guest"</code>인데도 통과해요. 실행해서 확인해 보세요.</p></div>
+<script type="text/x-python">
+role = "guest"
+
+if role == "admin" or "superuser":
+    print("관리자 페이지 접근 허용")
+else:
+    print("접근 거부")
+</script>
+<p>파이썬은 이 조건을 <code>(role == "admin") or ("superuser")</code>로 읽어요. 뒤쪽 <code>"superuser"</code>는 비어 있지 않은 문자열이라 항상 참이에요. 그래서 누구나 통과해요. 올바른 코드는 <code>role == "admin" or role == "superuser"</code>예요. 이런 작은 논리 실수가 실제로 <strong>인증 우회</strong> 취약점이 돼요. 고쳐서 다시 실행해 보세요.</p>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="6-1">
+<div class="exh"><b>연습 6-1 · 짝수와 홀수</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>정수를 입력받아 짝수면 <code>짝수</code>, 홀수면 <code>홀수</code>를 출력하세요.</p>
+<script type="text/plain" class="expect">
+홀수
+</script>
+<script type="text/plain" class="stdin">
+7
+</script>
+<script type="text/x-python">
+n = int(input("정수: "))
+
+</script>
+<details><summary>힌트</summary><div><p>2로 나눈 나머지 <code>n % 2</code>가 0이면 짝수예요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+n = int(input("정수: "))
+if n % 2 == 0:
+    print("짝수")
+else:
+    print("홀수")
+</script></div></details>
+</div>
+
+<div class="ex" data-id="6-2">
+<div class="exh"><b>연습 6-2 · 학점 계산기 완성</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>90 이상 A, 80 이상 B, 70 이상 C, 60 이상 D, 나머지는 F를 출력하세요. 0보다 작거나 100보다 큰 점수는 <code>잘못된 점수</code>를 출력하세요. 입력값을 여러 가지로 바꿔 보세요.</p>
+<script type="text/plain" class="expect">
+D
+</script>
+<script type="text/plain" class="stdin">
+64
+</script>
+<script type="text/x-python">
+score = int(input("점수: "))
+
+</script>
+<details><summary>힌트</summary><div><p>잘못된 점수 검사를 맨 먼저 하세요: <code>if score &lt; 0 or score &gt; 100:</code>. 그다음 <code>elif score &gt;= 90:</code>부터 이어 가요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+score = int(input("점수: "))
+if score < 0 or score > 100:
+    print("잘못된 점수")
+elif score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+elif score >= 70:
+    print("C")
+elif score >= 60:
+    print("D")
+else:
+    print("F")
+</script>
+<p>입력을 먼저 검사하는 것, 이게 앞 장에서 말한 "입력을 믿지 말라"의 실천이에요.</p></div></details>
+</div>
+
+<div class="ex" data-id="6-3">
+<div class="exh"><b>연습 6-3 · 로그인 검사</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>아이디와 비밀번호를 차례로 입력받아요. 아이디가 <code>admin</code>이고 비밀번호가 <code>S3cure!</code>이면 <code>로그인 성공</code>, 그 밖에는 <code>아이디 또는 비밀번호가 틀렸습니다</code>를 출력하세요.</p>
+<script type="text/plain" class="expect">
+로그인 성공
+</script>
+<script type="text/plain" class="stdin">
+admin
+S3cure!
+</script>
+<script type="text/x-python">
+
+</script>
+<details><summary>힌트</summary><div><p><code>if user == "admin" and pw == "S3cure!":</code> 한 줄로 두 조건을 함께 검사할 수 있어요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+user = input("아이디: ")
+pw = input("비밀번호: ")
+if user == "admin" and pw == "S3cure!":
+    print("로그인 성공")
+else:
+    print("아이디 또는 비밀번호가 틀렸습니다")
+</script>
+<p>실제 서비스가 "없는 아이디"와 "틀린 비밀번호"를 구분해서 알려 주지 않는 이유가 있어요. 구분해 주면 공격자가 어떤 아이디가 존재하는지 알아낼 수 있거든요(계정 열거 공격).</p></div></details>
+</div>
+
+<div class="ex" data-id="6-4">
+<div class="exh"><b>연습 6-4 · 윤년 판별</b><span class="lvl">도전</span><span class="ok">해결했어요</span></div>
+<p>연도를 입력받아 윤년이면 <code>윤년</code>, 아니면 <code>평년</code>을 출력하세요. 윤년은 <strong>4로 나누어떨어지면서 100으로는 나누어떨어지지 않는 해</strong>, 또는 <strong>400으로 나누어떨어지는 해</strong>예요. (2024 윤년, 1900 평년, 2000 윤년)</p>
+<script type="text/plain" class="expect">
+윤년
+</script>
+<script type="text/plain" class="stdin">
+2000
+</script>
+<script type="text/x-python">
+
+</script>
+<details><summary>힌트</summary><div><p>조건을 그대로 옮기면 <code>(y % 4 == 0 and y % 100 != 0) or y % 400 == 0</code>이에요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+y = int(input("연도: "))
+if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0:
+    print("윤년")
+else:
+    print("평년")
+</script></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"x = 75일 때 출력은?","code":"if x >= 60:\n    print('D')\nelif x >= 70:\n    print('C')\nelse:\n    print('F')","o":["C","D","C와 D","F"],"a":1,"e":"위에서부터 검사해서 x >= 60이 먼저 참이 되므로 D만 출력돼요. 순서가 잘못된 코드예요."},
+{"q":"다음 중 조건에서 거짓으로 취급되는 값은?","o":["\"0\"","\" \"","0","-1"],"a":2,"e":"숫자 0은 거짓이에요. 문자열 \"0\"과 공백 한 칸 \" \"은 비어 있지 않은 문자열이라 참이에요."},
+{"q":"if 문 블록을 구분하는 방법은?","o":["중괄호 { }","들여쓰기","세미콜론 ;","end 키워드"],"a":1,"e":"파이썬은 들여쓰기로 블록을 구분해요. 보통 공백 4칸이에요."}]
+</script>
+<div class="sum"><b>6장 정리</b><ul><li><code>if 조건:</code> 다음 줄은 4칸 들여쓰기. 콜론을 잊지 마세요.</li><li><code>elif</code>는 위에서부터 처음 참인 곳 하나만 실행해요.</li><li><code>0</code>, <code>""</code>, <code>[]</code>, <code>None</code>은 거짓으로 취급돼요.</li><li><code>a == 1 or 2</code>는 항상 참이에요. <code>a == 1 or a == 2</code>로 써야 해요.</li></ul></div>
+</section>
+
+<!-- ===================== 7장 ===================== -->
+<section class="view ch" id="ch-7" data-short="while 반복" data-title="while 반복문" hidden>
+<p class="part">2부 · 흐름 제어</p>
+<h1>7장. 조건이 참인 동안 반복: while</h1>
+<p class="meta">예상 시간 45분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li><code>while</code>로 조건이 참인 동안 코드를 반복할 수 있어요.</li><li>무한 반복을 피하고, 필요할 때는 <code>break</code>로 빠져나올 수 있어요.</li><li><code>continue</code>로 이번 차례를 건너뛸 수 있어요.</li><li>합계를 누적하는 패턴을 쓸 수 있어요.</li></ul></div>
+
+<h2>같은 일을 여러 번 해야 할 때</h2>
+<p>"안녕"을 100번 출력하려고 <code>print</code>를 100줄 쓸 수는 없어요. 반복문을 쓰면 몇 줄로 해결돼요. <code>while</code>은 <strong>조건이 참인 동안 블록을 계속 반복</strong>해요.</p>
+<div class="diag"><div class="flow">
+<div class="st q">조건이 참인가?</div>
+<div class="two"><div><span class="ar">↓ True</span><div class="st">블록 실행</div><span class="ar">↑ 다시 조건 검사로</span></div><div><span class="ar">↓ False</span><div class="st">반복 끝, 다음 코드로</div></div></div>
+</div></div>
+<script type="text/x-python">
+count = 1
+
+while count <= 5:
+    print(count, "번째 반복")
+    count += 1
+
+print("끝! count는 이제", count)
+</script>
+<p>한 단계씩 따라가 볼게요. count가 1일 때 조건 <code>1 &lt;= 5</code>가 참이니 블록을 실행하고 count가 2가 돼요. 다시 조건을 검사하고… count가 6이 되면 <code>6 &lt;= 5</code>가 거짓이라 반복을 끝내요.</p>
+<p>반복문에는 보통 이 세 가지가 있어요. ① 시작 값 (<code>count = 1</code>) ② 계속할 조건 (<code>count &lt;= 5</code>) ③ 값을 바꾸는 코드 (<code>count += 1</code>).</p>
+
+<h2>무한 반복 조심하기</h2>
+<p>③을 빠뜨리면 조건이 영원히 참이라 반복이 끝나지 않아요. 이걸 <strong>무한 루프</strong>라고 해요.</p>
+<div class="note warn"><b>무한 루프에 빠졌을 때</b><p>이 사이트는 실행이 8초를 넘으면 자동으로 멈추고 알려 줘요. <strong>중지</strong> 버튼으로 직접 멈출 수도 있어요. 내 컴퓨터의 터미널에서는 <code>Ctrl + C</code>를 누르면 멈춰요.</p></div>
+
+<h2>누적 패턴: 1부터 100까지 더하기</h2>
+<p>합계를 담을 변수를 0으로 시작해서, 반복할 때마다 더해 가요. 정말 자주 쓰는 모양이에요.</p>
+<script type="text/x-python">
+total = 0
+n = 1
+while n <= 100:
+    total += n
+    n += 1
+print("1부터 100까지의 합:", total)
+</script>
+
+<h2>break: 반복을 즉시 끝내기</h2>
+<p>몇 번 반복할지 미리 모를 때는 <code>while True:</code>로 일단 계속 돌리다가, 끝낼 조건이 되면 <code>break</code>로 빠져나와요.</p>
+<script type="text/plain" class="stdin">
+사과
+바나나
+q
+포도
+</script>
+<script type="text/x-python">
+while True:
+    word = input("단어 (q는 종료): ")
+    if word == "q":
+        print("프로그램을 종료합니다.")
+        break
+    print(f"'{word}'의 글자 수: {len(word)}")
+</script>
+<p>입력값에 <code>포도</code>가 있지만, 그 전에 <code>q</code>에서 break가 실행돼서 반복이 끝났어요.</p>
+
+<h2>continue: 이번 차례만 건너뛰기</h2>
+<p><code>continue</code>를 만나면 블록의 나머지를 건너뛰고 바로 다음 조건 검사로 돌아가요.</p>
+<script type="text/x-python">
+n = 0
+while n < 10:
+    n += 1
+    if n % 3 == 0:
+        continue      # 3의 배수는 출력하지 않고 건너뜀
+    print(n, end=" ")
+print()
+</script>
+<div class="note warn"><b>continue 위치 주의</b><p>위 코드에서 <code>n += 1</code>을 <code>continue</code>보다 아래에 두면, n이 3일 때 값이 영영 안 바뀌어서 무한 루프가 돼요. 값을 바꾸는 코드는 continue보다 먼저 오게 하세요.</p></div>
+
+<div class="note sec"><b>보안에서는: 로그인 시도 제한</b><p>공격자가 비밀번호를 하나씩 계속 넣어 보는 공격을 <strong>무차별 대입(브루트 포스)</strong>이라고 해요. 이를 막는 가장 기본적인 방법이 "몇 번 틀리면 잠그기"예요. while로 직접 만들어 볼게요.</p></div>
+<script type="text/plain" class="stdin">
+1234
+password
+qwerty
+</script>
+<script type="text/x-python">
+SECRET = "Py!2026"
+attempts = 0
+
+while attempts < 3:
+    pw = input("비밀번호: ")
+    attempts += 1
+    if pw == SECRET:
+        print("로그인 성공")
+        break
+    print(f"틀렸습니다 ({attempts}/3)")
+
+if attempts == 3 and pw != SECRET:
+    print("[-] 3회 실패: 계정이 잠겼습니다")
+</script>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="7-1">
+<div class="exh"><b>연습 7-1 · 카운트다운</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>while을 써서 5부터 1까지 한 줄에 하나씩 출력하고, 마지막에 <code>발사!</code>를 출력하세요.</p>
+<script type="text/plain" class="expect">
+5
+4
+3
+2
+1
+발사!
+</script>
+<script type="text/x-python">
+n = 5
+
+</script>
+<details><summary>힌트</summary><div><p>조건은 <code>n &gt;= 1</code> (또는 <code>n &gt; 0</code>), 블록 안에서 출력한 뒤 <code>n -= 1</code>이에요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+n = 5
+while n >= 1:
+    print(n)
+    n -= 1
+print("발사!")
+</script></div></details>
+</div>
+
+<div class="ex" data-id="7-2">
+<div class="exh"><b>연습 7-2 · 1부터 n까지의 합</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>정수 n을 입력받아 1부터 n까지의 합을 출력하세요.</p>
+<script type="text/plain" class="expect">
+합계: 55
+</script>
+<script type="text/plain" class="stdin">
+10
+</script>
+<script type="text/x-python">
+n = int(input("n: "))
+
+</script>
+<details><summary>힌트</summary><div><p>이 장의 "누적 패턴" 예제에서 100 대신 n을 쓰면 돼요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+n = int(input("n: "))
+total = 0
+i = 1
+while i <= n:
+    total += i
+    i += 1
+print("합계:", total)
+</script></div></details>
+</div>
+
+<div class="ex" data-id="7-3">
+<div class="exh"><b>연습 7-3 · 몇 번째에 성공했나</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>정답 비밀번호는 <code>py123</code>이에요. 맞힐 때까지 계속 입력받다가, 맞히면 몇 번째 시도에서 성공했는지 출력하세요.</p>
+<script type="text/plain" class="expect">
+로그인 성공 (3번째 시도)
+</script>
+<script type="text/plain" class="stdin">
+aaa
+bbb
+py123
+</script>
+<script type="text/x-python">
+
+</script>
+<details><summary>힌트</summary><div><p><code>tries = 0</code>으로 시작해서 <code>while True:</code> 안에서 입력받을 때마다 1씩 늘려요. 맞으면 출력하고 <code>break</code>.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+tries = 0
+while True:
+    pw = input("비밀번호: ")
+    tries += 1
+    if pw == "py123":
+        print(f"로그인 성공 ({tries}번째 시도)")
+        break
+</script></div></details>
+</div>
+
+<div class="ex" data-id="7-4">
+<div class="exh"><b>연습 7-4 · 각 자릿수의 합</b><span class="lvl">도전</span><span class="ok">해결했어요</span></div>
+<p>문자열로 바꾸지 말고, <code>%</code>와 <code>//</code>만 써서 2026의 각 자릿수 합(2+0+2+6)을 구하세요.</p>
+<script type="text/plain" class="expect">
+10
+</script>
+<script type="text/x-python">
+n = 2026
+
+</script>
+<details><summary>힌트</summary><div><p><code>n % 10</code>은 맨 끝 자리(6), <code>n // 10</code>은 끝 자리를 뗀 수(202)예요. n이 0이 될 때까지 반복해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+n = 2026
+total = 0
+while n > 0:
+    total += n % 10
+    n //= 10
+print(total)
+</script></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"다음 코드는 몇 번 출력할까요?","code":"i = 0\nwhile i < 3:\n    print('hi')\n    i += 1","o":["2번","3번","4번","무한히"],"a":1,"e":"i가 0, 1, 2일 때 출력하고 3이 되면 멈춰요."},
+{"q":"break의 역할은?","o":["이번 차례만 건너뛴다","반복문을 즉시 완전히 끝낸다","프로그램 전체를 끝낸다","조건을 다시 검사한다"],"a":1,"e":"break는 가장 가까운 반복문 하나를 즉시 빠져나와요."},
+{"q":"다음 코드의 문제점은?","code":"n = 1\nwhile n <= 5:\n    print(n)","o":["문제없다","n이 바뀌지 않아 무한 루프","SyntaxError","1만 출력하고 끝"],"a":1,"e":"n을 늘리는 코드가 없어서 조건이 영원히 참이에요."}]
+</script>
+<div class="sum"><b>7장 정리</b><ul><li><code>while 조건:</code>은 조건이 참인 동안 반복해요.</li><li>시작 값, 조건, 값 바꾸기 세 가지를 챙겨야 무한 루프를 피해요.</li><li><code>while True:</code> + <code>break</code>는 끝을 모를 때 쓰는 패턴이에요.</li><li><code>continue</code>는 이번 차례만 건너뛰어요.</li></ul></div>
+</section>
+
+<!-- ===================== 8장 ===================== -->
+<section class="view ch" id="ch-8" data-short="for 반복" data-title="for 반복문과 range" hidden>
+<p class="part">2부 · 흐름 제어</p>
+<h1>8장. 정해진 만큼 반복: for와 range</h1>
+<p class="meta">예상 시간 50분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li><code>for</code>로 문자열의 글자를 하나씩 꺼내 쓸 수 있어요.</li><li><code>range()</code>로 원하는 숫자 범위를 만들 수 있어요.</li><li>반복문 안에 반복문을 넣을 수 있어요.</li><li>while과 for 중 무엇을 쓸지 고를 수 있어요.</li></ul></div>
+
+<h2>for: 하나씩 꺼내서 반복</h2>
+<p><code>for</code>는 여러 값이 들어 있는 것(문자열, 리스트 등)에서 <strong>값을 하나씩 꺼내 변수에 넣고</strong> 블록을 실행해요. 더 꺼낼 게 없으면 저절로 끝나요.</p>
+<script type="text/x-python">
+for ch in "HACK":
+    print(ch)
+</script>
+<p>첫 반복에서 <code>ch</code>는 "H", 다음엔 "A", "C", "K"가 돼요. while처럼 카운터를 직접 늘릴 필요가 없어서 무한 루프 걱정이 적어요.</p>
+
+<h2>range(): 숫자 범위 만들기</h2>
+<p>숫자를 차례로 반복하고 싶을 때 <code>range()</code>를 같이 써요. 슬라이싱처럼 <strong>끝 숫자는 포함하지 않아요</strong>.</p>
+<div class="scroll"><table class="t">
+<thead><tr><th>쓰는 법</th><th>만들어지는 수</th></tr></thead>
+<tbody>
+<tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td></tr>
+<tr><td><code>range(1, 6)</code></td><td>1, 2, 3, 4, 5</td></tr>
+<tr><td><code>range(0, 10, 2)</code></td><td>0, 2, 4, 6, 8</td></tr>
+<tr><td><code>range(5, 0, -1)</code></td><td>5, 4, 3, 2, 1</td></tr>
+</tbody></table></div>
+<script type="text/x-python">
+for i in range(5):
+    print(i, end=" ")
+print()
+
+for i in range(1, 6):
+    print(i, end=" ")
+print()
+
+for i in range(10, 0, -2):
+    print(i, end=" ")
+print()
+</script>
+<div class="note tip"><b>그냥 n번 반복하고 싶을 때</b><p>변수 값을 쓰지 않는다면 이름을 <code>_</code>로 짓는 관례가 있어요. <code>for _ in range(3): print("안녕")</code></p></div>
+
+<h3>for로 누적하기</h3>
+<p>7장의 1부터 100까지 합을 for로 쓰면 훨씬 짧아요.</p>
+<script type="text/x-python">
+total = 0
+for n in range(1, 101):
+    total += n
+print(total)
+</script>
+
+<h2>반복 안의 반복 (중첩 반복)</h2>
+<p>반복문 안에 반복문을 넣으면, 바깥이 한 번 돌 때마다 안쪽이 처음부터 끝까지 돌아요. 시계의 시침과 분침을 떠올려 보세요.</p>
+<script type="text/x-python">
+for dan in range(2, 4):
+    print(f"== {dan}단 ==")
+    for i in range(1, 10):
+        print(f"{dan} x {i} = {dan * i}")
+</script>
+<p>별 모양 찍기도 중첩 반복의 대표 예제예요. 문자열 곱하기를 쓰면 안쪽 반복을 생략할 수도 있어요.</p>
+<script type="text/x-python">
+for row in range(1, 5):
+    print(" " * (4 - row) + "*" * (2 * row - 1))
+</script>
+
+<h2>for에서도 break와 continue</h2>
+<script type="text/x-python">
+for ch in "pass:word":
+    if ch == ":":
+        print("구분자 발견, 중단")
+        break
+    print(ch, end="")
+print()
+
+for n in range(1, 11):
+    if n % 2 == 1:
+        continue
+    print(n, end=" ")
+print()
+</script>
+
+<h2>while과 for, 언제 무엇을?</h2>
+<div class="scroll"><table class="t">
+<thead><tr><th></th><th>for</th><th>while</th></tr></thead>
+<tbody>
+<tr><td>쓰는 때</td><td>몇 번 반복할지, 무엇을 돌지 <strong>정해져 있을 때</strong></td><td>언제 끝날지 <strong>미리 모를 때</strong></td></tr>
+<tr><td>예</td><td>1부터 100까지, 글자 하나씩, 목록의 모든 항목</td><td>q를 입력할 때까지, 정답을 맞힐 때까지</td></tr>
+</tbody></table></div>
+
+<div class="note sec"><b>보안에서는: 4자리 PIN은 왜 약할까</b><p>4자리 숫자 PIN은 0000부터 9999까지 1만 개뿐이에요. 컴퓨터로 전부 시도해 보면 얼마나 걸릴까요? for와 <code>range</code>, 그리고 4장에서 배운 <code>{i:04}</code>(4자리, 빈 곳은 0) 형식으로 직접 해 볼게요.</p></div>
+<script type="text/x-python">
+secret = "7294"
+
+for i in range(10000):
+    guess = f"{i:04}"
+    if guess == secret:
+        print(f"[+] PIN 발견: {guess} ({i + 1}번 시도)")
+        break
+</script>
+<p>눈 깜짝할 새에 찾아요. 그래서 실제 시스템은 시도 횟수를 제한하고(7장), 비밀번호는 길고 다양한 문자를 쓰게 해요. 경우의 수가 커질수록 이 반복이 현실적으로 끝나지 않거든요. 10자리 영문 대소문자+숫자라면 62의 10제곱, 약 839경 가지예요.</p>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="8-1">
+<div class="exh"><b>연습 8-1 · 구구단 7단</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>for와 range로 7단을 출력하세요.</p>
+<script type="text/plain" class="expect">
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+</script>
+<script type="text/x-python">
+
+</script>
+<details><summary>힌트</summary><div><p><code>for i in range(1, 10):</code> 안에서 <code>print(f"7 x {i} = {7 * i}")</code>.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+for i in range(1, 10):
+    print(f"7 x {i} = {7 * i}")
+</script></div></details>
+</div>
+
+<div class="ex" data-id="8-2">
+<div class="exh"><b>연습 8-2 · 3의 배수의 합</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>1부터 100 사이에 있는 3의 배수를 모두 더한 값을 출력하세요. 방법은 두 가지 이상 있어요.</p>
+<script type="text/plain" class="expect">
+1683
+</script>
+<script type="text/x-python">
+
+</script>
+<details><summary>힌트</summary><div><p>방법 1: 1부터 100까지 돌면서 <code>n % 3 == 0</code>일 때만 더하기. 방법 2: <code>range(3, 101, 3)</code>으로 3의 배수만 돌기.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+total = 0
+for n in range(3, 101, 3):
+    total += n
+print(total)
+</script></div></details>
+</div>
+
+<div class="ex" data-id="8-3">
+<div class="exh"><b>연습 8-3 · 계단 별 찍기</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>정수 n을 입력받아 n줄짜리 계단을 출력하세요. i번째 줄에는 별이 i개예요.</p>
+<script type="text/plain" class="expect">
+*
+**
+***
+****
+</script>
+<script type="text/plain" class="stdin">
+4
+</script>
+<script type="text/x-python">
+n = int(input("줄 수: "))
+
+</script>
+<details><summary>힌트</summary><div><p><code>range(1, n + 1)</code>로 돌면서 <code>"*" * i</code>를 출력해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+n = int(input("줄 수: "))
+for i in range(1, n + 1):
+    print("*" * i)
+</script></div></details>
+</div>
+
+<div class="ex" data-id="8-4">
+<div class="exh"><b>연습 8-4 · 모음 세기</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>문장에 들어 있는 영어 모음(a, e, i, o, u)의 개수를 세어 출력하세요.</p>
+<script type="text/plain" class="expect">
+모음 개수: 5
+</script>
+<script type="text/x-python">
+sentence = "programming is fun"
+
+</script>
+<details><summary>힌트</summary><div><p>for로 글자를 하나씩 꺼내서 <code>if ch in "aeiou":</code>이면 개수를 1 늘려요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+sentence = "programming is fun"
+count = 0
+for ch in sentence:
+    if ch in "aeiou":
+        count += 1
+print("모음 개수:", count)
+</script></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"list(range(2, 8, 2))의 결과는?","o":["[2, 4, 6, 8]","[2, 4, 6]","[2, 3, 4, 5, 6, 7]","[4, 6, 8]"],"a":1,"e":"2부터 2씩 늘려 8 바로 앞까지예요. 8은 포함되지 않아요."},
+{"q":"다음 코드에서 print는 모두 몇 번 실행될까요?","code":"for i in range(3):\n    for j in range(4):\n        print(i, j)","o":["7번","12번","3번","4번"],"a":1,"e":"바깥 3번 × 안쪽 4번 = 12번이에요."},
+{"q":"5, 4, 3, 2, 1 순서로 반복하는 range는?","o":["range(5, 1)","range(5, 0, -1)","range(1, 5, -1)","range(5, 1, -1)"],"a":1,"e":"끝 값은 포함되지 않으니 1까지 가려면 0을 끝으로 줘야 해요."}]
+</script>
+<div class="sum"><b>8장 정리</b><ul><li><code>for 변수 in 모음:</code>은 값을 하나씩 꺼내 반복해요.</li><li><code>range(시작, 끝, 간격)</code>에서 끝은 포함되지 않아요.</li><li>중첩 반복은 바깥 1번마다 안쪽이 전부 돌아요.</li><li>횟수가 정해져 있으면 for, 끝을 모르면 while.</li></ul></div>
+</section>
+
+<!-- ===================== 9장 ===================== -->
+<section class="view ch" id="ch-9" data-short="리스트" data-title="리스트" hidden>
+<p class="part">3부 · 데이터 묶기</p>
+<h1>9장. 여러 값을 한 줄로: 리스트</h1>
+<p class="meta">예상 시간 60분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li>리스트를 만들고, 인덱스와 슬라이싱으로 꺼낼 수 있어요.</li><li>항목을 추가, 삭제, 수정, 정렬할 수 있어요.</li><li>for로 리스트의 모든 항목을 처리할 수 있어요.</li><li>리스트를 복사할 때의 함정을 알아요.</li></ul></div>
+
+<h2>리스트 만들기</h2>
+<p>학생 30명의 점수를 변수 30개에 따로 담기는 힘들죠. <strong>리스트</strong>는 여러 값을 순서대로 한 이름에 담는 자료형이에요. 대괄호 <code>[]</code> 안에 쉼표로 구분해 써요.</p>
+<div class="diag"><div class="cells">
+<div><span>0</span><span class="c" style="width:64px">22</span><span>-4</span></div>
+<div><span>1</span><span class="c" style="width:64px">80</span><span>-3</span></div>
+<div><span>2</span><span class="c" style="width:64px">443</span><span>-2</span></div>
+<div><span>3</span><span class="c" style="width:64px">3306</span><span>-1</span></div>
+</div></div>
+<script type="text/x-python">
+ports = [22, 80, 443, 3306]
+print(ports)
+print(ports[0])      # 첫 번째
+print(ports[-1])     # 마지막
+print(ports[1:3])    # 슬라이싱도 문자열과 똑같아요
+print(len(ports))
+
+mixed = ["민지", 20, True, 3.5]   # 여러 자료형을 섞어도 돼요
+empty = []                         # 빈 리스트
+print(mixed, empty)
+</script>
+<p>인덱스, 음수 인덱스, 슬라이싱, <code>len()</code>은 4장의 문자열과 완전히 같아요. 이미 배운 걸 그대로 쓰면 돼요.</p>
+
+<h2>리스트는 바꿀 수 있어요</h2>
+<p>문자열과 가장 큰 차이예요. 리스트는 항목을 직접 바꿀 수 있어요(가변, mutable).</p>
+<script type="text/x-python">
+fruits = ["사과", "바나나", "포도"]
+fruits[1] = "딸기"
+print(fruits)
+</script>
+
+<h2>추가하고 삭제하기</h2>
+<div class="scroll"><table class="t">
+<thead><tr><th>쓰는 법</th><th>하는 일</th></tr></thead>
+<tbody>
+<tr><td><code>lst.append(x)</code></td><td>맨 뒤에 x 추가</td></tr>
+<tr><td><code>lst.insert(i, x)</code></td><td>i번 자리에 x 끼워 넣기</td></tr>
+<tr><td><code>lst.extend(다른리스트)</code></td><td>다른 리스트의 항목을 모두 뒤에 붙이기</td></tr>
+<tr><td><code>lst.remove(x)</code></td><td>값이 x인 첫 항목 삭제 (없으면 오류)</td></tr>
+<tr><td><code>lst.pop()</code> / <code>lst.pop(i)</code></td><td>마지막 / i번 항목을 꺼내서 돌려주고 삭제</td></tr>
+<tr><td><code>del lst[i]</code></td><td>i번 항목 삭제</td></tr>
+<tr><td><code>lst.clear()</code></td><td>모두 삭제</td></tr>
+</tbody></table></div>
+<script type="text/x-python">
+todo = ["로그 확인", "패치 적용"]
+todo.append("백업")
+print(todo)
+
+todo.insert(0, "커피")
+print(todo)
+
+done = todo.pop(0)
+print("끝낸 일:", done)
+print(todo)
+
+todo.remove("패치 적용")
+print(todo)
+</script>
+
+<h2>찾기, 세기, 정렬하기</h2>
+<script type="text/x-python">
+nums = [5, 3, 9, 1, 3, 7]
+
+print(9 in nums)            # 들어 있나?
+print(nums.index(9))        # 몇 번 자리에?
+print(nums.count(3))        # 몇 개?
+print(sum(nums), max(nums), min(nums))
+
+print(sorted(nums))         # 정렬한 새 리스트 (원본은 그대로)
+print(nums)
+
+nums.sort()                 # 원본 자체를 정렬
+print(nums)
+nums.sort(reverse=True)     # 큰 것부터
+print(nums)
+</script>
+<div class="note tip"><b>sort()와 sorted()의 차이</b><p><code>lst.sort()</code>는 원본을 바꾸고 아무것도 돌려주지 않아요(None). <code>sorted(lst)</code>는 원본은 두고 정렬된 새 리스트를 돌려줘요. 그래서 <code>x = lst.sort()</code>라고 쓰면 x에는 None이 들어가요. 자주 하는 실수예요.</p></div>
+
+<h2>for로 리스트 돌기</h2>
+<script type="text/x-python">
+scores = [88, 92, 79]
+
+for s in scores:
+    print("점수:", s)
+
+# 인덱스도 필요하면 range(len())
+for i in range(len(scores)):
+    print(f"{i + 1}번 학생: {scores[i]}점")
+</script>
+<p>조건에 맞는 것만 모아 새 리스트를 만드는 패턴도 자주 써요.</p>
+<script type="text/x-python">
+scores = [88, 92, 79, 65, 95]
+passed = []
+for s in scores:
+    if s >= 80:
+        passed.append(s)
+print("80점 이상:", passed)
+</script>
+
+<h2>문자열과 리스트 오가기</h2>
+<p><code>split()</code>은 문자열을 쪼개 리스트로, <code>join()</code>은 리스트를 이어 문자열로 만들어요. 로그 한 줄을 칸별로 나눌 때 정말 많이 써요.</p>
+<script type="text/x-python">
+line = "2026-12-09 03:12:44 LOGIN_FAIL root 10.0.0.5"
+parts = line.split()        # 공백 기준
+print(parts)
+print("사용자:", parts[3], "/ IP:", parts[4])
+
+csv = "kim,lee,park"
+names = csv.split(",")
+print(names)
+print(" | ".join(names))
+</script>
+
+<h2>리스트 안의 리스트</h2>
+<p>리스트에 리스트를 넣으면 표 같은 2차원 데이터를 표현할 수 있어요. <code>표[행][열]</code>로 꺼내요.</p>
+<script type="text/x-python">
+board = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+]
+print(board[1])       # 두 번째 줄
+print(board[1][2])    # 두 번째 줄의 세 번째 값
+
+for row in board:
+    for v in row:
+        print(v, end=" ")
+    print()
+</script>
+
+<h2>복사할 때의 함정</h2>
+<p>이건 꼭 알아야 해요. <code>b = a</code>는 리스트를 복사하는 게 아니라, <strong>같은 리스트에 이름표를 하나 더 붙이는 것</strong>이에요.</p>
+<div class="diag"><div class="boxes">
+<div class="box"><div class="lab">a 와 b 가 가리키는 것</div><div class="val">[1, 2, 3, 99]</div><span class="tag">리스트는 하나뿐</span></div>
+</div></div>
+<script type="text/x-python">
+a = [1, 2, 3]
+b = a           # 같은 리스트를 가리킴
+b.append(99)
+print("a:", a)  # a도 바뀌었어요!
+
+c = a.copy()    # 진짜 복사본
+c.append(100)
+print("a:", a)
+print("c:", c)
+</script>
+<p>진짜 복사본이 필요하면 <code>a.copy()</code>나 <code>a[:]</code>를 써요.</p>
+
+<div class="note sec"><b>보안에서는: 차단 목록</b><p>방화벽이나 웹 서버는 위험한 IP를 리스트(차단 목록, blocklist)로 관리하고, 접속이 올 때마다 <code>in</code>으로 확인해요. 아래 연습 9-3이 바로 그 구조예요. 목록이 수십만 개로 커지면 리스트의 <code>in</code>은 느려지는데, 그때는 10장의 집합(set)을 써요.</p></div>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="9-1">
+<div class="exh"><b>연습 9-1 · 성적 통계</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>점수 리스트의 평균(소수점 첫째 자리), 최고점, 최저점을 출력하세요.</p>
+<script type="text/plain" class="expect">
+평균: 83.8
+최고: 95
+최저: 65
+</script>
+<script type="text/x-python">
+scores = [88, 92, 79, 65, 95]
+
+</script>
+<details><summary>힌트</summary><div><p>평균은 <code>sum(scores) / len(scores)</code>예요. <code>f"{avg:.1f}"</code>로 출력해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+scores = [88, 92, 79, 65, 95]
+avg = sum(scores) / len(scores)
+print(f"평균: {avg:.1f}")
+print("최고:", max(scores))
+print("최저:", min(scores))
+</script></div></details>
+</div>
+
+<div class="ex" data-id="9-2">
+<div class="exh"><b>연습 9-2 · 짝수만 골라내기</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p><code>nums</code>에서 짝수만 모은 새 리스트를 만들어 출력하세요.</p>
+<script type="text/plain" class="expect">
+[8, 12, 20]
+</script>
+<script type="text/x-python">
+nums = [3, 8, 12, 5, 7, 20]
+
+</script>
+<details><summary>힌트</summary><div><p>빈 리스트 <code>evens = []</code>를 만들고, for로 돌면서 짝수면 <code>append</code>해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+nums = [3, 8, 12, 5, 7, 20]
+evens = []
+for n in nums:
+    if n % 2 == 0:
+        evens.append(n)
+print(evens)
+</script></div></details>
+</div>
+
+<div class="ex" data-id="9-3">
+<div class="exh"><b>연습 9-3 · 접속 차단기</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>접속 기록 <code>access</code>의 IP를 하나씩 보면서, 차단 목록에 있으면 <code>차단: IP</code>, 없으면 <code>허용: IP</code>를 출력하세요.</p>
+<script type="text/plain" class="expect">
+허용: 10.0.0.1
+차단: 10.0.0.5
+허용: 172.16.0.9
+차단: 192.168.1.66
+</script>
+<script type="text/x-python">
+blocked = ["10.0.0.5", "192.168.1.66"]
+access = ["10.0.0.1", "10.0.0.5", "172.16.0.9", "192.168.1.66"]
+
+</script>
+<details><summary>힌트</summary><div><p><code>for ip in access:</code> 안에서 <code>if ip in blocked:</code>로 나눠요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+blocked = ["10.0.0.5", "192.168.1.66"]
+access = ["10.0.0.1", "10.0.0.5", "172.16.0.9", "192.168.1.66"]
+for ip in access:
+    if ip in blocked:
+        print("차단:", ip)
+    else:
+        print("허용:", ip)
+</script></div></details>
+</div>
+
+<div class="ex" data-id="9-4">
+<div class="exh"><b>연습 9-4 · 가장 긴 단어</b><span class="lvl">도전</span><span class="ok">해결했어요</span></div>
+<p>문장을 단어로 쪼개서 단어 수와 가장 긴 단어를 출력하세요. 길이가 같으면 먼저 나온 단어를 고르세요.</p>
+<script type="text/plain" class="expect">
+단어 수: 5
+가장 긴 단어: automation
+</script>
+<script type="text/x-python">
+sentence = "python makes security automation easy"
+
+</script>
+<details><summary>힌트</summary><div><p><code>words = sentence.split()</code>. <code>longest = ""</code>로 시작해서, 지금 단어가 longest보다 길면(<code>len(w) &gt; len(longest)</code>) 바꿔 넣어요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+sentence = "python makes security automation easy"
+words = sentence.split()
+longest = ""
+for w in words:
+    if len(w) > len(longest):
+        longest = w
+print("단어 수:", len(words))
+print("가장 긴 단어:", longest)
+</script>
+<p><code>&gt;=</code>가 아니라 <code>&gt;</code>를 써야 길이가 같을 때 먼저 나온 단어가 남아요. 16장에서 배울 <code>max(words, key=len)</code>으로 한 줄에 끝낼 수도 있어요.</p></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"다음 코드의 출력은?","code":"a = [1, 2]\nb = a\nb.append(3)\nprint(len(a))","o":["2","3","1","오류"],"a":1,"e":"b = a는 복사가 아니라 같은 리스트를 가리켜요. 그래서 a도 [1, 2, 3]이 돼요."},
+{"q":"lst = [3, 1, 2]일 때 x = lst.sort() 다음 x의 값은?","o":["[1, 2, 3]","[3, 1, 2]","None","오류"],"a":2,"e":"sort()는 원본을 정렬하고 None을 돌려줘요. 정렬된 새 리스트가 필요하면 sorted()."},
+{"q":"'a b  c'.split()의 결과는?","o":["['a', 'b', '', 'c']","['a', 'b', 'c']","['a b  c']","['a', ' ', 'b']"],"a":1,"e":"split()을 괄호 안을 비워 부르면 공백이 여러 개여도 하나로 보고 쪼개요."},
+{"q":"리스트 맨 뒤에 값을 추가하는 메서드는?","o":["add()","push()","append()","insert()"],"a":2,"e":"append(x)는 맨 뒤에 추가해요. insert는 위치를 지정해 끼워 넣어요."}]
+</script>
+<div class="sum"><b>9장 정리</b><ul><li><code>[a, b, c]</code>로 만들고, 인덱스·슬라이싱은 문자열과 같아요.</li><li>리스트는 바꿀 수 있어요: <code>append</code>, <code>insert</code>, <code>remove</code>, <code>pop</code>, <code>sort</code>.</li><li><code>split()</code>과 <code>join()</code>으로 문자열과 리스트를 오가요.</li><li><code>b = a</code>는 복사가 아니에요. <code>a.copy()</code>를 써요.</li></ul></div>
+</section>
+
+<!-- ===================== 10장 ===================== -->
+<section class="view ch" id="ch-10" data-short="딕셔너리·집합" data-title="튜플, 딕셔너리, 집합" hidden>
+<p class="part">3부 · 데이터 묶기</p>
+<h1>10장. 튜플, 딕셔너리, 집합</h1>
+<p class="meta">예상 시간 60분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li>바꿀 수 없는 묶음인 튜플을 쓸 수 있어요.</li><li>딕셔너리로 이름(키)과 값을 짝지어 저장하고 꺼낼 수 있어요.</li><li>딕셔너리로 개수를 세는 패턴을 쓸 수 있어요.</li><li>집합으로 중복을 없애고 공통점과 차이점을 구할 수 있어요.</li></ul></div>
+
+<h2>튜플: 바꿀 수 없는 리스트</h2>
+<p>튜플은 소괄호 <code>()</code>로 만들어요. 리스트처럼 순서가 있고 인덱스로 꺼낼 수 있지만, <strong>한 번 만들면 바꿀 수 없어요</strong>.</p>
+<script type="text/x-python">
+point = (3, 7)
+print(point[0], point[1])
+
+x, y = point          # 풀어서 변수에 나눠 담기 (언패킹)
+print("x:", x, "y:", y)
+
+rgb = (255, 212, 59)
+print(len(rgb), max(rgb))
+</script>
+<script type="text/x-python" data-err>
+point = (3, 7)
+point[0] = 10
+</script>
+<p>좌표, 색상값, 날짜처럼 <strong>묶여 있어야 하고 바뀌면 안 되는 값</strong>에 써요. 2장에서 본 <code>a, b = b, a</code>도 사실 튜플을 이용한 거예요. 항목이 하나뿐인 튜플은 <code>(5,)</code>처럼 쉼표를 붙여야 해요.</p>
+
+<h2>딕셔너리: 이름표로 찾는 사전</h2>
+<p>리스트는 0, 1, 2 같은 번호로 찾아요. 그런데 "민지의 전화번호"처럼 <strong>이름으로 찾고 싶을 때</strong>가 많죠. 딕셔너리는 <strong>키(key)와 값(value)을 짝지어</strong> 저장해요. 국어사전에서 단어(키)로 뜻(값)을 찾는 것과 같아요.</p>
+<div class="diag"><div class="boxes">
+<div class="box"><div class="lab">"name"</div><div class="val">"민지"</div></div>
+<div class="box"><div class="lab">"age"</div><div class="val">20</div></div>
+<div class="box"><div class="lab">"role"</div><div class="val">"analyst"</div></div>
+</div></div>
+<script type="text/x-python">
+user = {"name": "민지", "age": 20, "role": "analyst"}
+
+print(user["name"])        # 키로 값 꺼내기
+user["age"] = 21           # 값 바꾸기
+user["team"] = "보안팀"     # 없는 키에 넣으면 새로 추가
+print(user)
+
+del user["role"]           # 삭제
+print(user)
+print(len(user))
+</script>
+<p>중괄호 <code>{}</code> 안에 <code>키: 값</code>을 쉼표로 이어 써요. 키는 보통 문자열이나 숫자를 쓰고, <strong>같은 키는 하나만</strong> 있을 수 있어요.</p>
+
+<h3>없는 키를 꺼내면: KeyError와 get()</h3>
+<script type="text/x-python" data-err>
+user = {"name": "민지"}
+print(user["email"])
+</script>
+<p>키가 없을 수도 있다면 <code>get()</code>을 쓰세요. 없으면 오류 대신 <code>None</code>이나 내가 정한 기본값을 돌려줘요. 키가 있는지만 확인하려면 <code>in</code>을 써요.</p>
+<script type="text/x-python">
+user = {"name": "민지"}
+print(user.get("email"))
+print(user.get("email", "등록 안 됨"))
+print("name" in user, "email" in user)
+</script>
+
+<h3>딕셔너리 돌기</h3>
+<script type="text/x-python">
+prices = {"아메리카노": 4500, "라떼": 5000, "케이크": 6500}
+
+print(list(prices.keys()))
+print(list(prices.values()))
+
+for name, price in prices.items():
+    print(f"{name}: {price:,}원")
+</script>
+<p><code>items()</code>는 (키, 값) 튜플을 하나씩 주고, for에서 두 변수로 나눠 받아요. 가장 많이 쓰는 모양이에요.</p>
+
+<h3>개수 세기 패턴</h3>
+<p>딕셔너리로 "무엇이 몇 번 나왔는지" 세는 패턴은 정말 자주 써요. 꼭 손에 익히세요.</p>
+<script type="text/x-python">
+votes = ["A", "B", "A", "C", "A", "B"]
+count = {}
+for v in votes:
+    count[v] = count.get(v, 0) + 1
+print(count)
+</script>
+<p><code>count.get(v, 0)</code>은 "지금까지 센 수, 처음이면 0"이에요. 거기에 1을 더해 다시 넣어요.</p>
+
+<h3>딕셔너리를 담은 리스트</h3>
+<p>실제 데이터는 이런 모양이 많아요. 표의 한 줄이 딕셔너리 하나예요.</p>
+<script type="text/x-python">
+users = [
+    {"id": "kim", "admin": False, "fails": 0},
+    {"id": "lee", "admin": True,  "fails": 4},
+    {"id": "park", "admin": False, "fails": 7},
+]
+for u in users:
+    if u["fails"] >= 5:
+        print(u["id"], "계정 잠금 대상")
+admins = [u["id"] for u in users if u["admin"]]   # 16장에서 배울 짧은 표현
+print("관리자:", admins)
+</script>
+
+<h2>집합: 중복 없는 모음</h2>
+<p>집합(set)은 중괄호로 만들지만 키-값이 아니라 값만 있어요. 특징은 두 가지예요. <strong>중복이 없고, 순서가 없어요</strong>. 그래서 인덱스로 꺼낼 수 없어요.</p>
+<script type="text/x-python">
+ips = ["1.1.1.1", "2.2.2.2", "1.1.1.1", "3.3.3.3", "2.2.2.2"]
+unique = set(ips)
+print(unique)
+print("서로 다른 IP 수:", len(unique))
+
+s = {1, 2, 3}
+s.add(4)
+s.add(2)          # 이미 있으면 무시
+s.discard(1)
+print(s)
+
+empty = set()     # 빈 집합. {}는 빈 딕셔너리예요!
+print(type({}), type(empty))
+</script>
+
+<h3>합집합, 교집합, 차집합</h3>
+<script type="text/x-python">
+a = {22, 80, 443, 3306}
+b = {80, 443, 8080}
+
+print("합집합 a | b:", sorted(a | b))
+print("교집합 a & b:", sorted(a & b))
+print("차집합 a - b:", sorted(a - b))
+</script>
+<p>집합은 출력 순서가 정해져 있지 않아서, 보기 좋게 하려고 <code>sorted()</code>로 정렬된 리스트로 바꿔 출력했어요.</p>
+
+<h2>무엇을 언제 쓸까?</h2>
+<div class="scroll"><table class="t">
+<thead><tr><th>자료형</th><th>모양</th><th>순서</th><th>변경</th><th>이럴 때</th></tr></thead>
+<tbody>
+<tr><td>리스트</td><td><code>[1, 2]</code></td><td>있음</td><td>가능</td><td>순서 있는 목록, 계속 추가할 때</td></tr>
+<tr><td>튜플</td><td><code>(1, 2)</code></td><td>있음</td><td>불가</td><td>바뀌면 안 되는 묶음</td></tr>
+<tr><td>딕셔너리</td><td><code>{"k": 1}</code></td><td>넣은 순서 유지</td><td>가능</td><td>이름으로 값을 찾을 때, 개수 셀 때</td></tr>
+<tr><td>집합</td><td><code>{1, 2}</code></td><td>없음</td><td>가능</td><td>중복 제거, 포함 여부를 빠르게 확인할 때</td></tr>
+</tbody></table></div>
+
+<div class="note sec"><b>보안에서는: 로그로 무차별 대입 공격 찾기</b><p>보안 관제에서 가장 흔한 작업 중 하나예요. 로그인 실패 기록에서 IP별 실패 횟수를 세고, 너무 많이 실패한 IP를 찾아내요. 이 장의 "개수 세기 패턴" 그대로예요. 연습 10-4에서 직접 해 보세요.</p></div>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="10-1">
+<div class="exh"><b>연습 10-1 · 전화번호부</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>이름을 입력받아 전화번호를 출력하세요. 없는 이름이면 <code>등록되지 않은 이름</code>을 출력하세요.</p>
+<script type="text/plain" class="expect">
+010-3333-4444
+</script>
+<script type="text/plain" class="stdin">
+준호
+</script>
+<script type="text/x-python">
+phone = {"민지": "010-1111-2222", "준호": "010-3333-4444"}
+name = input("이름: ")
+
+</script>
+<details><summary>힌트</summary><div><p><code>print(phone.get(name, "등록되지 않은 이름"))</code> 한 줄이면 돼요. if와 <code>in</code>으로 써도 좋아요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+phone = {"민지": "010-1111-2222", "준호": "010-3333-4444"}
+name = input("이름: ")
+print(phone.get(name, "등록되지 않은 이름"))
+</script></div></details>
+</div>
+
+<div class="ex" data-id="10-2">
+<div class="exh"><b>연습 10-2 · 단어 빈도</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>문장에서 각 단어가 몇 번 나오는지 세어, 처음 나온 순서대로 <code>단어: 횟수</code>를 출력하세요.</p>
+<script type="text/plain" class="expect">
+to: 2
+be: 2
+or: 1
+not: 1
+</script>
+<script type="text/x-python">
+text = "to be or not to be"
+
+</script>
+<details><summary>힌트</summary><div><p><code>split()</code>으로 쪼개고, 개수 세기 패턴으로 센 다음, <code>items()</code>로 돌며 출력해요. 딕셔너리는 넣은 순서를 기억해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+text = "to be or not to be"
+count = {}
+for w in text.split():
+    count[w] = count.get(w, 0) + 1
+for w, n in count.items():
+    print(f"{w}: {n}")
+</script></div></details>
+</div>
+
+<div class="ex" data-id="10-3">
+<div class="exh"><b>연습 10-3 · 두 서버의 열린 포트 비교</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>두 서버 모두 열린 포트와, A 서버에만 열린 포트를 정렬된 리스트로 출력하세요.</p>
+<script type="text/plain" class="expect">
+공통: [80, 443]
+A에만: [22]
+</script>
+<script type="text/x-python">
+server_a = {22, 80, 443}
+server_b = {80, 443, 8080}
+
+</script>
+<details><summary>힌트</summary><div><p>교집합 <code>&amp;</code>, 차집합 <code>-</code>를 쓰고, <code>sorted()</code>로 감싸 출력해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+server_a = {22, 80, 443}
+server_b = {80, 443, 8080}
+print("공통:", sorted(server_a & server_b))
+print("A에만:", sorted(server_a - server_b))
+</script></div></details>
+</div>
+
+<div class="ex" data-id="10-4">
+<div class="exh"><b>연습 10-4 · 의심 IP 찾기</b><span class="lvl">도전</span><span class="ok">해결했어요</span></div>
+<p>로그인에 실패한 IP 목록이 있어요. 3번 이상 실패한 IP만, 처음 나온 순서대로 출력하세요.</p>
+<script type="text/plain" class="expect">
+의심 IP: 1.1.1.1 (3회)
+의심 IP: 2.2.2.2 (4회)
+</script>
+<script type="text/x-python">
+fails = ["1.1.1.1", "2.2.2.2", "1.1.1.1", "3.3.3.3",
+         "1.1.1.1", "2.2.2.2", "2.2.2.2", "2.2.2.2"]
+
+</script>
+<details><summary>힌트</summary><div><p>먼저 딕셔너리로 IP별 횟수를 세고, 그다음 <code>items()</code>를 돌면서 횟수가 3 이상인 것만 출력해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+fails = ["1.1.1.1", "2.2.2.2", "1.1.1.1", "3.3.3.3",
+         "1.1.1.1", "2.2.2.2", "2.2.2.2", "2.2.2.2"]
+count = {}
+for ip in fails:
+    count[ip] = count.get(ip, 0) + 1
+for ip, n in count.items():
+    if n >= 3:
+        print(f"의심 IP: {ip} ({n}회)")
+</script></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"d = {'a': 1}일 때 d.get('b', 0)의 결과는?","o":["None","0","KeyError","'b'"],"a":1,"e":"키가 없으면 get의 두 번째 값(기본값)을 돌려줘요."},
+{"q":"len(set([1, 1, 2, 2, 3]))의 결과는?","o":["5","3","2","1"],"a":1,"e":"집합은 중복을 없애서 {1, 2, 3}, 길이는 3이에요."},
+{"q":"빈 집합을 만드는 올바른 방법은?","o":["{}","set()","[]","()"],"a":1,"e":"{}는 빈 딕셔너리예요. 빈 집합은 set()으로 만들어요."},
+{"q":"바뀌면 안 되는 좌표 (x, y)를 담기에 가장 알맞은 것은?","o":["리스트","튜플","집합","딕셔너리"],"a":1,"e":"순서가 있고 바꿀 수 없는 튜플이 알맞아요."}]
+</script>
+<div class="sum"><b>10장 정리</b><ul><li>튜플 <code>(a, b)</code>은 바꿀 수 없는 묶음이에요.</li><li>딕셔너리 <code>{키: 값}</code>은 키로 찾아요. 없을 수 있으면 <code>get(키, 기본값)</code>.</li><li>개수 세기: <code>d[x] = d.get(x, 0) + 1</code>.</li><li>집합은 중복이 없어요. <code>|</code> 합, <code>&amp;</code> 교, <code>-</code> 차. 빈 집합은 <code>set()</code>.</li></ul></div>
+</section>
+
+<!-- ===================== 11장 ===================== -->
+<section class="view ch" id="ch-11" data-short="함수" data-title="함수" hidden>
+<p class="part">4부 · 코드를 구조화하기</p>
+<h1>11장. 나만의 명령 만들기: 함수</h1>
+<p class="meta">예상 시간 70분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li><code>def</code>로 함수를 정의하고 호출할 수 있어요.</li><li>매개변수로 값을 넘기고 <code>return</code>으로 결과를 돌려받을 수 있어요.</li><li><code>print</code>와 <code>return</code>의 차이를 정확히 알아요.</li><li>지역 변수와 전역 변수의 차이를 알아요.</li></ul></div>
+
+<h2>왜 함수가 필요할까요?</h2>
+<p>같은 코드를 여러 곳에서 복사해 쓰다가 한 군데를 고쳐야 하면, 복사한 곳을 전부 찾아 고쳐야 해요. 하나라도 빠뜨리면 버그가 되죠. <strong>함수</strong>는 코드 묶음에 이름을 붙여 두고, 필요할 때마다 이름으로 불러 쓰는 거예요. 고칠 때는 한 곳만 고치면 돼요.</p>
+<p>함수는 <strong>자판기</strong>와 비슷해요. 돈과 버튼(입력)을 넣으면 안에서 정해진 일을 하고 음료(결과)를 내줘요. 안에서 어떻게 돌아가는지 몰라도 쓸 수 있어요. 지금까지 쓴 <code>print()</code>, <code>len()</code>, <code>input()</code>도 모두 누군가 만들어 둔 함수예요.</p>
+
+<h2>함수 정의하고 부르기</h2>
+<script type="text/x-python">
+def greet():
+    print("안녕하세요!")
+    print("파이썬 세계에 오신 걸 환영해요.")
+
+greet()
+greet()
+</script>
+<p><code>def 이름():</code>으로 정의하고, 블록은 들여써요. 정의만 해서는 아무 일도 안 일어나요. <code>greet()</code>처럼 <strong>이름 뒤에 괄호를 붙여 불러야(호출)</strong> 실행돼요. 그리고 호출보다 정의가 <strong>먼저</strong> 나와야 해요.</p>
+
+<h2>매개변수: 함수에 값 넘기기</h2>
+<script type="text/x-python">
+def greet(name):
+    print(f"안녕하세요, {name}님!")
+
+greet("민지")
+greet("준호")
+</script>
+<p>정의할 때 괄호 안에 쓴 <code>name</code>을 <strong>매개변수</strong>, 호출할 때 넘기는 <code>"민지"</code>를 <strong>인수</strong>라고 해요. 호출하면 <code>name = "민지"</code>가 된 상태로 블록이 실행돼요. 여러 개는 쉼표로 구분해요.</p>
+<script type="text/x-python">
+def show_score(name, score):
+    print(f"{name}: {score}점")
+
+show_score("민지", 92)
+show_score(score=88, name="준호")   # 이름을 붙여서 넘기면 순서를 바꿔도 돼요
+</script>
+
+<h2>return: 결과 돌려주기</h2>
+<p>함수가 계산한 결과를 <strong>호출한 곳으로 돌려주려면</strong> <code>return</code>을 써요. 돌려받은 값은 변수에 담거나 다른 계산에 쓸 수 있어요.</p>
+<script type="text/x-python">
+def add(a, b):
+    return a + b
+
+result = add(3, 4)
+print(result)
+print(add(10, 20) * 2)
+print(add(add(1, 2), add(3, 4)))
+</script>
+
+<h3>print와 return은 완전히 달라요</h3>
+<p>초보자가 가장 많이 헷갈리는 부분이에요. 아래 두 함수를 비교해 보세요.</p>
+<script type="text/x-python">
+def add_print(a, b):
+    print(a + b)        # 화면에 보여 주기만 함
+
+def add_return(a, b):
+    return a + b        # 값을 돌려줌
+
+x = add_print(1, 2)
+y = add_return(1, 2)
+print("x:", x)
+print("y:", y)
+</script>
+<p><code>add_print</code>는 화면에 3을 보여 주기만 하고 아무것도 돌려주지 않아서, x에는 <code>None</code>이 들어가요. <strong>print는 사람에게 보여 주는 것, return은 프로그램에 값을 건네주는 것</strong>이에요. 계산 결과를 다른 곳에서 써야 한다면 return을 써야 해요.</p>
+
+<h3>return을 만나면 함수는 즉시 끝나요</h3>
+<script type="text/x-python">
+def check_age(age):
+    if age < 0:
+        return "잘못된 나이"
+    if age >= 19:
+        return "성인"
+    return "미성년자"
+
+print(check_age(-3))
+print(check_age(25))
+print(check_age(15))
+</script>
+
+<h3>여러 값 돌려주기</h3>
+<p>쉼표로 여러 값을 return하면 튜플로 묶여 돌아오고, 받는 쪽에서 나눠 담을 수 있어요.</p>
+<script type="text/x-python">
+def stats(nums):
+    return min(nums), max(nums), sum(nums) / len(nums)
+
+lo, hi, avg = stats([70, 85, 92, 61])
+print(lo, hi, avg)
+</script>
+
+<h2>기본값이 있는 매개변수</h2>
+<p>매개변수에 기본값을 정해 두면, 호출할 때 생략할 수 있어요. 기본값이 있는 매개변수는 뒤쪽에 둬요.</p>
+<script type="text/x-python">
+def power(base, exp=2):
+    return base ** exp
+
+print(power(5))       # exp는 기본값 2
+print(power(2, 10))
+</script>
+
+<h2>지역 변수와 전역 변수</h2>
+<p>함수 안에서 만든 변수는 <strong>그 함수 안에서만</strong> 살아 있어요(지역 변수). 함수가 끝나면 사라지고, 바깥에서는 보이지 않아요.</p>
+<script type="text/x-python" data-err>
+def make():
+    secret = 42
+    print("함수 안:", secret)
+
+make()
+print("함수 밖:", secret)
+</script>
+<p>반대로 함수 밖에서 만든 변수(전역 변수)는 함수 안에서 <strong>읽을 수는</strong> 있어요. 하지만 함수 안에서 바깥 변수를 고치려고 하면 헷갈리는 문제가 생겨요. 좋은 습관은 이거예요: <strong>필요한 값은 매개변수로 받고, 결과는 return으로 돌려준다.</strong> 그러면 함수가 바깥 상황에 흔들리지 않아요.</p>
+
+<h2>함수에 설명 달기</h2>
+<p>함수 첫 줄에 따옴표 세 개로 설명을 쓰는 것을 <strong>독스트링</strong>이라고 해요. 무엇을 받고 무엇을 돌려주는지 적어 두면, 나중의 나와 동료가 고마워해요.</p>
+<script type="text/x-python">
+def to_celsius(f):
+    """화씨 온도 f를 받아 섭씨 온도를 돌려준다."""
+    return (f - 32) * 5 / 9
+
+print(round(to_celsius(212), 1))
+print(to_celsius.__doc__)
+</script>
+
+<div class="note sec"><b>보안에서는: 검사는 한 곳에 모으세요</b><p>입력 검사 코드를 여기저기 복사해 두면, 한 곳만 고치고 다른 곳을 빠뜨려서 그 틈으로 공격이 들어와요. 검사 로직을 <code>is_valid_port()</code>, <code>is_safe_filename()</code> 같은 <strong>함수 하나로 모아 두고 모든 곳에서 그 함수를 부르면</strong>, 고칠 때 한 곳만 고치면 돼요. 실무 보안 코드의 기본 구조예요.</p></div>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="11-1">
+<div class="exh"><b>연습 11-1 · 더 큰 수 돌려주기</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p><code>max()</code>를 쓰지 않고, 두 수 중 큰 수를 돌려주는 함수 <code>bigger(a, b)</code>를 만드세요.</p>
+<script type="text/plain" class="expect">
+9
+-1
+</script>
+<script type="text/x-python">
+def bigger(a, b):
+    pass   # 이 줄을 지우고 코드를 쓰세요
+
+print(bigger(3, 9))
+print(bigger(-1, -5))
+</script>
+<details><summary>힌트</summary><div><p><code>pass</code>는 "아무것도 안 함"이라는 자리 표시예요. if로 a가 크면 <code>return a</code>, 아니면 <code>return b</code>.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+def bigger(a, b):
+    if a > b:
+        return a
+    return b
+
+print(bigger(3, 9))
+print(bigger(-1, -5))
+</script></div></details>
+</div>
+
+<div class="ex" data-id="11-2">
+<div class="exh"><b>연습 11-2 · 원의 넓이</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>반지름 r을 받아 원의 넓이(π × r²)를 돌려주는 <code>circle_area(r)</code>을 만들고, 반지름 2일 때의 넓이를 소수점 둘째 자리까지 출력하세요. π는 3.14159를 쓰세요.</p>
+<script type="text/plain" class="expect">
+12.57
+</script>
+<script type="text/x-python">
+
+</script>
+<details><summary>힌트</summary><div><p><code>return 3.14159 * r ** 2</code>. 출력은 <code>print(f"{circle_area(2):.2f}")</code>.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+def circle_area(r):
+    return 3.14159 * r ** 2
+
+print(f"{circle_area(2):.2f}")
+</script></div></details>
+</div>
+
+<div class="ex" data-id="11-3">
+<div class="exh"><b>연습 11-3 · 포트 번호 검사 함수</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>포트 번호는 1부터 65535까지예요. 올바르면 True, 아니면 False를 돌려주는 <code>is_valid_port(p)</code>를 만드세요.</p>
+<script type="text/plain" class="expect">
+0 False
+22 True
+65535 True
+70000 False
+</script>
+<script type="text/x-python">
+def is_valid_port(p):
+    pass
+
+for p in [0, 22, 65535, 70000]:
+    print(p, is_valid_port(p))
+</script>
+<details><summary>힌트</summary><div><p>비교 결과 자체가 True/False니까 <code>return 1 &lt;= p &lt;= 65535</code> 한 줄이면 돼요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+def is_valid_port(p):
+    return 1 <= p <= 65535
+
+for p in [0, 22, 65535, 70000]:
+    print(p, is_valid_port(p))
+</script></div></details>
+</div>
+
+<div class="ex" data-id="11-4">
+<div class="exh"><b>연습 11-4 · 비밀번호 규칙 검사</b><span class="lvl">도전</span><span class="ok">해결했어요</span></div>
+<p><code>is_strong(pw)</code>는 비밀번호가 <strong>8자 이상</strong>이고, <strong>숫자</strong>와 <strong>대문자</strong>를 하나 이상 포함하면 True를 돌려줘요. 완성하세요.</p>
+<script type="text/plain" class="expect">
+hello False
+Hello1234 True
+hello1234 False
+HELLO1 False
+</script>
+<script type="text/x-python">
+def is_strong(pw):
+    pass
+
+for pw in ["hello", "Hello1234", "hello1234", "HELLO1"]:
+    print(pw, is_strong(pw))
+</script>
+<details><summary>힌트</summary><div><p><code>has_digit = False</code>, <code>has_upper = False</code>로 시작해서 글자를 하나씩 보며 <code>ch.isdigit()</code>, <code>ch.isupper()</code>이면 True로 바꿔요. 마지막에 세 조건을 <code>and</code>로 묶어 return.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+def is_strong(pw):
+    has_digit = False
+    has_upper = False
+    for ch in pw:
+        if ch.isdigit():
+            has_digit = True
+        if ch.isupper():
+            has_upper = True
+    return len(pw) >= 8 and has_digit and has_upper
+
+for pw in ["hello", "Hello1234", "hello1234", "HELLO1"]:
+    print(pw, is_strong(pw))
+</script>
+<p>18장 종합 프로젝트에서 이 함수를 키워서 비밀번호 강도 검사기를 만들어요.</p></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"다음 코드의 출력은?","code":"def f(x):\n    print(x * 2)\n\nr = f(5)\nprint(r)","o":["10 그리고 10","10 그리고 None","None","오류"],"a":1,"e":"f는 10을 출력만 하고 return이 없으니 None을 돌려줘요."},
+{"q":"def f(a, b=3): return a + b 일 때 f(2)는?","o":["2","5","오류","3"],"a":1,"e":"b를 생략하면 기본값 3이 쓰여서 2 + 3 = 5예요."},
+{"q":"함수 안에서 만든 변수는?","o":["어디서든 쓸 수 있다","함수 안에서만 쓸 수 있다","함수가 끝나도 남는다","전역 변수가 된다"],"a":1,"e":"함수 안에서 만든 지역 변수는 함수가 끝나면 사라져요."},
+{"q":"return 다음 줄의 코드는?","code":"def f():\n    return 1\n    print('여기')","o":["실행된다","실행되지 않는다","오류가 난다","두 번 실행된다"],"a":1,"e":"return을 만나면 함수는 그 자리에서 끝나요."}]
+</script>
+<div class="sum"><b>11장 정리</b><ul><li><code>def 이름(매개변수):</code>로 정의하고 <code>이름(인수)</code>로 호출해요.</li><li><code>return</code>은 값을 돌려주고 함수를 끝내요. 없으면 None.</li><li>print는 보여 주기, return은 건네주기.</li><li>기본값 매개변수, 이름 붙인 인수, 여러 값 return이 가능해요.</li><li>필요한 값은 매개변수로 받고 결과는 return으로 돌려주세요.</li></ul></div>
+</section>
+
+<!-- ===================== 12장 ===================== -->
+<section class="view ch" id="ch-12" data-short="예외 처리" data-title="예외 처리" hidden>
+<p class="part">4부 · 코드를 구조화하기</p>
+<h1>12장. 오류에 대비하기: 예외 처리</h1>
+<p class="meta">예상 시간 45분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li><code>try</code>/<code>except</code>로 오류가 나도 프로그램이 멈추지 않게 할 수 있어요.</li><li>오류 종류별로 다르게 처리할 수 있어요.</li><li><code>else</code>, <code>finally</code>, <code>raise</code>를 쓸 수 있어요.</li><li>오류 메시지를 그대로 보여 주면 왜 위험한지 알아요.</li></ul></div>
+
+<h2>두 종류의 오류</h2>
+<p><strong>문법 오류(SyntaxError)</strong>는 코드를 잘못 써서 아예 실행이 시작되지 않는 오류예요. 이건 코드를 고쳐야 해요. 반면 <strong>예외(Exception)</strong>는 문법은 맞지만 실행 도중에 생기는 문제예요. 사용자가 숫자 대신 글자를 넣거나, 파일이 없거나, 0으로 나누는 경우처럼요. 예외는 미리 대비할 수 있어요.</p>
+<div class="scroll"><table class="t">
+<thead><tr><th>자주 보는 예외</th><th>언제 생기나</th></tr></thead>
+<tbody>
+<tr><td><code>ValueError</code></td><td>값의 모양이 맞지 않을 때. <code>int("abc")</code></td></tr>
+<tr><td><code>TypeError</code></td><td>자료형이 맞지 않을 때. <code>"a" + 1</code></td></tr>
+<tr><td><code>ZeroDivisionError</code></td><td>0으로 나눌 때</td></tr>
+<tr><td><code>IndexError</code></td><td>리스트 범위를 벗어날 때</td></tr>
+<tr><td><code>KeyError</code></td><td>딕셔너리에 없는 키를 꺼낼 때</td></tr>
+<tr><td><code>FileNotFoundError</code></td><td>없는 파일을 열 때</td></tr>
+<tr><td><code>NameError</code></td><td>없는 변수나 함수 이름을 쓸 때</td></tr>
+</tbody></table></div>
+
+<h2>try와 except</h2>
+<p>오류가 날 수 있는 코드를 <code>try</code> 블록에 넣고, 오류가 났을 때 할 일을 <code>except</code> 블록에 써요. try 안에서 오류가 나면 그 즉시 except로 건너뛰고, 프로그램은 멈추지 않고 계속돼요.</p>
+<script type="text/plain" class="stdin">
+열둘
+</script>
+<script type="text/x-python">
+try:
+    age = int(input("나이: "))
+    print("내년 나이:", age + 1)
+except ValueError:
+    print("숫자로 입력해 주세요.")
+
+print("프로그램은 계속 실행돼요")
+</script>
+<p>입력값을 <code>12</code>로 바꿔서도 실행해 보세요. 오류가 없으면 except 블록은 건너뛰어요.</p>
+
+<h3>오류 종류별로 다르게 처리하기</h3>
+<script type="text/plain" class="stdin">
+0
+</script>
+<script type="text/x-python">
+try:
+    n = int(input("나눌 수: "))
+    print(100 / n)
+except ValueError:
+    print("숫자가 아니에요.")
+except ZeroDivisionError:
+    print("0으로는 나눌 수 없어요.")
+</script>
+
+<h3>오류 메시지 받아 보기</h3>
+<p><code>as e</code>를 붙이면 오류 정보를 변수로 받을 수 있어요.</p>
+<script type="text/x-python">
+try:
+    nums = [1, 2, 3]
+    print(nums[10])
+except IndexError as e:
+    print("오류 종류:", type(e).__name__)
+    print("오류 내용:", e)
+</script>
+
+<h2>else와 finally</h2>
+<p><code>else</code>는 오류가 <strong>없었을 때만</strong>, <code>finally</code>는 오류가 있든 없든 <strong>항상</strong> 실행돼요. finally는 파일을 닫거나 연결을 끊는 정리 작업에 써요.</p>
+<script type="text/plain" class="stdin">
+8
+</script>
+<script type="text/x-python">
+try:
+    n = int(input("수: "))
+except ValueError:
+    print("숫자가 아니에요")
+else:
+    print("제곱:", n ** 2)
+finally:
+    print("검사 끝")
+</script>
+
+<h2>올바른 값이 들어올 때까지 다시 묻기</h2>
+<p>while과 try를 함께 쓰면 사용자가 제대로 입력할 때까지 계속 물어볼 수 있어요. 실전에서 정말 많이 쓰는 패턴이에요.</p>
+<script type="text/plain" class="stdin">
+abc
+3.5
+7
+</script>
+<script type="text/x-python">
+while True:
+    try:
+        n = int(input("정수를 입력하세요: "))
+        break                     # 성공하면 반복 탈출
+    except ValueError:
+        print("정수가 아니에요. 다시 입력해 주세요.")
+
+print("입력 완료:", n)
+</script>
+
+<h2>raise: 직접 예외 일으키기</h2>
+<p>값이 형식상 맞더라도 규칙에 어긋나면 직접 예외를 일으킬 수 있어요.</p>
+<script type="text/x-python">
+def set_age(age):
+    if age < 0 or age > 150:
+        raise ValueError(f"나이 범위가 이상해요: {age}")
+    return age
+
+try:
+    set_age(200)
+except ValueError as e:
+    print("거부:", e)
+</script>
+
+<div class="note warn"><b>모든 오류를 한꺼번에 잡지 마세요</b><p><code>except:</code>나 <code>except Exception:</code>으로 모든 오류를 잡고 아무것도 안 하면(<code>pass</code>), 진짜 버그까지 조용히 숨겨져서 찾기가 아주 어려워져요. <strong>예상되는 오류만 골라서</strong> 잡는 게 원칙이에요.</p></div>
+
+<div class="note sec"><b>보안에서는: 오류 메시지는 정보 유출 통로</b><p>웹 서비스가 오류를 그대로 보여 주면, 공격자는 거기서 파일 경로, 사용하는 데이터베이스와 버전, 코드 구조 같은 정보를 얻어요. 실제로 해커들은 일부러 이상한 값을 넣어 오류를 유도해 정보를 모아요. 그래서 실무에서는 <strong>사용자에게는 짧고 일반적인 메시지</strong>("요청을 처리할 수 없습니다")만 보여 주고, <strong>자세한 내용은 내부 로그에만</strong> 남겨요.</p></div>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="12-1">
+<div class="exh"><b>연습 12-1 · 안전한 나눗셈</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p><code>safe_div(a, b)</code>는 a를 b로 나눈 값을 돌려주고, b가 0이면 오류 대신 문자열 <code>0으로 나눌 수 없어요</code>를 돌려줘요. try/except로 만드세요.</p>
+<script type="text/plain" class="expect">
+5.0
+0으로 나눌 수 없어요
+</script>
+<script type="text/x-python">
+def safe_div(a, b):
+    pass
+
+print(safe_div(10, 2))
+print(safe_div(1, 0))
+</script>
+<details><summary>힌트</summary><div><p>try 안에서 <code>return a / b</code>, <code>except ZeroDivisionError:</code>에서 문자열을 return해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+def safe_div(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return "0으로 나눌 수 없어요"
+
+print(safe_div(10, 2))
+print(safe_div(1, 0))
+</script></div></details>
+</div>
+
+<div class="ex" data-id="12-2">
+<div class="exh"><b>연습 12-2 · 끈질긴 입력</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>정수가 들어올 때까지 계속 묻고, 잘못 들어오면 <code>숫자를 입력하세요</code>를 출력하세요. 정수가 들어오면 <code>입력한 수: 42</code>처럼 출력하고 끝내세요.</p>
+<script type="text/plain" class="expect">
+입력한 수: 42
+</script>
+<script type="text/plain" class="stdin">
+abc
+-
+42
+</script>
+<script type="text/x-python">
+
+</script>
+<details><summary>힌트</summary><div><p>이 장의 "올바른 값이 들어올 때까지 다시 묻기" 예제를 참고하세요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+while True:
+    try:
+        n = int(input("수: "))
+        break
+    except ValueError:
+        print("숫자를 입력하세요")
+print("입력한 수:", n)
+</script></div></details>
+</div>
+
+<div class="ex" data-id="12-3">
+<div class="exh"><b>연습 12-3 · 안전하게 꺼내기</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p><code>get_item(lst, i)</code>는 리스트의 i번 항목을 돌려주고, 범위를 벗어나면 <code>범위 밖</code>을 돌려줘요.</p>
+<script type="text/plain" class="expect">
+20
+범위 밖
+</script>
+<script type="text/x-python">
+def get_item(lst, i):
+    pass
+
+data = [10, 20, 30]
+print(get_item(data, 1))
+print(get_item(data, 5))
+</script>
+<details><summary>힌트</summary><div><p>범위를 벗어난 인덱스는 <code>IndexError</code>예요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+def get_item(lst, i):
+    try:
+        return lst[i]
+    except IndexError:
+        return "범위 밖"
+
+data = [10, 20, 30]
+print(get_item(data, 1))
+print(get_item(data, 5))
+</script></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"try 블록에서 오류가 나지 않으면?","o":["except가 실행된다","except는 건너뛴다","프로그램이 멈춘다","finally가 건너뛰어진다"],"a":1,"e":"오류가 없으면 except는 실행되지 않아요. else와 finally는 실행돼요."},
+{"q":"오류가 나든 안 나든 항상 실행되는 블록은?","o":["else","except","finally","try"],"a":2,"e":"finally는 항상 실행돼서 정리 작업에 써요."},
+{"q":"웹 서비스에서 오류가 났을 때 사용자에게 보여 줄 것으로 가장 알맞은 것은?","o":["전체 오류 내용과 파일 경로","데이터베이스 버전","짧은 일반 안내 메시지","서버 소스 코드"],"a":2,"e":"자세한 내용은 내부 로그에만 남기고, 사용자에게는 일반적인 메시지만 보여 줘요."}]
+</script>
+<div class="sum"><b>12장 정리</b><ul><li><code>try:</code> 안의 오류는 <code>except 오류종류:</code>에서 잡아요.</li><li><code>as e</code>로 오류 내용을 받고, <code>else</code>는 성공 시, <code>finally</code>는 항상 실행돼요.</li><li><code>while True</code> + <code>try</code> + <code>break</code>로 올바른 입력을 받아요.</li><li><code>raise</code>로 직접 예외를 일으킬 수 있어요. 모든 오류를 뭉뚱그려 잡지 마세요.</li></ul></div>
+</section>
+
+<!-- ===================== 13장 ===================== -->
+<section class="view ch" id="ch-13" data-short="파일" data-title="파일 읽고 쓰기" hidden>
+<p class="part">4부 · 코드를 구조화하기</p>
+<h1>13장. 파일 읽고 쓰기</h1>
+<p class="meta">예상 시간 45분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li>파일을 만들고, 내용을 쓰고, 덧붙일 수 있어요.</li><li>파일을 한 번에, 또는 한 줄씩 읽을 수 있어요.</li><li><code>with</code> 문을 왜 쓰는지 알아요.</li><li>로그 파일을 읽어 원하는 줄을 골라낼 수 있어요.</li></ul></div>
+
+<h2>왜 파일이 필요할까요?</h2>
+<p>변수에 담긴 값은 프로그램이 끝나면 사라져요. 내용을 오래 남기거나, 다른 프로그램이 만든 데이터(로그, 설정, 표)를 읽으려면 파일을 다뤄야 해요.</p>
+<div class="note tip"><b>이 사이트의 파일</b><p>여기서 만드는 파일은 브라우저 안의 임시 공간에 저장돼요. 이 페이지를 열어 둔 동안에는 다른 코드 칸에서도 읽을 수 있지만, 새로고침하면 사라져요. 내 컴퓨터에서 실행하면 코드 파일이 있는 폴더에 진짜 파일이 생겨요.</p></div>
+
+<h2>파일에 쓰기</h2>
+<script type="text/x-python">
+with open("memo.txt", "w", encoding="utf-8") as f:
+    f.write("첫째 줄\n")
+    f.write("둘째 줄\n")
+
+print("memo.txt를 저장했어요")
+</script>
+<p>하나씩 뜯어볼게요.</p>
+<ul>
+<li><code>open(파일이름, 모드, encoding)</code>은 파일을 열어요.</li>
+<li>모드 <code>"w"</code>는 쓰기(write)예요. 파일이 없으면 새로 만들고, <strong>있으면 내용을 싹 지우고</strong> 새로 써요.</li>
+<li><code>encoding="utf-8"</code>은 한글이 깨지지 않게 해 줘요. 특히 윈도우에서는 꼭 써 주세요.</li>
+<li><code>write()</code>는 줄을 자동으로 바꾸지 않아요. 줄바꿈은 <code>\n</code>을 직접 써야 해요.</li>
+</ul>
+
+<h3>with 문을 쓰는 이유</h3>
+<p>파일은 다 쓰고 나면 닫아야(close) 해요. 안 닫으면 내용이 저장되지 않거나 다른 프로그램이 파일을 못 쓸 수 있어요. <code>with ... as f:</code>로 열면 <strong>블록이 끝날 때 자동으로 닫아 줘요</strong>. 중간에 오류가 나도요. 그래서 파일은 항상 with로 여는 게 좋아요.</p>
+
+<h2>파일 읽기</h2>
+<script type="text/x-python">
+with open("memo.txt", "w", encoding="utf-8") as f:
+    f.write("사과\n바나나\n포도\n")
+
+# 1) 통째로 읽기
+with open("memo.txt", "r", encoding="utf-8") as f:
+    text = f.read()
+print(repr(text))
+
+# 2) 한 줄씩 읽기 (가장 많이 쓰는 방법)
+with open("memo.txt", encoding="utf-8") as f:
+    for line in f:
+        print("줄:", line.strip())
+</script>
+<p><code>"r"</code>은 읽기 모드예요. 모드를 생략하면 기본이 <code>"r"</code>이에요. 한 줄씩 읽으면 각 줄 끝에 <code>\n</code>이 붙어 있어서, <code>strip()</code>으로 떼어 내고 쓰는 게 보통이에요. <code>repr()</code>은 줄바꿈 같은 보이지 않는 글자까지 보여 줘요.</p>
+
+<h2>덧붙이기: "a" 모드</h2>
+<p><code>"a"</code>(append)는 기존 내용 뒤에 이어서 써요. 로그를 쌓을 때 써요.</p>
+<script type="text/x-python">
+with open("log.txt", "w", encoding="utf-8") as f:
+    f.write("서버 시작\n")
+
+with open("log.txt", "a", encoding="utf-8") as f:
+    f.write("사용자 접속\n")
+    f.write("사용자 종료\n")
+
+with open("log.txt", encoding="utf-8") as f:
+    print(f.read())
+</script>
+<div class="scroll"><table class="t">
+<thead><tr><th>모드</th><th>뜻</th><th>파일이 이미 있으면</th><th>파일이 없으면</th></tr></thead>
+<tbody>
+<tr><td><code>"r"</code></td><td>읽기</td><td>읽음</td><td>FileNotFoundError</td></tr>
+<tr><td><code>"w"</code></td><td>쓰기</td><td><strong>내용을 지우고</strong> 새로 씀</td><td>새로 만듦</td></tr>
+<tr><td><code>"a"</code></td><td>덧붙이기</td><td>끝에 이어 씀</td><td>새로 만듦</td></tr>
+</tbody></table></div>
+
+<h2>없는 파일 다루기</h2>
+<script type="text/x-python">
+try:
+    with open("없는파일.txt", encoding="utf-8") as f:
+        print(f.read())
+except FileNotFoundError:
+    print("파일이 없어요. 이름과 위치를 확인하세요.")
+</script>
+<p>파일을 열기 전에 있는지 확인하려면 <code>import os</code> 후 <code>os.path.exists("파일이름")</code>을 써요. 모듈은 다음 장에서 배워요.</p>
+
+<h2>표 모양 데이터 읽기 (CSV)</h2>
+<p>쉼표로 칸을 구분한 파일을 CSV라고 해요. 엑셀에서도 열 수 있어서 데이터 주고받을 때 많이 써요. 간단한 건 <code>split(",")</code>으로 충분해요.</p>
+<script type="text/x-python">
+with open("users.csv", "w", encoding="utf-8") as f:
+    f.write("id,name,fails\n")
+    f.write("kim,김민지,0\n")
+    f.write("lee,이준호,6\n")
+    f.write("park,박서연,2\n")
+
+with open("users.csv", encoding="utf-8") as f:
+    header = f.readline()            # 첫 줄(제목)은 따로 읽어 건너뜀
+    for line in f:
+        uid, name, fails = line.strip().split(",")
+        if int(fails) >= 5:
+            print(f"{name}({uid}) 실패 {fails}회: 확인 필요")
+</script>
+<p>칸 안에 쉼표가 들어 있는 복잡한 CSV는 파이썬에 들어 있는 <code>csv</code> 모듈을 쓰면 안전하게 읽을 수 있어요.</p>
+
+<div class="note sec"><b>보안에서는: 로그 분석과 경로 조작</b><p>보안 관제의 많은 일이 "로그 파일을 열어 의심스러운 줄을 찾는 것"이에요. 바로 이 장에서 배운 한 줄씩 읽기 + 조건문이죠. 반대로 <strong>공격하는 쪽</strong>에서는, 사용자가 파일 이름을 입력하게 하는 프로그램에 <code>../../etc/passwd</code>처럼 상위 폴더로 올라가는 경로를 넣어 보여 주면 안 되는 파일을 읽어 내요. 이걸 <strong>경로 조작(Path Traversal)</strong> 공격이라고 해요. 파일 이름을 입력받을 때는 <code>..</code>이나 <code>/</code>가 들어 있는지 반드시 검사해야 해요.</p></div>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="13-1">
+<div class="exh"><b>연습 13-1 · 쓰고 읽어서 더하기</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p><code>nums.txt</code>에 1부터 5까지 한 줄에 하나씩 쓰고, 다시 읽어서 합계를 출력하세요.</p>
+<script type="text/plain" class="expect">
+합계: 15
+</script>
+<script type="text/x-python">
+
+</script>
+<details><summary>힌트</summary><div><p>쓰기: for로 돌며 <code>f.write(f"{i}\n")</code>. 읽기: 한 줄씩 읽어 <code>int(line)</code>을 더해요. <code>int()</code>는 앞뒤 공백과 줄바꿈을 알아서 무시해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+with open("nums.txt", "w", encoding="utf-8") as f:
+    for i in range(1, 6):
+        f.write(f"{i}\n")
+
+total = 0
+with open("nums.txt", encoding="utf-8") as f:
+    for line in f:
+        total += int(line)
+print("합계:", total)
+</script></div></details>
+</div>
+
+<div class="ex" data-id="13-2">
+<div class="exh"><b>연습 13-2 · 실패 로그 세기</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>아래 코드가 만드는 <code>auth.log</code>를 읽어서, <code>FAIL</code>이 들어 있는 줄의 수를 출력하세요.</p>
+<script type="text/plain" class="expect">
+실패 횟수: 3
+</script>
+<script type="text/x-python">
+with open("auth.log", "w", encoding="utf-8") as f:
+    f.write("09:00 LOGIN OK kim\n")
+    f.write("09:01 LOGIN FAIL root\n")
+    f.write("09:01 LOGIN FAIL root\n")
+    f.write("09:02 LOGIN OK lee\n")
+    f.write("09:05 LOGIN FAIL admin\n")
+
+# 여기부터 작성하세요
+</script>
+<details><summary>힌트</summary><div><p>한 줄씩 읽으면서 <code>if "FAIL" in line:</code>이면 개수를 1 늘려요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+with open("auth.log", "w", encoding="utf-8") as f:
+    f.write("09:00 LOGIN OK kim\n")
+    f.write("09:01 LOGIN FAIL root\n")
+    f.write("09:01 LOGIN FAIL root\n")
+    f.write("09:02 LOGIN OK lee\n")
+    f.write("09:05 LOGIN FAIL admin\n")
+
+count = 0
+with open("auth.log", encoding="utf-8") as f:
+    for line in f:
+        if "FAIL" in line:
+            count += 1
+print("실패 횟수:", count)
+</script></div></details>
+</div>
+
+<div class="ex" data-id="13-3">
+<div class="exh"><b>연습 13-3 · 방명록</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>빈 방명록 파일을 만든 뒤, <code>"a"</code> 모드로 이름 두 개(민지, 준호)를 한 줄씩 덧붙이세요. 그다음 파일을 읽어 번호를 붙여 출력하세요.</p>
+<script type="text/plain" class="expect">
+1. 민지
+2. 준호
+</script>
+<script type="text/x-python">
+with open("guest.txt", "w", encoding="utf-8") as f:
+    pass   # 빈 파일로 초기화
+
+</script>
+<details><summary>힌트</summary><div><p>읽을 때 번호는 <code>num = 1</code>로 시작해 한 줄 출력할 때마다 1씩 늘려요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+with open("guest.txt", "w", encoding="utf-8") as f:
+    pass
+
+for name in ["민지", "준호"]:
+    with open("guest.txt", "a", encoding="utf-8") as f:
+        f.write(name + "\n")
+
+num = 1
+with open("guest.txt", encoding="utf-8") as f:
+    for line in f:
+        print(f"{num}. {line.strip()}")
+        num += 1
+</script></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"기존 내용을 지우지 않고 끝에 이어 쓰는 모드는?","o":["\"r\"","\"w\"","\"a\"","\"x\""],"a":2,"e":"a(append)는 끝에 덧붙여요. w는 기존 내용을 지워요."},
+{"q":"with open(...) as f: 를 쓰는 가장 큰 이유는?","o":["속도가 빨라서","블록이 끝나면 자동으로 파일을 닫아 줘서","한글이 깨지지 않아서","파일을 암호화해서"],"a":1,"e":"with는 오류가 나도 파일을 자동으로 닫아 줘요."},
+{"q":"f.write('hello')를 두 번 하면 파일 내용은?","o":["hello\\nhello","hellohello","hello","오류"],"a":1,"e":"write는 줄바꿈을 자동으로 넣지 않아요. \\n을 직접 써야 해요."}]
+</script>
+<div class="sum"><b>13장 정리</b><ul><li><code>with open(이름, 모드, encoding="utf-8") as f:</code>로 열어요.</li><li><code>"r"</code> 읽기, <code>"w"</code> 덮어쓰기, <code>"a"</code> 덧붙이기.</li><li><code>write()</code>는 줄바꿈을 직접 넣어야 해요.</li><li><code>for line in f:</code>로 한 줄씩 읽고 <code>strip()</code>으로 정리해요.</li><li>입력받은 파일 이름은 경로 조작 공격에 쓰일 수 있어요.</li></ul></div>
+</section>
+
+<!-- ===================== 14장 ===================== -->
+<section class="view ch" id="ch-14" data-short="모듈" data-title="모듈과 라이브러리" hidden>
+<p class="part">4부 · 코드를 구조화하기</p>
+<h1>14장. 남이 만든 도구 쓰기: 모듈</h1>
+<p class="meta">예상 시간 45분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li><code>import</code>로 모듈을 불러 쓸 수 있어요.</li><li><code>math</code>, <code>random</code>, <code>datetime</code>, <code>string</code>, <code>secrets</code>를 쓸 수 있어요.</li><li>보안용 난수는 <code>random</code>이 아니라 <code>secrets</code>로 만든다는 걸 알아요.</li><li>내 모듈을 만들고, <code>pip</code>으로 외부 라이브러리를 설치하는 방법을 알아요.</li></ul></div>
+
+<h2>모듈이란?</h2>
+<p><strong>모듈</strong>은 함수와 변수를 모아 둔 파이썬 파일이에요. 필요한 기능을 직접 다 만들 필요 없이, 이미 만들어진 모듈을 불러 쓰면 돼요. 파이썬에는 설치하자마자 쓸 수 있는 모듈이 수백 개 들어 있는데, 이걸 <strong>표준 라이브러리</strong>라고 해요. "건전지 포함(batteries included)"이 파이썬의 자랑이에요.</p>
+
+<h2>import 쓰는 법</h2>
+<script type="text/x-python">
+import math
+print(math.sqrt(16))       # 모듈이름.기능
+print(math.pi)
+
+from math import ceil, floor   # 필요한 것만 가져오기
+print(ceil(3.2), floor(3.8))   # 올림, 내림
+
+import math as m               # 별명 붙이기
+print(m.factorial(5))
+</script>
+<div class="scroll"><table class="t">
+<thead><tr><th>쓰는 법</th><th>사용할 때</th></tr></thead>
+<tbody>
+<tr><td><code>import math</code></td><td><code>math.sqrt(16)</code>처럼 모듈 이름을 붙여 씀</td></tr>
+<tr><td><code>from math import sqrt</code></td><td><code>sqrt(16)</code>처럼 바로 씀</td></tr>
+<tr><td><code>import math as m</code></td><td><code>m.sqrt(16)</code>처럼 짧은 별명으로 씀</td></tr>
+</tbody></table></div>
+
+<h2>random: 무작위 값</h2>
+<p>실행할 때마다 결과가 달라져요. 여러 번 실행해 보세요.</p>
+<script type="text/x-python" data-rand>
+import random
+
+print(random.randint(1, 6))           # 1~6 사이 정수 (6 포함)
+print(random.choice(["가위", "바위", "보"]))
+cards = ["A", "B", "C", "D"]
+random.shuffle(cards)                 # 섞기 (원본을 바꿈)
+print(cards)
+print(random.sample(range(1, 46), 6)) # 겹치지 않게 6개 뽑기
+</script>
+
+<h2>datetime: 날짜와 시간</h2>
+<script type="text/x-python" data-rand>
+from datetime import datetime, date, timedelta
+
+now = datetime.now()
+print(now)
+print(now.strftime("%Y-%m-%d %H:%M:%S"))   # 원하는 모양으로
+
+d = date(2026, 12, 9)
+print(d + timedelta(days=100))             # 100일 뒤
+print((date(2027, 1, 1) - d).days, "일 남음")
+</script>
+<p><code>strftime</code>의 <code>%Y</code>는 연도, <code>%m</code> 월, <code>%d</code> 일, <code>%H</code> 시, <code>%M</code> 분, <code>%S</code> 초예요. 로그에 시간을 찍을 때 써요.</p>
+
+<h2>string: 자주 쓰는 글자 모음</h2>
+<script type="text/x-python">
+import string
+print(string.ascii_lowercase)
+print(string.ascii_uppercase)
+print(string.digits)
+print(string.punctuation)
+</script>
+
+<h2>random과 secrets: 보안에서 결정적인 차이</h2>
+<div class="note sec"><b>보안에서는: random으로 비밀번호를 만들면 안 돼요</b><p><code>random</code> 모듈의 난수는 "무작위처럼 보이는" 수학 공식으로 만들어서, 앞서 나온 값들을 충분히 보면 다음 값을 <strong>예측할 수 있어요</strong>. 게임이나 시뮬레이션에는 괜찮지만, 비밀번호, 인증 토큰, 비밀번호 재설정 링크에 쓰면 공격자가 값을 맞힐 수 있어요. 보안이 필요한 값은 운영체제의 안전한 난수를 쓰는 <code>secrets</code> 모듈로 만드세요.</p></div>
+<script type="text/x-python" data-rand>
+import secrets
+import string
+
+print(secrets.token_hex(16))          # 16바이트 = 32글자 16진수 토큰
+print(secrets.token_urlsafe(16))      # URL에 넣기 좋은 토큰
+print(secrets.randbelow(100))         # 0~99 사이 안전한 난수
+
+chars = string.ascii_letters + string.digits
+pw = "".join(secrets.choice(chars) for _ in range(12))
+print("임시 비밀번호:", pw)
+</script>
+
+<h2>내 모듈 만들기</h2>
+<p>내가 만든 <code>.py</code> 파일도 모듈이 돼요. 같은 폴더에 두 파일을 만들어 보세요. (내 컴퓨터에서 해 보는 예제예요.)</p>
+<p><code>mytools.py</code></p>
+<script type="text/x-python" data-static>
+def is_valid_port(p):
+    return 1 <= p <= 65535
+
+SERVICE = {22: "ssh", 80: "http", 443: "https"}
+</script>
+<p><code>main.py</code></p>
+<script type="text/x-python" data-static>
+import mytools
+
+print(mytools.is_valid_port(8080))
+print(mytools.SERVICE.get(22, "unknown"))
+</script>
+<p><code>python main.py</code>로 실행하면 mytools의 기능을 쓸 수 있어요. 코드가 길어지면 이렇게 기능별로 파일을 나눠요.</p>
+
+<h3>if __name__ == "__main__":</h3>
+<p>파이썬 코드에서 자주 보게 될 줄이에요. 이 블록 안의 코드는 그 파일을 <strong>직접 실행할 때만</strong> 돌고, 다른 파일에서 import할 때는 돌지 않아요. 모듈 안에 테스트 코드를 넣어 둘 때 써요.</p>
+<script type="text/x-python">
+def add(a, b):
+    return a + b
+
+if __name__ == "__main__":
+    print("직접 실행했을 때만 보여요:", add(2, 3))
+</script>
+
+<h2>외부 라이브러리와 pip</h2>
+<p>표준 라이브러리 밖에도 전 세계 개발자가 만든 수십만 개의 라이브러리가 PyPI라는 저장소에 있어요. 내 컴퓨터의 명령 창(터미널)에서 <code>pip</code>으로 설치해요. (이 사이트에서는 표준 라이브러리만 써요.)</p>
+<script type="text/x-python" data-static>
+# 명령 창(터미널)에 입력하는 명령이에요. 파이썬 코드가 아니에요.
+pip install requests        # 웹 요청 라이브러리
+pip install pwntools        # 시스템 해킹(포너블)용 라이브러리
+pip list                    # 설치된 목록 보기
+</script>
+<p>맥에서는 <code>pip3</code>로 써야 할 수도 있어요. 프로젝트마다 라이브러리를 따로 관리하는 <strong>가상 환경</strong>(<code>python -m venv</code>)도 있는데, 지금은 이름만 알아 두고 프로젝트를 시작할 때 찾아보면 돼요.</p>
+<div class="note warn"><b>설치할 때도 보안을 생각하세요</b><p>유명 라이브러리와 이름이 한두 글자 다른 가짜 패키지(<code>reqeusts</code> 같은)에 악성코드를 넣어 올리는 공격(타이포스쿼팅)이 실제로 있어요. 설치 명령은 철자를 한 번 더 확인하세요.</p></div>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="14-1">
+<div class="exh"><b>연습 14-1 · 빗변의 길이</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>직각삼각형의 두 변이 3과 4일 때 빗변의 길이 √(a² + b²)을 <code>math.sqrt</code>로 구해 출력하세요.</p>
+<script type="text/plain" class="expect">
+5.0
+</script>
+<script type="text/x-python">
+a = 3
+b = 4
+
+</script>
+<details><summary>힌트</summary><div><p><code>import math</code> 후 <code>math.sqrt(a ** 2 + b ** 2)</code>.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+import math
+a = 3
+b = 4
+print(math.sqrt(a ** 2 + b ** 2))
+</script></div></details>
+</div>
+
+<div class="ex" data-id="14-2">
+<div class="exh"><b>연습 14-2 · 며칠 남았을까</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>2026년 12월 9일부터 2026년 12월 25일까지 며칠 남았는지 <code>date</code>로 계산해 출력하세요.</p>
+<script type="text/plain" class="expect">
+크리스마스까지 16일
+</script>
+<script type="text/x-python">
+from datetime import date
+
+</script>
+<details><summary>힌트</summary><div><p>날짜끼리 빼면 기간이 나오고, <code>.days</code>로 일 수를 꺼내요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+from datetime import date
+left = (date(2026, 12, 25) - date(2026, 12, 9)).days
+print(f"크리스마스까지 {left}일")
+</script></div></details>
+</div>
+
+<div class="ex" data-id="14-3">
+<div class="exh"><b>연습 14-3 · 안전한 비밀번호 생성기</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p><code>secrets</code>와 <code>string</code>으로 영문 대소문자, 숫자, 특수문자를 섞은 16자 비밀번호를 만들어 출력하고, 마지막 줄에 길이를 출력하세요. 비밀번호는 실행할 때마다 달라야 해요.</p>
+<script type="text/plain" class="expect">
+길이: 16
+</script>
+<script type="text/x-python">
+import secrets
+import string
+
+</script>
+<details><summary>힌트</summary><div><p><code>chars = string.ascii_letters + string.digits + string.punctuation</code>. for로 16번 <code>secrets.choice(chars)</code>를 뽑아 이어 붙여요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+import secrets
+import string
+
+chars = string.ascii_letters + string.digits + string.punctuation
+pw = ""
+for _ in range(16):
+    pw += secrets.choice(chars)
+print(pw)
+print("길이:", len(pw))
+</script></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"from math import sqrt 다음에 올바른 사용법은?","o":["math.sqrt(9)","sqrt(9)","math(sqrt(9))","import sqrt(9)"],"a":1,"e":"from으로 가져오면 모듈 이름 없이 바로 써요."},
+{"q":"비밀번호 재설정 토큰을 만들 때 써야 하는 모듈은?","o":["random","math","secrets","string"],"a":2,"e":"secrets는 예측하기 어려운 보안용 난수를 만들어요."},
+{"q":"random.randint(1, 6)이 돌려줄 수 있는 값은?","o":["0~5","1~5","1~6","0~6"],"a":2,"e":"randint는 range와 달리 끝 값도 포함해요."}]
+</script>
+<div class="sum"><b>14장 정리</b><ul><li><code>import 모듈</code>, <code>from 모듈 import 기능</code>, <code>import 모듈 as 별명</code>.</li><li><code>math</code> 계산, <code>random</code> 무작위, <code>datetime</code> 날짜, <code>string</code> 글자 모음.</li><li>보안용 난수는 반드시 <code>secrets</code>.</li><li>내 <code>.py</code> 파일도 모듈이에요. 외부 라이브러리는 <code>pip install</code>.</li></ul></div>
+</section>
+
+<!-- ===================== 15장 ===================== -->
+<section class="view ch" id="ch-15" data-short="클래스" data-title="클래스와 객체" hidden>
+<p class="part">4부 · 코드를 구조화하기</p>
+<h1>15장. 클래스와 객체</h1>
+<p class="meta">예상 시간 70분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li>클래스와 객체가 무엇인지 비유로 설명할 수 있어요.</li><li><code>__init__</code>과 <code>self</code>로 속성을 가진 클래스를 만들 수 있어요.</li><li>메서드로 객체의 상태를 안전하게 바꿀 수 있어요.</li><li>상속으로 기존 클래스를 확장할 수 있어요.</li></ul></div>
+
+<h2>클래스는 틀, 객체는 찍어 낸 물건</h2>
+<p>게임에 사용자가 100명 있다고 해 볼게요. 사용자마다 이름, 레벨, 체력이 있고, "공격하기", "회복하기" 같은 행동을 해요. 이걸 변수와 함수로 따로따로 관리하면 금방 엉망이 돼요. <strong>클래스</strong>는 관련된 <strong>데이터(속성)</strong>와 <strong>기능(메서드)</strong>을 하나로 묶은 설계도예요.</p>
+<p>붕어빵으로 비유하면 <strong>클래스는 붕어빵 틀</strong>, <strong>객체는 그 틀로 찍어 낸 붕어빵</strong>이에요. 틀은 하나지만 붕어빵은 여러 개 만들 수 있고, 각각 팥이나 슈크림처럼 속(속성 값)이 달라요.</p>
+<div class="note tip"><b>사실 이미 객체를 쓰고 있었어요</b><p><code>"hello".upper()</code>에서 <code>"hello"</code>는 str 클래스의 객체이고, <code>upper()</code>는 str 클래스의 메서드예요. <code>type("hello")</code>가 <code>&lt;class 'str'&gt;</code>라고 알려 준 게 바로 그 뜻이에요. 리스트의 <code>append()</code>도 마찬가지고요.</p></div>
+
+<h2>첫 클래스 만들기</h2>
+<script type="text/x-python">
+class User:
+    def __init__(self, name, level):
+        self.name = name        # 속성
+        self.level = level
+
+    def introduce(self):        # 메서드
+        print(f"저는 {self.name}, 레벨 {self.level}입니다.")
+
+    def level_up(self):
+        self.level += 1
+        print(f"{self.name} 레벨 업! → {self.level}")
+
+u1 = User("민지", 3)     # 객체 만들기
+u2 = User("준호", 7)
+
+u1.introduce()
+u2.introduce()
+u1.level_up()
+print(u1.level, u2.level)
+</script>
+<p>새로 나온 것들을 하나씩 볼게요.</p>
+<ul>
+<li><code>class User:</code> 클래스를 정의해요. 클래스 이름은 대문자로 시작하는 게 관례예요(<code>UserAccount</code>처럼).</li>
+<li><code>__init__</code>은 객체가 만들어질 때 <strong>자동으로 한 번 실행되는 특별한 메서드</strong>예요. 초기 값을 정해요. 밑줄이 앞뒤로 두 개씩이에요.</li>
+<li><code>self</code>는 <strong>"지금 이 객체 자신"</strong>이에요. <code>u1.level_up()</code>을 부르면 self는 u1이 되고, <code>u2.level_up()</code>이면 u2가 돼요. 그래서 같은 메서드가 객체마다 자기 값만 바꿔요.</li>
+<li><code>self.name = name</code>은 "이 객체의 name 속성에 받은 값을 저장"이라는 뜻이에요.</li>
+<li>메서드를 정의할 때는 첫 매개변수로 꼭 <code>self</code>를 쓰지만, 부를 때는 넘기지 않아요. 파이썬이 알아서 넣어 줘요.</li>
+</ul>
+
+<h2>메서드로만 바꾸게 하기</h2>
+<p>은행 계좌를 클래스로 만들어 볼게요. 잔액을 바꿀 때 규칙(음수 입금 금지, 잔액보다 많이 출금 금지)을 메서드 안에서 검사해요.</p>
+<script type="text/x-python">
+class Account:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        if amount <= 0:
+            print("입금액은 0보다 커야 해요")
+            return
+        self.balance += amount
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            print("잔액이 부족해요")
+            return False
+        self.balance -= amount
+        return True
+
+acc = Account("민지", 10000)
+acc.deposit(5000)
+acc.withdraw(30000)
+acc.withdraw(2000)
+print(f"{acc.owner}의 잔액: {acc.balance:,}원")
+</script>
+
+<h2>print로 보기 좋게: __str__</h2>
+<p>객체를 그냥 print하면 <code>&lt;__main__.Account object at 0x...&gt;</code> 같은 알아보기 어려운 글자가 나와요. <code>__str__</code> 메서드를 만들면 print했을 때의 모양을 정할 수 있어요.</p>
+<script type="text/x-python">
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"Point({self.x}, {self.y})"
+
+p = Point(3, 4)
+print(p)
+</script>
+
+<h2>상속: 물려받아 확장하기</h2>
+<p>이미 있는 클래스의 기능을 <strong>물려받고 필요한 것만 더하는 것</strong>을 상속이라고 해요. 관리자는 일반 사용자의 모든 기능을 가지면서, 계정을 차단하는 기능이 더 있다고 해 볼게요.</p>
+<script type="text/x-python">
+class User:
+    def __init__(self, name):
+        self.name = name
+        self.active = True
+
+    def info(self):
+        state = "활성" if self.active else "차단됨"
+        return f"{self.name} ({state})"
+
+class Admin(User):                     # User를 물려받음
+    def __init__(self, name):
+        super().__init__(name)         # 부모의 __init__ 실행
+        self.permissions = ["ban"]
+
+    def ban(self, user):
+        user.active = False
+        print(f"[관리자 {self.name}] {user.name} 차단")
+
+kim = User("kim")
+boss = Admin("boss")
+print(boss.info())       # 물려받은 메서드
+boss.ban(kim)
+print(kim.info())
+</script>
+<p><code>class Admin(User):</code>처럼 괄호 안에 부모 클래스를 써요. <code>super()</code>는 부모 클래스를 가리켜서, 부모가 하던 초기화를 그대로 하고 나서 자기 것을 추가할 수 있어요.</p>
+
+<div class="note sec"><b>보안에서는: 캡슐화</b><p>계좌 예제에서 누군가 <code>acc.balance = 99999999</code>라고 직접 바꿔 버리면 메서드의 검사는 소용없어요. 그래서 데이터를 직접 건드리지 못하게 하고 <strong>검사가 들어 있는 메서드를 통해서만</strong> 바꾸게 하는 설계를 <strong>캡슐화</strong>라고 해요. 파이썬에서는 이름 앞에 밑줄을 붙여(<code>self._balance</code>) "밖에서 건드리지 마세요"라고 표시하는 관례를 써요. 강제로 막는 장치는 아니니, 결국 설계와 검사가 중요해요. 실제 웹 서비스에서도 "클라이언트가 보낸 가격을 그대로 믿었다가" 0원 결제가 되는 사고가 이런 원리로 생겨요.</p></div>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="15-1">
+<div class="exh"><b>연습 15-1 · 강아지 클래스</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>이름을 속성으로 가지는 <code>Dog</code> 클래스를 만들고, <code>bark()</code> 메서드를 부르면 <code>멍멍! 나는 바둑이</code>처럼 출력되게 하세요.</p>
+<script type="text/plain" class="expect">
+멍멍! 나는 바둑이
+멍멍! 나는 초코
+</script>
+<script type="text/x-python">
+class Dog:
+    pass
+
+Dog("바둑이").bark()
+Dog("초코").bark()
+</script>
+<details><summary>힌트</summary><div><p><code>__init__(self, name)</code>에서 <code>self.name = name</code>, <code>bark(self)</code>에서 <code>print(f"멍멍! 나는 {self.name}")</code>.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+class Dog:
+    def __init__(self, name):
+        self.name = name
+
+    def bark(self):
+        print(f"멍멍! 나는 {self.name}")
+
+Dog("바둑이").bark()
+Dog("초코").bark()
+</script></div></details>
+</div>
+
+<div class="ex" data-id="15-2">
+<div class="exh"><b>연습 15-2 · 카운터</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>0에서 시작하는 <code>Counter</code> 클래스를 만드세요. <code>up()</code>은 1 늘리고, <code>reset()</code>은 0으로 되돌려요.</p>
+<script type="text/plain" class="expect">
+3
+0
+</script>
+<script type="text/x-python">
+class Counter:
+    pass
+
+c = Counter()
+c.up()
+c.up()
+c.up()
+print(c.value)
+c.reset()
+print(c.value)
+</script>
+<details><summary>힌트</summary><div><p><code>__init__</code>에서 <code>self.value = 0</code>. 메서드는 <code>self.value += 1</code>, <code>self.value = 0</code>.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+class Counter:
+    def __init__(self):
+        self.value = 0
+
+    def up(self):
+        self.value += 1
+
+    def reset(self):
+        self.value = 0
+
+c = Counter()
+c.up()
+c.up()
+c.up()
+print(c.value)
+c.reset()
+print(c.value)
+</script></div></details>
+</div>
+
+<div class="ex" data-id="15-3">
+<div class="exh"><b>연습 15-3 · 잠기는 계정</b><span class="lvl">도전</span><span class="ok">해결했어요</span></div>
+<p><code>LoginUser</code>는 이름과 비밀번호를 가져요. <code>login(pw)</code>는 맞으면 <code>성공</code>, 틀리면 <code>실패</code>를 돌려주는데, <strong>3번 틀리면 잠겨서</strong> 그 뒤로는 맞는 비밀번호를 넣어도 <code>잠김</code>을 돌려줘요.</p>
+<script type="text/plain" class="expect">
+실패
+실패
+실패
+잠김
+</script>
+<script type="text/x-python">
+class LoginUser:
+    pass
+
+u = LoginUser("kim", "Py!2026")
+print(u.login("1234"))
+print(u.login("abcd"))
+print(u.login("qwer"))
+print(u.login("Py!2026"))
+</script>
+<details><summary>힌트</summary><div><p>속성으로 <code>self.fails = 0</code>, <code>self.locked = False</code>를 두세요. login에서 맨 먼저 잠겼는지 보고, 틀리면 fails를 늘리고 3 이상이면 locked를 True로.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+class LoginUser:
+    def __init__(self, name, password):
+        self.name = name
+        self.password = password
+        self.fails = 0
+        self.locked = False
+
+    def login(self, pw):
+        if self.locked:
+            return "잠김"
+        if pw == self.password:
+            self.fails = 0
+            return "성공"
+        self.fails += 1
+        if self.fails >= 3:
+            self.locked = True
+        return "실패"
+
+u = LoginUser("kim", "Py!2026")
+print(u.login("1234"))
+print(u.login("abcd"))
+print(u.login("qwer"))
+print(u.login("Py!2026"))
+</script>
+<p>잠금 검사를 맨 앞에 둔 게 핵심이에요. 비밀번호 비교를 먼저 하면 잠긴 뒤에도 맞히기만 하면 들어가지는 버그가 생겨요.</p></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"객체가 만들어질 때 자동으로 실행되는 메서드는?","o":["__str__","__init__","start","self"],"a":1,"e":"__init__은 객체를 만들 때 한 번 자동으로 실행돼요."},
+{"q":"메서드 안의 self가 가리키는 것은?","o":["클래스 전체","그 메서드를 부른 객체 자신","부모 클래스","전역 변수"],"a":1,"e":"u1.method()로 부르면 self는 u1이에요."},
+{"q":"class B(A): 의 뜻은?","o":["B가 A를 상속한다","A가 B를 상속한다","A와 B를 합친다","B 안에 A를 만든다"],"a":0,"e":"괄호 안이 부모 클래스예요. B는 A의 기능을 물려받아요."}]
+</script>
+<div class="sum"><b>15장 정리</b><ul><li>클래스는 틀, 객체는 틀로 찍어 낸 것. <code>객체 = 클래스(값)</code>.</li><li><code>__init__(self, ...)</code>에서 <code>self.속성 = 값</code>으로 초기화해요.</li><li>메서드의 첫 매개변수는 <code>self</code>. 호출할 때는 넘기지 않아요.</li><li><code>__str__</code>으로 출력 모양, <code>class 자식(부모):</code>와 <code>super()</code>로 상속.</li><li>데이터는 검사가 들어 있는 메서드를 통해서만 바꾸게 설계해요.</li></ul></div>
+</section>
+
+<!-- ===================== 16장 ===================== -->
+<section class="view ch" id="ch-16" data-short="한 단계 더" data-title="파이썬다운 코드" hidden>
+<p class="part">5부 · 실전과 보안</p>
+<h1>16장. 한 단계 더: 파이썬다운 코드</h1>
+<p class="meta">예상 시간 50분</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li>컴프리헨션으로 리스트와 딕셔너리를 한 줄에 만들 수 있어요.</li><li><code>enumerate</code>, <code>zip</code>으로 반복을 깔끔하게 쓸 수 있어요.</li><li><code>sorted</code>의 <code>key</code>와 <code>lambda</code>로 원하는 기준으로 정렬할 수 있어요.</li><li><code>any</code>, <code>all</code>을 쓸 수 있어요.</li></ul></div>
+<p>여기서 배우는 것들은 새로운 능력이라기보다, 지금까지 여러 줄로 하던 일을 <strong>짧고 읽기 좋게</strong> 쓰는 방법이에요. 남이 쓴 파이썬 코드(보안 도구 포함)에서 정말 자주 나오니, 읽을 수 있게 되는 게 목표예요.</p>
+
+<h2>리스트 컴프리헨션</h2>
+<p>9장에서 이렇게 새 리스트를 만들었어요.</p>
+<script type="text/x-python">
+nums = [1, 2, 3, 4, 5]
+squares = []
+for n in nums:
+    squares.append(n * n)
+print(squares)
+</script>
+<p>컴프리헨션으로 쓰면 한 줄이에요. <code>[만들 값 for 변수 in 모음]</code> 모양이에요.</p>
+<script type="text/x-python">
+nums = [1, 2, 3, 4, 5]
+squares = [n * n for n in nums]
+print(squares)
+
+evens = [n for n in nums if n % 2 == 0]      # 조건으로 거르기
+print(evens)
+
+words = ["Python", "is", "FUN"]
+print([w.lower() for w in words])
+print([len(w) for w in words])
+</script>
+<p>읽는 순서는 "nums의 각 n에 대해(for), 조건이 맞으면(if), n * n을 모은다"예요. 너무 길어지면 오히려 읽기 어려우니, 한 줄에 쏙 들어올 때만 쓰세요.</p>
+
+<h3>딕셔너리와 집합 컴프리헨션</h3>
+<script type="text/x-python">
+words = ["apple", "kiwi", "banana"]
+lengths = {w: len(w) for w in words}
+print(lengths)
+
+ports = [22, 80, 22, 443, 80]
+print({p for p in ports})
+</script>
+
+<h2>enumerate: 번호와 값을 함께</h2>
+<p><code>range(len(lst))</code>로 인덱스를 돌던 코드를 더 깔끔하게 써요.</p>
+<script type="text/x-python">
+tasks = ["스캔", "분석", "보고"]
+
+for i, t in enumerate(tasks):
+    print(i, t)
+
+for i, t in enumerate(tasks, start=1):   # 1부터 번호
+    print(f"{i}단계: {t}")
+</script>
+
+<h2>zip: 여러 리스트를 나란히</h2>
+<script type="text/x-python">
+names = ["kim", "lee", "park"]
+scores = [90, 85, 77]
+
+for name, score in zip(names, scores):
+    print(name, score)
+
+table = dict(zip(names, scores))   # 두 리스트로 딕셔너리 만들기
+print(table)
+</script>
+
+<h2>정렬 기준 정하기: key와 lambda</h2>
+<p><code>sorted()</code>에 <code>key</code>로 함수를 주면, 각 항목에 그 함수를 적용한 결과를 기준으로 정렬해요.</p>
+<script type="text/x-python">
+words = ["banana", "kiwi", "apple", "fig"]
+print(sorted(words))               # 알파벳순
+print(sorted(words, key=len))      # 길이순
+print(max(words, key=len))         # 가장 긴 단어
+</script>
+<p>기준이 조금 복잡하면 <strong>lambda</strong>를 써요. lambda는 이름 없는 한 줄짜리 함수예요. <code>lambda x: x[1]</code>은 "x를 받아 x[1]을 돌려주는 함수"로, <code>def f(x): return x[1]</code>과 같아요.</p>
+<script type="text/x-python">
+hits = {"10.0.0.1": 5, "10.0.0.5": 42, "10.0.0.7": 17}
+
+# items()는 (IP, 횟수) 튜플. 횟수(x[1])로 큰 것부터
+ranking = sorted(hits.items(), key=lambda x: x[1], reverse=True)
+for ip, n in ranking:
+    print(f"{ip:<12} {n:>3}")
+
+users = [{"id": "kim", "age": 31}, {"id": "lee", "age": 24}]
+print(sorted(users, key=lambda u: u["age"]))
+</script>
+
+<h2>any와 all</h2>
+<p><code>any</code>는 하나라도 참이면 True, <code>all</code>은 전부 참이어야 True예요. 11장의 비밀번호 검사를 훨씬 짧게 쓸 수 있어요.</p>
+<script type="text/x-python">
+pw = "Hello1234"
+has_digit = any(ch.isdigit() for ch in pw)
+has_upper = any(ch.isupper() for ch in pw)
+print(has_digit, has_upper)
+
+ports = [22, 80, 443]
+print(all(1 <= p <= 65535 for p in ports))
+</script>
+
+<h2>그 밖에 자주 보이는 표현</h2>
+<script type="text/x-python">
+# 여러 개를 받는 함수: *args
+def total(*nums):
+    return sum(nums)
+print(total(1, 2, 3, 4))
+
+# 나머지를 한꺼번에 받기
+first, *rest = [10, 20, 30, 40]
+print(first, rest)
+
+# 딕셔너리에서 기본값 있는 세기: collections.Counter
+from collections import Counter
+print(Counter("hello world").most_common(3))
+</script>
+<p><code>Counter</code>는 10장의 개수 세기 패턴을 대신해 주는 도구예요. <code>most_common(n)</code>은 많이 나온 순서대로 n개를 돌려줘요. 원리를 알고 나서 편한 도구를 쓰는 게 좋은 순서예요.</p>
+
+<div class="note sec"><b>보안에서는: 상위 N개 뽑기</b><p>관제 화면의 "접속 많은 IP Top 10", "가장 많이 공격받은 계정 Top 5" 같은 표는 결국 <code>sorted(..., key=..., reverse=True)[:N]</code> 또는 <code>Counter.most_common(N)</code>이에요. 이 장의 한 줄짜리 표현들이 18장 로그 분석기에서 그대로 쓰여요.</p></div>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="16-1">
+<div class="exh"><b>연습 16-1 · 짝수 제곱만</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>1부터 10까지의 제곱 중 짝수인 것만 리스트 컴프리헨션 한 줄로 만들어 출력하세요.</p>
+<script type="text/plain" class="expect">
+[4, 16, 36, 64, 100]
+</script>
+<script type="text/x-python">
+
+</script>
+<details><summary>힌트</summary><div><p><code>[n * n for n in range(1, 11) if (n * n) % 2 == 0]</code>.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+print([n * n for n in range(1, 11) if n * n % 2 == 0])
+</script></div></details>
+</div>
+
+<div class="ex" data-id="16-2">
+<div class="exh"><b>연습 16-2 · 순위표</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p><code>enumerate</code>로 1위부터 순위를 붙여 출력하세요.</p>
+<script type="text/plain" class="expect">
+1위: kim
+2위: lee
+3위: park
+</script>
+<script type="text/x-python">
+ranking = ["kim", "lee", "park"]
+
+</script>
+<details><summary>힌트</summary><div><p><code>for i, name in enumerate(ranking, start=1):</code></p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+ranking = ["kim", "lee", "park"]
+for i, name in enumerate(ranking, start=1):
+    print(f"{i}위: {name}")
+</script></div></details>
+</div>
+
+<div class="ex" data-id="16-3">
+<div class="exh"><b>연습 16-3 · 공격 IP Top 3</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>IP별 차단 횟수 딕셔너리에서 횟수가 많은 순서로 상위 3개를 <code>IP 횟수</code> 모양으로 출력하세요.</p>
+<script type="text/plain" class="expect">
+10.0.0.5 42
+10.0.0.9 23
+10.0.0.7 17
+</script>
+<script type="text/x-python">
+counts = {"10.0.0.1": 5, "10.0.0.5": 42, "10.0.0.7": 17,
+          "10.0.0.9": 23, "10.0.0.3": 1}
+
+</script>
+<details><summary>힌트</summary><div><p><code>sorted(counts.items(), key=lambda x: x[1], reverse=True)[:3]</code>을 for로 돌아요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+counts = {"10.0.0.1": 5, "10.0.0.5": 42, "10.0.0.7": 17,
+          "10.0.0.9": 23, "10.0.0.3": 1}
+top = sorted(counts.items(), key=lambda x: x[1], reverse=True)[:3]
+for ip, n in top:
+    print(ip, n)
+</script></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"[x * 2 for x in range(3)]의 결과는?","o":["[0, 2, 4]","[2, 4, 6]","[0, 1, 2]","[0, 2, 4, 6]"],"a":0,"e":"range(3)은 0, 1, 2. 각각 2배 하면 0, 2, 4예요."},
+{"q":"sorted(['bb', 'a', 'ccc'], key=len)의 결과는?","o":["['a', 'bb', 'ccc']","['ccc', 'bb', 'a']","['a', 'ccc', 'bb']","['bb', 'a', 'ccc']"],"a":0,"e":"길이 1, 2, 3 순서로 정렬돼요."},
+{"q":"all([True, False, True])의 결과는?","o":["True","False","None","오류"],"a":1,"e":"all은 전부 참이어야 True예요. 하나라도 거짓이면 False."}]
+</script>
+<div class="sum"><b>16장 정리</b><ul><li><code>[식 for x in 모음 if 조건]</code>으로 리스트를 한 줄에 만들어요.</li><li><code>enumerate</code>는 번호와 값을, <code>zip</code>은 여러 모음을 나란히 줘요.</li><li><code>sorted(모음, key=함수, reverse=True)</code>로 기준을 정해 정렬해요.</li><li><code>lambda x: 식</code>은 이름 없는 한 줄 함수예요.</li><li><code>any</code>는 하나라도, <code>all</code>은 전부.</li></ul></div>
+</section>
+
+<!-- ===================== 17장 ===================== -->
+<section class="view ch" id="ch-17" data-short="보안 맛보기" data-title="파이썬으로 보안 맛보기" hidden>
+<p class="part">5부 · 실전과 보안</p>
+<h1>17장. 파이썬으로 보안 맛보기</h1>
+<p class="meta">예상 시간 90분 · 나눠서 공부해도 좋아요</p>
+<div class="goals"><b>이 장을 마치면</b><ul><li>글자, 바이트, 16진수, Base64의 관계를 설명할 수 있어요.</li><li>카이사르 암호를 만들고 무차별 대입으로 풀 수 있어요.</li><li>해시가 무엇이고 비밀번호 저장에 왜 쓰이는지 알아요.</li><li>정규 표현식으로 로그에서 원하는 정보를 뽑을 수 있어요.</li></ul></div>
+<p>지금까지 배운 문법만으로 보안 공부의 기초 재료를 직접 다뤄 볼 수 있어요. CTF(해킹 대회) 입문 문제에 단골로 나오는 내용들이에요.</p>
+
+<h2>1. 글자는 사실 숫자예요</h2>
+<p>컴퓨터는 숫자만 다룰 수 있어서, 글자마다 번호를 붙여 저장해요. <code>ord()</code>는 글자를 번호로, <code>chr()</code>는 번호를 글자로 바꿔요. 영어 알파벳과 기호는 0~127번의 <strong>아스키(ASCII)</strong> 번호를 써요.</p>
+<script type="text/x-python">
+print(ord("A"), ord("a"), ord("0"))
+print(chr(72), chr(105))
+print(ord("가"))      # 한글도 번호가 있어요 (유니코드)
+
+for ch in "Hi!":
+    print(ch, ord(ch), hex(ord(ch)), bin(ord(ch)))
+</script>
+<p><code>hex()</code>는 16진수, <code>bin()</code>은 2진수로 보여 줘요. 16진수는 0~9와 a~f를 써서 한 자리로 0~15를 나타내고, 두 자리면 0~255, 즉 <strong>1바이트</strong>를 딱 표현해서 보안과 시스템 분야에서 정말 많이 써요.</p>
+
+<h2>2. 문자열과 바이트</h2>
+<p>파이썬의 <code>str</code>은 사람이 읽는 글자이고, 파일이나 네트워크로 실제 오가는 건 <strong>바이트(bytes)</strong>예요. 글자를 바이트로 바꾸는 규칙을 <strong>인코딩</strong>이라고 하고, 요즘 표준은 UTF-8이에요.</p>
+<script type="text/x-python">
+s = "Hi 가"
+b = s.encode("utf-8")     # 문자열 → 바이트
+print(b)
+print(len(s), "글자 →", len(b), "바이트")
+print(b.hex())            # 바이트를 16진수 글자로
+print(b.decode("utf-8"))  # 바이트 → 문자열
+print(bytes.fromhex("48692021"))
+</script>
+<p><code>b'...'</code>처럼 앞에 b가 붙으면 바이트예요. 영어는 1글자가 1바이트지만, 한글은 UTF-8에서 1글자가 3바이트예요. 한글이 깨지는 현상(인코딩 문제)은 대부분 바이트를 다른 규칙으로 해석해서 생겨요.</p>
+
+<h2>3. Base64: 암호가 아니에요</h2>
+<p>Base64는 아무 바이트나 영문자, 숫자, <code>+</code>, <code>/</code>로만 이루어진 글자로 바꾸는 방법이에요. 이메일 첨부 파일이나 웹에서 데이터를 안전하게 옮길 때 써요.</p>
+<script type="text/x-python">
+import base64
+
+encoded = base64.b64encode("admin:1234".encode())
+print(encoded)
+print(base64.b64decode(encoded).decode())
+</script>
+<div class="note sec"><b>보안에서는: 인코딩은 암호화가 아니에요</b><p>Base64는 <strong>열쇠 없이 누구나 되돌릴 수 있어요</strong>. 그런데 알아보기 어렵게 생겼다는 이유로 비밀번호나 개인 정보를 Base64로만 바꿔 저장하거나 보내는 실수가 실제로 자주 있어요. 웹의 기본 인증(Basic Auth)도 <code>아이디:비밀번호</code>를 Base64로 바꿔 보낼 뿐이라, HTTPS 없이 쓰면 그대로 노출돼요. 끝이 <code>=</code>로 끝나는 이상한 문자열을 보면 Base64를 의심해 보세요.</p></div>
+
+<h2>4. 카이사르 암호 만들고 깨기</h2>
+<p>각 알파벳을 정해진 칸(키)만큼 밀어서 바꾸는 가장 오래된 암호 중 하나예요. 키가 3이면 a→d, b→e, …, z→c가 돼요. 3장에서 말한 나머지 연산이 여기서 쓰여요.</p>
+<script type="text/x-python">
+def caesar(text, key):
+    result = ""
+    for ch in text:
+        if "a" <= ch <= "z":
+            pos = ord(ch) - ord("a")          # a=0, b=1, ..., z=25
+            pos = (pos + key) % 26            # 밀고, 26을 넘으면 처음으로
+            result += chr(pos + ord("a"))
+        else:
+            result += ch                      # 알파벳이 아니면 그대로
+    return result
+
+secret = caesar("attack at dawn", 3)
+print("암호문:", secret)
+print("복호문:", caesar(secret, -3))
+</script>
+<p>키가 26가지뿐이라는 게 약점이에요. 키를 몰라도 <strong>전부 시도해 보면</strong> 돼요. 8장의 PIN 찾기와 같은 무차별 대입이에요.</p>
+<script type="text/x-python">
+def caesar(text, key):
+    return "".join(
+        chr((ord(c) - 97 + key) % 26 + 97) if "a" <= c <= "z" else c
+        for c in text
+    )
+
+cipher = "tlla tl hmaly aol jam"
+for key in range(26):
+    print(f"{key:2}: {caesar(cipher, -key)}")
+</script>
+<p>출력 중 사람이 읽을 수 있는 문장이 하나 보이죠? 그게 정답이고, 그 줄의 번호가 키예요. 현대 암호는 키의 경우의 수가 2의 128제곱처럼 어마어마해서 이 방법이 통하지 않아요.</p>
+
+<h3>XOR: 현대 암호의 작은 부품</h3>
+<p><code>^</code>는 XOR 연산이에요. 같은 값으로 두 번 XOR하면 원래대로 돌아오는 성질(<code>a ^ k ^ k == a</code>)이 있어서 암호의 기본 부품으로 써요.</p>
+<script type="text/x-python">
+key = 0x2A
+data = "flag".encode()
+enc = bytes(b ^ key for b in data)
+print(enc.hex())
+dec = bytes(b ^ key for b in enc)
+print(dec.decode())
+</script>
+
+<h2>5. 해시: 되돌릴 수 없는 지문</h2>
+<p><strong>해시 함수</strong>는 어떤 데이터든 정해진 길이의 값(해시값)으로 바꿔요. 중요한 성질이 세 가지 있어요.</p>
+<ol>
+<li><strong>같은 입력이면 항상 같은 결과</strong>가 나와요.</li>
+<li><strong>한 글자만 달라도 결과가 완전히 달라져요.</strong></li>
+<li>해시값에서 원래 입력을 <strong>거꾸로 계산해 낼 수 없어요</strong>(단방향).</li>
+</ol>
+<script type="text/x-python">
+import hashlib
+
+print(hashlib.sha256("hello".encode()).hexdigest())
+print(hashlib.sha256("hellp".encode()).hexdigest())
+print(hashlib.sha256("hello".encode()).hexdigest())
+</script>
+<p>그래서 해시는 파일이 바뀌지 않았는지 확인할 때(무결성), 그리고 <strong>비밀번호 저장</strong>에 써요. 서비스는 비밀번호 자체가 아니라 해시값만 저장하고, 로그인할 때 입력값의 해시를 비교해요. 데이터베이스가 털려도 비밀번호 원문은 바로 드러나지 않아요.</p>
+
+<h3>그런데 약한 비밀번호는 해시도 못 지켜요</h3>
+<p>해시를 거꾸로 계산할 수는 없지만, 흔한 비밀번호들을 미리 해시해 보고 <strong>같은 값이 나오는지 비교</strong>할 수는 있어요. 이걸 <strong>사전 공격</strong>이라고 해요.</p>
+<script type="text/x-python">
+import hashlib
+
+leaked = "482c811da5d5b4bc6d497ffa98491e38"   # 유출된 MD5 해시
+wordlist = ["123456", "qwerty", "letmein", "password123", "iloveyou"]
+
+for word in wordlist:
+    if hashlib.md5(word.encode()).hexdigest() == leaked:
+        print("[+] 원래 비밀번호:", word)
+        break
+else:
+    print("[-] 목록에 없음")
+</script>
+<p>(<code>for ... else</code>의 else는 break 없이 반복이 끝났을 때만 실행돼요.) 실제 공격자는 수억 개짜리 단어 목록과 초당 수십억 번 해시하는 장비를 써요. 그래서 실무에서는 비밀번호를 저장할 때 MD5나 SHA-256을 그냥 쓰지 않고, 사람마다 다른 무작위 값(<strong>솔트</strong>)을 섞고, 일부러 느리게 만든 <strong>bcrypt, scrypt, Argon2</strong> 같은 전용 함수를 써요. MD5와 SHA-1은 이미 안전하지 않은 것으로 알려져 있어요.</p>
+
+<h2>6. 정규 표현식: 패턴으로 찾기</h2>
+<p>로그에서 "IP 주소처럼 생긴 것"을 모두 찾으려면 어떻게 할까요? <code>find()</code>로는 힘들어요. <strong>정규 표현식(regex)</strong>은 글자의 <strong>패턴</strong>을 표현하는 작은 언어예요. 파이썬에서는 <code>re</code> 모듈로 써요.</p>
+<div class="scroll"><table class="t">
+<thead><tr><th>패턴</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><code>\d</code></td><td>숫자 한 개</td></tr>
+<tr><td><code>\w</code></td><td>영문자, 숫자, 밑줄 한 개</td></tr>
+<tr><td><code>\s</code> / <code>\S</code></td><td>공백 한 개 / 공백이 아닌 글자 한 개</td></tr>
+<tr><td><code>.</code></td><td>아무 글자 한 개 (진짜 점은 <code>\.</code>)</td></tr>
+<tr><td><code>+</code>, <code>*</code>, <code>?</code></td><td>앞의 것이 1번 이상, 0번 이상, 0 또는 1번</td></tr>
+<tr><td><code>{1,3}</code></td><td>앞의 것이 1~3번</td></tr>
+<tr><td><code>[abc]</code>, <code>[0-9]</code></td><td>괄호 안 글자 중 하나</td></tr>
+<tr><td><code>^</code>, <code>$</code></td><td>문자열의 시작, 끝</td></tr>
+<tr><td><code>( )</code></td><td>그룹: 그 부분만 따로 뽑기</td></tr>
+</tbody></table></div>
+<script type="text/x-python">
+import re
+
+log = "Failed password for root from 203.0.113.5 port 52211 ssh2"
+
+ip = re.search(r"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}", log)
+print(ip.group())
+
+m = re.search(r"for (\S+) from (\S+) port (\d+)", log)
+user, addr, port = m.groups()
+print(user, addr, int(port))
+
+text = "문의: help@example.com, 보안팀: sec-team@corp.co.kr"
+print(re.findall(r"[\w.-]+@[\w.-]+\.\w+", text))
+</script>
+<p>패턴은 4장에서 본 <code>r"..."</code> raw 문자열로 써요. 역슬래시가 많아서 raw 문자열이 아니면 헷갈려요. <code>re.search</code>는 처음 찾은 하나, <code>re.findall</code>은 모두 찾아 리스트로 돌려줘요. 찾지 못하면 <code>search</code>는 None을 돌려주니 쓰기 전에 확인해야 해요.</p>
+<h3>입력 형식 검사하기</h3>
+<script type="text/x-python">
+import re
+
+def is_valid_username(name):
+    # 영문 소문자로 시작, 영문 소문자/숫자/밑줄 4~16자
+    return re.fullmatch(r"[a-z][a-z0-9_]{3,15}", name) is not None
+
+for name in ["kim_01", "ab", "admin' OR '1'='1", "Root", "security_lab"]:
+    print(f"{name!r:24} {is_valid_username(name)}")
+</script>
+<p>세 번째 입력은 SQL 인젝션 공격에 쓰이는 전형적인 모양이에요. <strong>허용할 형식만 정확히 정해 두는 검사(화이트리스트)</strong>는 4장에서 본 "나쁜 글자 지우기"보다 훨씬 단단해요. <code>fullmatch</code>는 문자열 <strong>전체가</strong> 패턴과 맞아야 통과시켜요.</p>
+
+<div class="note warn"><b>윤리와 법</b><p>이 장의 기술은 방어를 이해하기 위한 것이에요. <strong>허락받지 않은 시스템에 공격을 시도하는 것은 법으로 처벌받아요</strong>(우리나라는 정보통신망법 등). 연습은 반드시 워게임 사이트, CTF, 내가 직접 만든 실습 환경에서만 하세요.</p></div>
+
+<h2>연습 문제</h2>
+<div class="ex" data-id="17-1">
+<div class="exh"><b>연습 17-1 · 플래그 디코딩</b><span class="lvl">쉬움</span><span class="ok">해결했어요</span></div>
+<p>CTF 문제에서 아래 문자열을 얻었어요. Base64를 풀어 숨은 플래그를 출력하세요.</p>
+<script type="text/plain" class="expect">
+flag{pyth0n_b4se64_1s_n0t_crypt0}
+</script>
+<script type="text/x-python">
+import base64
+data = "ZmxhZ3tweXRoMG5fYjRzZTY0XzFzX24wdF9jcnlwdDB9"
+
+</script>
+<details><summary>힌트</summary><div><p><code>base64.b64decode(data)</code>는 바이트를 돌려줘요. <code>.decode()</code>로 문자열로 바꿔 출력해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+import base64
+data = "ZmxhZ3tweXRoMG5fYjRzZTY0XzFzX24wdF9jcnlwdDB9"
+print(base64.b64decode(data).decode())
+</script></div></details>
+</div>
+
+<div class="ex" data-id="17-2">
+<div class="exh"><b>연습 17-2 · 카이사르 해독</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>키 3으로 암호화된 문장을 복호화해서 출력하세요. <code>caesar</code> 함수는 직접 다시 써 보세요.</p>
+<script type="text/plain" class="expect">
+attack at dawn
+</script>
+<script type="text/x-python">
+cipher = "dwwdfn dw gdzq"
+
+</script>
+<details><summary>힌트</summary><div><p>복호화는 반대 방향으로 미는 것, 즉 키 -3으로 암호화하는 것과 같아요. 파이썬의 <code>%</code>는 음수에도 0~25를 돌려줘서 그대로 써도 돼요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+def caesar(text, key):
+    result = ""
+    for ch in text:
+        if "a" <= ch <= "z":
+            result += chr((ord(ch) - ord("a") + key) % 26 + ord("a"))
+        else:
+            result += ch
+    return result
+
+cipher = "dwwdfn dw gdzq"
+print(caesar(cipher, -3))
+</script></div></details>
+</div>
+
+<div class="ex" data-id="17-3">
+<div class="exh"><b>연습 17-3 · 사전 공격</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>유출된 SHA-256 해시가 단어 목록 중 어느 비밀번호의 해시인지 찾아 출력하세요.</p>
+<script type="text/plain" class="expect">
+[+] 찾았다: dragon
+</script>
+<script type="text/x-python">
+import hashlib
+target = "a9c43be948c5cabd56ef2bacffb77cdaa5eec49dd5eb0cc4129cf3eda5f0e74c"
+words = ["123456", "password", "qwerty", "dragon", "letmein"]
+
+</script>
+<details><summary>힌트</summary><div><p>단어마다 <code>hashlib.sha256(w.encode()).hexdigest()</code>를 구해 target과 비교해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+import hashlib
+target = "a9c43be948c5cabd56ef2bacffb77cdaa5eec49dd5eb0cc4129cf3eda5f0e74c"
+words = ["123456", "password", "qwerty", "dragon", "letmein"]
+for w in words:
+    if hashlib.sha256(w.encode()).hexdigest() == target:
+        print("[+] 찾았다:", w)
+        break
+</script></div></details>
+</div>
+
+<div class="ex" data-id="17-4">
+<div class="exh"><b>연습 17-4 · 웹 로그에서 IP 뽑기</b><span class="lvl">보통</span><span class="ok">해결했어요</span></div>
+<p>웹 서버 로그에서 IP 주소를 모두 찾아, 중복 없이 정렬한 리스트로 출력하세요.</p>
+<script type="text/plain" class="expect">
+['10.0.0.5', '198.51.100.4', '203.0.113.9']
+</script>
+<script type="text/x-python">
+import re
+log = """GET /index.html 200 from 10.0.0.5
+POST /login 401 from 203.0.113.9
+GET /admin 403 from 10.0.0.5
+GET /../../etc/passwd 400 from 198.51.100.4"""
+
+</script>
+<details><summary>힌트</summary><div><p><code>re.findall(r"\d{1,3}(?:\.\d{1,3}){3}", log)</code>로 모두 찾고, <code>sorted(set(...))</code>. <code>(?: )</code>는 뽑지 않고 묶기만 하는 괄호예요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+import re
+log = """GET /index.html 200 from 10.0.0.5
+POST /login 401 from 203.0.113.9
+GET /admin 403 from 10.0.0.5
+GET /../../etc/passwd 400 from 198.51.100.4"""
+ips = re.findall(r"\d{1,3}(?:\.\d{1,3}){3}", log)
+print(sorted(set(ips)))
+</script>
+<p>마지막 줄의 <code>/../../etc/passwd</code>, 13장에서 본 경로 조작 시도예요. 이런 줄을 찾아내는 것도 로그 분석의 일이에요.</p></div></details>
+</div>
+
+<h2>퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"Base64에 대한 설명으로 옳은 것은?","o":["열쇠가 있어야 풀 수 있는 암호다","누구나 되돌릴 수 있는 인코딩이다","되돌릴 수 없는 해시다","한글은 쓸 수 없다"],"a":1,"e":"Base64는 표현 방식을 바꾸는 인코딩일 뿐, 비밀을 지켜 주지 않아요."},
+{"q":"해시 함수의 성질이 아닌 것은?","o":["같은 입력이면 같은 출력","한 글자만 달라도 출력이 크게 달라짐","출력에서 입력을 쉽게 계산해 낼 수 있음","출력 길이가 일정함"],"a":2,"e":"해시는 단방향이라 거꾸로 계산할 수 없어요. 대신 추측해서 비교하는 사전 공격은 가능해요."},
+{"q":"정규 표현식 \\d{3}이 찾는 것은?","o":["d가 3개","숫자 3개 연속","3이라는 숫자","아무 글자 3개"],"a":1,"e":"\\d는 숫자 한 개, {3}은 정확히 3번 반복이에요."},
+{"q":"비밀번호를 저장하는 방법으로 가장 알맞은 것은?","o":["원문 그대로","Base64로 인코딩","MD5 해시","솔트를 섞은 bcrypt나 Argon2"],"a":3,"e":"느리게 설계된 전용 함수와 솔트를 써야 사전 공격을 버틸 수 있어요."}]
+</script>
+<div class="sum"><b>17장 정리</b><ul><li><code>ord</code>/<code>chr</code>로 글자와 번호, <code>encode</code>/<code>decode</code>로 문자열과 바이트를 오가요.</li><li>Base64는 인코딩일 뿐 암호가 아니에요.</li><li>카이사르 암호는 키가 26개뿐이라 무차별 대입으로 깨져요.</li><li>해시는 단방향이지만 약한 비밀번호는 사전 공격에 뚫려요. 저장엔 솔트 + 느린 해시.</li><li><code>re.search</code>, <code>re.findall</code>, <code>re.fullmatch</code>로 패턴을 찾고 검사해요.</li></ul></div>
+</section>
+
+<!-- ===================== 18장 ===================== -->
+<section class="view ch" id="ch-18" data-short="종합 프로젝트" data-title="종합 프로젝트" hidden>
+<p class="part">5부 · 실전과 보안</p>
+<h1>18장. 종합 프로젝트: 두 개의 보안 도구</h1>
+<p class="meta">예상 시간 2시간 · 여러 번에 나눠서</p>
+<div class="goals"><b>이 장에서 만들 것</b><ul><li><strong>프로젝트 1</strong> 비밀번호 강도 검사기: 점수, 등급, 개선 조언, 추정 해독 시간까지</li><li><strong>프로젝트 2</strong> SSH 로그인 로그 분석기: 무차별 대입 공격과 침입 성공 의심을 찾아내는 보고서</li></ul></div>
+<p>지금까지 배운 거의 모든 문법이 나와요. 완성 코드를 바로 보기보다, 단계마다 직접 실행하고 고쳐 보면서 따라오세요. 프로그램을 만드는 순서(요구 사항 → 작은 함수 → 조립 → 확장)를 익히는 게 진짜 목표예요.</p>
+
+<h2>프로젝트 1. 비밀번호 강도 검사기</h2>
+<h3>요구 사항</h3>
+<ul>
+<li>흔히 쓰는 비밀번호 목록에 있으면 무조건 0점</li>
+<li>길이: 12자 이상 +2점, 8자 이상 +1점</li>
+<li>소문자, 대문자, 숫자, 특수문자를 포함할 때마다 각 +1점 (최대 6점)</li>
+<li>0~2점 약함, 3~4점 보통, 5~6점 강함</li>
+<li>모자란 부분을 알려 주는 조언과, 무차별 대입으로 깨는 데 걸리는 추정 시간</li>
+</ul>
+
+<h3>1단계: 글자 종류 검사하기</h3>
+<p>16장의 <code>any</code>로 각 글자 종류가 들어 있는지 확인해요. 작은 부분부터 확인하며 만드는 습관이 중요해요.</p>
+<script type="text/x-python">
+import string
+
+def char_types(pw):
+    return {
+        "lower": any(c.islower() for c in pw),
+        "upper": any(c.isupper() for c in pw),
+        "digit": any(c.isdigit() for c in pw),
+        "special": any(c in string.punctuation for c in pw),
+    }
+
+print(char_types("hello"))
+print(char_types("Hello123!"))
+</script>
+
+<h3>2단계: 추정 해독 시간</h3>
+<p>쓸 수 있는 글자 종류가 많고 길이가 길수록 경우의 수가 커져요. 경우의 수는 <code>(글자 종류 수) ** 길이</code>예요. 공격자가 1초에 100억 번 시도한다고 가정하고 시간을 계산해요.</p>
+<script type="text/x-python">
+def crack_time(pw, types):
+    pool = 0
+    if types["lower"]: pool += 26
+    if types["upper"]: pool += 26
+    if types["digit"]: pool += 10
+    if types["special"]: pool += 32
+    seconds = (pool ** len(pw)) / 1e10
+    for unit, size in [("년", 31536000), ("일", 86400), ("시간", 3600), ("분", 60)]:
+        if seconds >= size:
+            return f"약 {seconds / size:,.0f}{unit}"
+    return "1분 미만"
+
+print(crack_time("abc123", {"lower": True, "upper": False, "digit": True, "special": False}))
+print(crack_time("S3cure!Pass#2026", {"lower": True, "upper": True, "digit": True, "special": True}))
+</script>
+<p>한 줄에 여러 문장을 쓰는 <code>if 조건: 문장</code> 형태는 블록이 한 줄일 때만 써요. <code>1e10</code>은 1 × 10¹⁰, 즉 100억이에요. 이 계산은 "완전 무작위로 만든 비밀번호"를 가정한 거라서, 단어나 생일처럼 예측 가능한 비밀번호는 실제로 훨씬 빨리 깨진다는 점도 기억하세요.</p>
+
+<h3>3단계: 조립하기 (완성 코드)</h3>
+<script type="text/x-python">
+import string
+
+COMMON = {"123456", "password", "qwerty", "111111", "iloveyou",
+          "admin", "letmein", "dragon", "1q2w3e4r", "qwer1234"}
+
+def char_types(pw):
+    return {
+        "lower": any(c.islower() for c in pw),
+        "upper": any(c.isupper() for c in pw),
+        "digit": any(c.isdigit() for c in pw),
+        "special": any(c in string.punctuation for c in pw),
+    }
+
+def crack_time(pw, types):
+    pool = 26 * types["lower"] + 26 * types["upper"] + 10 * types["digit"] + 32 * types["special"]
+    seconds = (pool ** len(pw)) / 1e10
+    for unit, size in [("년", 31536000), ("일", 86400), ("시간", 3600), ("분", 60)]:
+        if seconds >= size:
+            return f"약 {seconds / size:,.0f}{unit}"
+    return "1분 미만"
+
+def check(pw):
+    if pw.lower() in COMMON:
+        return 0, ["너무 흔한 비밀번호예요. 공격자가 가장 먼저 시도해요."], "즉시"
+    score = 0
+    tips = []
+    if len(pw) >= 12:
+        score += 2
+    elif len(pw) >= 8:
+        score += 1
+        tips.append("12자 이상으로 늘리면 훨씬 강해져요.")
+    else:
+        tips.append("최소 8자, 가능하면 12자 이상으로 만드세요.")
+    types = char_types(pw)
+    names = {"lower": "소문자", "upper": "대문자", "digit": "숫자", "special": "특수문자"}
+    for key, ok in types.items():
+        if ok:
+            score += 1
+        else:
+            tips.append(f"{names[key]}를 섞어 보세요.")
+    return score, tips, crack_time(pw, types)
+
+def grade(score):
+    if score <= 2:
+        return "약함"
+    if score <= 4:
+        return "보통"
+    return "강함"
+
+for pw in ["qwerty", "hello123", "Hello1234", "S3cure!Pass#2026"]:
+    score, tips, t = check(pw)
+    print(f"[{pw}] {score}/6점 · {grade(score)} · 추정 해독 시간: {t}")
+    for tip in tips:
+        print("   -", tip)
+</script>
+<p>True/False는 계산에 쓰면 1과 0으로 취급돼요. 그래서 <code>26 * types["lower"]</code>는 소문자가 있으면 26, 없으면 0이에요. 2단계보다 짧아진 이유예요.</p>
+<p>목록의 비밀번호를 바꾸거나 늘려서 여러 번 실행해 보세요. 입력을 받게 바꾸고 싶다면 for 줄을 <code>pw = input("비밀번호: ")</code>로 바꾸면 돼요.</p>
+
+<div class="ex" data-id="18-1" data-self>
+<div class="exh"><b>확장 과제 18-1 · 규칙 더하기</b><span class="lvl">도전</span><span class="ok">해결했어요</span></div>
+<p>위 완성 코드를 아래 칸에 복사해 와서 규칙을 추가해 보세요. 정해진 답은 없어요. 다 됐다 싶으면 아래 버튼을 눌러 표시하세요.</p>
+<ul>
+<li>같은 글자가 3번 이상 연속되면(<code>aaa</code>, <code>111</code>) 1점 감점하고 조언 추가</li>
+<li>비밀번호에 아이디가 들어 있으면 0점 (아이디도 매개변수로 받기)</li>
+<li>점수에 따라 막대를 그려 보기: <code>"■" * score + "□" * (6 - score)</code></li>
+</ul>
+<script type="text/x-python">
+# 완성 코드를 여기에 붙여 넣고 고쳐 보세요
+
+</script>
+<details><summary>힌트: 연속 글자 검사</summary><div>
+<script type="text/x-python" data-static>
+def has_triple(pw):
+    for i in range(len(pw) - 2):
+        if pw[i] == pw[i + 1] == pw[i + 2]:
+            return True
+    return False
+</script></div></details>
+</div>
+
+<h2>프로젝트 2. SSH 로그인 로그 분석기</h2>
+<p>리눅스 서버는 원격 접속(SSH) 기록을 로그 파일에 남겨요. 인터넷에 연결된 서버라면 하루에도 수천 번씩 자동화된 무차별 대입 공격을 받아요. 이 로그를 분석해서 관제 담당자가 볼 보고서를 만들어 볼게요.</p>
+<h3>요구 사항</h3>
+<ul>
+<li>로그 파일을 읽어 실패와 성공 로그인을 분류</li>
+<li>IP별 실패 횟수를 세고, 5회 이상이면 <strong>무차별 대입 의심</strong></li>
+<li>존재하지 않는 계정(<code>invalid user</code>)으로 시도한 목록</li>
+<li>실패하던 IP가 결국 <strong>로그인에 성공</strong>했다면 <strong>침입 성공 의심</strong>으로 가장 크게 경고</li>
+</ul>
+
+<h3>1단계: 로그 파일 준비와 한 줄 해석</h3>
+<p>실제 로그와 같은 형식의 예시 로그를 파일로 만들고, 정규 표현식으로 한 줄을 해석하는 함수를 먼저 만들어요. (아래 IP는 문서용으로 예약된 가상의 주소예요.)</p>
+<script type="text/x-python">
+import re
+
+LOG = """Dec  9 03:10:01 web01 sshd[2101]: Accepted password for kim from 10.0.0.12 port 51022 ssh2
+Dec  9 03:12:44 web01 sshd[2140]: Failed password for root from 203.0.113.5 port 52211 ssh2
+Dec  9 03:12:46 web01 sshd[2140]: Failed password for root from 203.0.113.5 port 52213 ssh2
+Dec  9 03:12:49 web01 sshd[2140]: Failed password for root from 203.0.113.5 port 52215 ssh2
+Dec  9 03:12:51 web01 sshd[2141]: Failed password for root from 203.0.113.5 port 52218 ssh2
+Dec  9 03:12:54 web01 sshd[2141]: Failed password for root from 203.0.113.5 port 52220 ssh2
+Dec  9 03:12:57 web01 sshd[2142]: Failed password for root from 203.0.113.5 port 52224 ssh2
+Dec  9 03:13:10 web01 sshd[2151]: Failed password for invalid user admin from 198.51.100.23 port 40022 ssh2
+Dec  9 03:13:15 web01 sshd[2151]: Failed password for invalid user admin from 198.51.100.23 port 40031 ssh2
+Dec  9 03:13:20 web01 sshd[2152]: Failed password for invalid user test from 198.51.100.23 port 40040 ssh2
+Dec  9 03:15:02 web01 sshd[2160]: Failed password for lee from 192.0.2.77 port 61001 ssh2
+Dec  9 03:15:09 web01 sshd[2160]: Failed password for lee from 192.0.2.77 port 61003 ssh2
+Dec  9 03:15:17 web01 sshd[2161]: Failed password for lee from 192.0.2.77 port 61005 ssh2
+Dec  9 03:15:26 web01 sshd[2161]: Failed password for lee from 192.0.2.77 port 61007 ssh2
+Dec  9 03:15:40 web01 sshd[2166]: Accepted password for lee from 192.0.2.77 port 61010 ssh2
+Dec  9 03:20:00 web01 sshd[2170]: Accepted password for park from 10.0.0.15 port 50111 ssh2
+"""
+
+with open("auth.log", "w", encoding="utf-8") as f:
+    f.write(LOG)
+
+PATTERN = re.compile(
+    r"^(\w+\s+\d+ [\d:]+) .*sshd\[\d+\]: (Failed|Accepted) password for "
+    r"(invalid user )?(\S+) from (\S+) port"
+)
+
+def parse(line):
+    m = PATTERN.search(line)
+    if not m:
+        return None
+    time, result, invalid, user, ip = m.groups()
+    return {"time": time, "ok": result == "Accepted",
+            "invalid": invalid is not None, "user": user, "ip": ip}
+
+with open("auth.log", encoding="utf-8") as f:
+    first = f.readline()
+print(parse(first))
+print(parse("이건 로그 형식이 아닌 줄"))
+</script>
+<p><code>re.compile</code>은 같은 패턴을 여러 번 쓸 때 미리 준비해 두는 거예요. 패턴의 괄호 다섯 개가 시간, 결과, invalid 여부, 사용자, IP를 뽑아요. <code>(invalid user )?</code>는 "있을 수도 없을 수도"라서, 없으면 그 자리가 None이 돼요. 형식이 맞지 않는 줄은 None을 돌려줘서 프로그램이 멈추지 않게 했어요. 실제 로그에는 다른 종류의 줄도 섞여 있거든요.</p>
+
+<h3>2단계: 분석과 보고서 (완성 코드)</h3>
+<p>1단계 코드를 먼저 실행해서 <code>auth.log</code>를 만들어 두세요. (이 페이지를 새로고침했다면 다시 실행해야 해요.)</p>
+<script type="text/x-python">
+import re
+from collections import Counter
+
+PATTERN = re.compile(
+    r"^(\w+\s+\d+ [\d:]+) .*sshd\[\d+\]: (Failed|Accepted) password for "
+    r"(invalid user )?(\S+) from (\S+) port"
+)
+THRESHOLD = 5
+
+def parse(line):
+    m = PATTERN.search(line)
+    if not m:
+        return None
+    time, result, invalid, user, ip = m.groups()
+    return {"time": time, "ok": result == "Accepted",
+            "invalid": invalid is not None, "user": user, "ip": ip}
+
+def load(path):
+    events = []
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                e = parse(line)
+                if e:
+                    events.append(e)
+    except FileNotFoundError:
+        print(f"[-] {path}가 없어요. 1단계 코드를 먼저 실행하세요.")
+    return events
+
+def report(events):
+    fails = [e for e in events if not e["ok"]]
+    oks = [e for e in events if e["ok"]]
+    fail_by_ip = Counter(e["ip"] for e in fails)
+
+    print("=" * 46)
+    print(" SSH 로그인 분석 보고서")
+    print("=" * 46)
+    print(f"전체 시도 {len(events)}건 · 실패 {len(fails)}건 · 성공 {len(oks)}건\n")
+
+    print("[IP별 실패 횟수]")
+    for ip, n in fail_by_ip.most_common():
+        bar = "#" * n
+        print(f"  {ip:<16}{n:>3}  {bar}")
+
+    print("\n[무차별 대입 의심] 실패", THRESHOLD, "회 이상")
+    for ip, n in fail_by_ip.items():
+        if n >= THRESHOLD:
+            print(f"  ! {ip} ({n}회) → 방화벽 차단 권고")
+
+    invalid_users = sorted({e["user"] for e in fails if e["invalid"]})
+    print("\n[없는 계정으로 시도]", ", ".join(invalid_users) or "없음")
+
+    print("\n[침입 성공 의심] 실패 기록이 있는 IP의 로그인 성공")
+    found = False
+    for e in oks:
+        if fail_by_ip[e["ip"]] > 0:
+            found = True
+            print(f"  !!! {e['time']} {e['ip']} → '{e['user']}' 계정 로그인 성공"
+                  f" (앞서 {fail_by_ip[e['ip']]}회 실패)")
+    if not found:
+        print("  없음")
+
+report(load("auth.log"))
+</script>
+<p>마지막 경고가 이 도구의 핵심이에요. 192.0.2.77은 lee 계정으로 네 번 틀리다가 다섯 번째에 성공했어요. 비밀번호를 추측해서 맞혔을 가능성이 있으니, 실제 관제라면 즉시 lee 계정의 세션을 끊고 비밀번호를 바꾸고, 그 IP가 서버에서 무엇을 했는지 조사해요.</p>
+<p>코드를 다시 보면서 어떤 장에서 배운 문법인지 짚어 보세요. 정규 표현식(17장), 함수(11장), 예외 처리(12장), 파일(13장), 리스트·집합 컴프리헨션과 Counter(16장), f-string 정렬(4장)이 모두 들어 있어요.</p>
+
+<div class="ex" data-id="18-2">
+<div class="exh"><b>확장 과제 18-2 · 계정별 실패 횟수</b><span class="lvl">도전</span><span class="ok">해결했어요</span></div>
+<p>공격자가 어떤 계정을 노렸는지 알아보려고 해요. 1단계를 실행해 만든 <code>auth.log</code>를 읽어, 실패한 로그인의 <strong>계정별</strong> 횟수를 많은 순서대로 <code>계정: 횟수</code>로 출력하세요. 이 칸은 혼자서도 실행되도록 로그 파일을 다시 만드는 코드를 넣어 두었어요.</p>
+<script type="text/plain" class="expect">
+root: 6
+lee: 4
+admin: 2
+test: 1
+</script>
+<script type="text/x-python">
+import re
+from collections import Counter
+
+LOG = (
+    "Dec  9 03:12:44 web01 sshd[2140]: Failed password for root from 203.0.113.5 port 52211 ssh2\n" * 6
+    + "Dec  9 03:13:10 web01 sshd[2151]: Failed password for invalid user admin from 198.51.100.23 port 40022 ssh2\n" * 2
+    + "Dec  9 03:13:20 web01 sshd[2152]: Failed password for invalid user test from 198.51.100.23 port 40040 ssh2\n"
+    + "Dec  9 03:15:02 web01 sshd[2160]: Failed password for lee from 192.0.2.77 port 61001 ssh2\n" * 4
+    + "Dec  9 03:15:40 web01 sshd[2166]: Accepted password for lee from 192.0.2.77 port 61010 ssh2\n"
+)
+with open("auth.log", "w", encoding="utf-8") as f:
+    f.write(LOG)
+
+# 여기부터 작성하세요
+</script>
+<details><summary>힌트</summary><div><p>실패 줄만 골라 <code>re.search(r"for (?:invalid user )?(\S+) from", line)</code>로 계정을 뽑고, <code>Counter</code>에 넣은 뒤 <code>most_common()</code>으로 출력해요.</p></div></details>
+<details><summary>정답 보기</summary><div>
+<script type="text/x-python" data-static data-sol>
+import re
+from collections import Counter
+
+LOG = (
+    "Dec  9 03:12:44 web01 sshd[2140]: Failed password for root from 203.0.113.5 port 52211 ssh2\n" * 6
+    + "Dec  9 03:13:10 web01 sshd[2151]: Failed password for invalid user admin from 198.51.100.23 port 40022 ssh2\n" * 2
+    + "Dec  9 03:13:20 web01 sshd[2152]: Failed password for invalid user test from 198.51.100.23 port 40040 ssh2\n"
+    + "Dec  9 03:15:02 web01 sshd[2160]: Failed password for lee from 192.0.2.77 port 61001 ssh2\n" * 4
+    + "Dec  9 03:15:40 web01 sshd[2166]: Accepted password for lee from 192.0.2.77 port 61010 ssh2\n"
+)
+with open("auth.log", "w", encoding="utf-8") as f:
+    f.write(LOG)
+
+counts = Counter()
+with open("auth.log", encoding="utf-8") as f:
+    for line in f:
+        if "Failed password" in line:
+            m = re.search(r"for (?:invalid user )?(\S+) from", line)
+            if m:
+                counts[m.group(1)] += 1
+
+for user, n in counts.most_common():
+    print(f"{user}: {n}")
+</script></div></details>
+</div>
+
+<div class="note tip"><b>더 키워 보고 싶다면</b><ul>
+<li>시간대별(시 단위) 실패 횟수를 막대로 그려서 공격이 몰린 시간을 찾기</li>
+<li>결과를 CSV 파일로 저장하기</li>
+<li>내 컴퓨터에서 실제 리눅스 서버의 <code>/var/log/auth.log</code>(관리자 권한 필요)에 돌려 보기</li>
+<li>14장의 <code>if __name__ == "__main__":</code>와 <code>sys.argv</code>로 로그 파일 경로를 명령 창에서 받기</li>
+</ul></div>
+
+<div class="sum"><b>18장 정리</b><ul><li>큰 프로그램은 요구 사항 → 작은 함수 → 조립 → 확장 순서로 만들어요.</li><li>함수 하나씩 따로 실행해 확인하면서 쌓아 가면 버그가 적어요.</li><li>형식이 다른 입력에도 멈추지 않게 None 확인과 예외 처리를 넣어요.</li><li>로그 분석의 핵심 질문: 누가, 얼마나, 그리고 결국 성공했는가.</li></ul></div>
+</section>
+
+<!-- ===================== 19장 ===================== -->
+<section class="view ch" id="ch-19" data-short="다음 단계" data-title="다음 단계" hidden>
+<p class="part">5부 · 실전과 보안</p>
+<h1>19장. 끝까지 왔어요. 다음은?</h1>
+<p class="meta">예상 시간 20분</p>
+<p>정말 수고 많았어요. 처음 <code>print("안녕하세요, 파이썬!")</code>에서 시작해서 정규 표현식으로 로그를 분석하는 도구까지 만들었어요. 이 장에서는 배운 걸 돌아보고, 보안 쪽으로 어떻게 이어 가면 좋을지 길을 안내할게요.</p>
+
+<h2>지금 할 수 있게 된 것</h2>
+<div class="scroll"><table class="t">
+<thead><tr><th>영역</th><th>배운 것</th><th>다시 볼 장</th></tr></thead>
+<tbody>
+<tr><td>기초</td><td>출력, 변수, 자료형, 연산자, 문자열, 입력</td><td>1~5장</td></tr>
+<tr><td>흐름 제어</td><td>조건문, while, for, range, break, continue</td><td>6~8장</td></tr>
+<tr><td>자료구조</td><td>리스트, 튜플, 딕셔너리, 집합</td><td>9~10장</td></tr>
+<tr><td>구조화</td><td>함수, 예외 처리, 파일, 모듈, 클래스</td><td>11~15장</td></tr>
+<tr><td>실전</td><td>컴프리헨션, 정렬, 바이트, 해시, 정규 표현식, 도구 만들기</td><td>16~18장</td></tr>
+</tbody></table></div>
+<div class="note tip"><b>복습 추천</b><p>가장 중요한데 자주 헷갈리는 세 가지: <strong>input은 문자열을 준다(5장)</strong>, <strong>print와 return의 차이(11장)</strong>, <strong>리스트 복사의 함정(9장)</strong>. 일주일 뒤에 이 세 부분만 다시 읽어 보세요.</p></div>
+
+<h2>파이썬 실력을 더 키우려면</h2>
+<ul>
+<li><strong>내 컴퓨터에서 직접 만들기</strong>: 0장을 따라 설치하고, 이 강좌의 18장 프로젝트를 내 컴퓨터에 옮겨 실행해 보세요. 브라우저와 진짜 환경의 차이를 겪는 것도 공부예요.</li>
+<li><strong>다음에 배울 표준 라이브러리</strong>: <code>pathlib</code>, <code>os</code> (파일과 폴더), <code>argparse</code> (명령 창 옵션), <code>json</code> (데이터 교환), <code>socket</code> (네트워크 통신의 기초)</li>
+<li><strong>외부 라이브러리</strong>: <code>requests</code> (웹 요청), <code>scapy</code> (패킷 만들고 분석하기), <code>pwntools</code> (시스템 해킹 문제 풀이)</li>
+<li><strong>매일 조금씩</strong>: 하루 30분 꾸준히가 주말 5시간보다 훨씬 효과적이에요. 작은 자동화 거리를 찾아 직접 스크립트로 만들어 보세요.</li>
+</ul>
+
+<h2>보안 공부 로드맵</h2>
+<p>보안은 넓은 분야라 한꺼번에 다 할 수는 없어요. 아래 순서를 추천해요. 앞의 두 개는 어느 분야로 가든 공통 기초예요.</p>
+<div class="diag"><div class="flow">
+<div class="st"><b>1. 리눅스 기초</b><br>명령어, 파일 권한, 프로세스, 셸 스크립트</div>
+<div class="ar">↓</div>
+<div class="st"><b>2. 네트워크 기초</b><br>IP, TCP/UDP, 포트, DNS, HTTP 요청과 응답</div>
+<div class="ar">↓</div>
+<div class="two">
+<div><div class="st"><b>3-A. 웹 해킹</b><br>SQL 인젝션, XSS, 인증 우회</div></div>
+<div><div class="st"><b>3-B. 시스템 해킹·리버싱</b><br>C 언어, 어셈블리, 메모리 구조</div></div>
+</div>
+<div class="ar">↓</div>
+<div class="st"><b>4. CTF와 워게임으로 실전 연습</b></div>
+</div></div>
+<h3>추천 연습 사이트</h3>
+<ul>
+<li><a href="https://dreamhack.io">드림핵 (dreamhack.io)</a>: 한국어 강의와 워게임. 웹 해킹, 시스템 해킹, 리버싱 로드맵이 잘 정리되어 있어 입문하기 좋아요.</li>
+<li><a href="https://overthewire.org/wargames/bandit/">OverTheWire Bandit</a>: 리눅스 명령어를 게임처럼 익히는 워게임. 1번 단계로 강력 추천해요.</li>
+<li><a href="https://portswigger.net/web-security">PortSwigger Web Security Academy</a>: 웹 취약점을 이론과 실습으로 배우는 무료 과정(영어).</li>
+<li><a href="https://picoctf.org">picoCTF</a>: 입문자용 CTF 문제가 많아요(영어). 17장 같은 인코딩, 암호 문제부터 시작해 보세요.</li>
+</ul>
+<div class="note sec"><b>꼭 기억할 것</b><p>보안 공부는 <strong>허락된 환경에서만</strong> 해요. 워게임, CTF, 내가 만든 가상 머신은 괜찮지만, 남의 사이트나 서버에 배운 기술을 시험해 보는 건 연습이라도 범죄예요. 실력이 쌓이면 버그 바운티처럼 합법적으로 취약점을 찾고 보상받는 길도 있어요.</p></div>
+
+<h2>마지막 종합 퀴즈</h2>
+<script type="application/json" class="quiz">
+[{"q":"다음 코드의 출력은?","code":"x = input()   # 3 입력\nprint(x * 2)","o":["6","33","오류","3 3"],"a":1,"e":"input은 문자열 '3'을 줘요. 문자열 * 2는 반복이라 33이에요. (5장)"},
+{"q":"다음 코드의 출력은?","code":"def f(n):\n    if n > 0:\n        return '양수'\n    print('음수 또는 0')\n\nprint(f(-1))","o":["음수 또는 0","None","음수 또는 0 다음 줄에 None","오류"],"a":2,"e":"f는 '음수 또는 0'을 출력하고 return 없이 끝나서 None을 돌려줘요. 그걸 print하니 None도 출력돼요. (11장)"},
+{"q":"로그에서 IP별 횟수를 셀 때 가장 알맞은 자료형은?","o":["리스트","튜플","딕셔너리","문자열"],"a":2,"e":"IP를 키로, 횟수를 값으로 두는 딕셔너리(또는 Counter)가 알맞아요. (10장)"},
+{"q":"보안 토큰을 만들 때 써야 하는 모듈은?","o":["random","secrets","math","time"],"a":1,"e":"random은 예측 가능해서 보안용으로 쓰면 안 돼요. (14장)"},
+{"q":"if role == 'admin' or 'root': 의 문제는?","o":["문법 오류","항상 참이 된다","항상 거짓이 된다","문제없다"],"a":1,"e":"'root'는 비어 있지 않은 문자열이라 항상 참이에요. role == 'admin' or role == 'root'로 써야 해요. (6장)"}]
+</script>
+<div class="sum"><b>수료를 축하해요</b><ul><li>이 강좌의 모든 장 아래 완료 버튼을 누르면 노선도가 전부 노란색으로 채워져요.</li><li>모르는 게 생기면 언제든 해당 장으로 돌아와 예제를 다시 실행해 보세요.</li><li>다음 목표: 리눅스 기초 → 네트워크 기초 → 드림핵 로드맵.</li></ul></div>
+</section>
+
+</main>
+</div>
+<div class="pystat" id="pystat" role="status" aria-live="polite"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
